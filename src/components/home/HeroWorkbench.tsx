@@ -137,35 +137,17 @@ export function HeroWorkbench() {
           </div>
         </div>
 
-        {/* Right: Desktop IMG portrait.png (1:1) Preview Tab */}
+        {/* Right: Desktop Portrait Image Box */}
         <div className="hidden lg:block lg:col-span-4">
-          <div className="overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)]">
-            <div className="flex h-[30px] items-center gap-2 border-b border-[var(--border-strong)] bg-[var(--bg-section-header)] px-3 font-mono text-[11px]">
-              <span className="font-bold text-[var(--syntax-yellow)]">IMG</span>
-              <span className="text-[var(--text-primary)]">
-                portrait.png (1:1)
-              </span>
-            </div>
-            <div className="p-3.5">
-              <div className="relative aspect-[6/5] w-full overflow-hidden rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
-                <Image
-                  src={PROFILE.avatarPath}
-                  alt={PROFILE.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 320px"
-                  priority
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[10.5px]">
-                <span className="text-[var(--text-secondary)]">
-                  {PROFILE.name} · B.Sc. CSE
-                </span>
-                <span className="font-semibold text-[var(--syntax-green)]">
-                  C++ / TS
-                </span>
-              </div>
-            </div>
+          <div className="relative aspect-square w-full overflow-hidden rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)]">
+            <Image
+              src={PROFILE.avatarPath}
+              alt={PROFILE.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 340px"
+              priority
+              className="object-cover object-top"
+            />
           </div>
         </div>
       </div>
