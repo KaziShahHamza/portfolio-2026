@@ -1,15 +1,85 @@
-export default function HomePage() {
+import Link from "next/link";
+import { PROJECTS } from "@/data/projects";
+import { FEATURE_FLAGS } from "@/lib/feature-flags";
+import { getGitHubTelemetry } from "@/lib/github";
+import { HeroWorkbench } from "@/components/home/HeroWorkbench";
+import { GitHubTelemetry } from "@/components/home/GitHubTelemetry";
+import { TechMythQuizCard } from "@/components/home/TechMythQuizCard";
+import { LeetCodeStatsCard } from "@/components/home/LeetCodeStatsCard";
+import { SplitProjectFigma } from "@/components/home/SplitProjectFigma";
+import { LearningRadar } from "@/components/home/LearningRadar";
+import { TerminalQuiz } from "@/components/home/TerminalQuiz";
+import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
+
+export default async function HomePage() {
+  const githubData = await getGitHubTelemetry();
+
   return (
-    <main className="p-8 font-mono">
-      <p className="text-sm text-[var(--syntax-muted)]">
-        {`// export default function Developer() {`}
-      </p>
-      <h1 className="mt-2 text-3xl font-bold text-[var(--text-primary)]">
-        Kazi Shah Hamza
-      </h1>
-      <p className="mt-2 text-[var(--text-secondary)]">
-        VS Code + Pop!_OS Workbench — Ready for SVG design implementation.
-      </p>
+    <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 sm:gap-12 px-4 py-5 sm:px-7 sm:py-8">
+      {/* Hero Workbench */}
+      <HeroWorkbench />
+
+      {/* 01 // Custom Telemetry Panel (Before Projects) */}
+      <section id="telemetry" className="scroll-mt-6 space-y-4">
+        <div>
+          <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-blue)]">
+            01 // CUSTOM TELEMETRY PANEL (BEFORE PROJECTS)
+          </p>
+          <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
+            {FEATURE_FLAGS.showLeetCode
+              ? "GitHub & LeetCode Telemetry"
+              : "Coding Activity & Tech Myth Quiz"}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <GitHubTelemetry data={githubData} />
+          </div>
+          <div className="lg:col-span-4">
+            {FEATURE_FLAGS.showLeetCode ? (
+              <LeetCodeStatsCard />
+            ) : (
+              <TechMythQuizCard />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 02 // Split-Editor Project Inspectors (Curated 4) */}
+      <section id="projects" className="scroll-mt-6 space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-yellow)]">
+              02 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED {PROJECTS.length})
+            </p>
+            <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
+              Featured Projects &amp; Figma Designs
+            </h2>
+          </div>
+          <Link
+            href="/projects"
+            className="font-mono text-xs font-semibold text-[var(--syntax-blue)] hover:underline"
+          >
+            View All &amp; Filter →
+          </Link>
+        </div>
+
+        <div className="space-y-5">
+          {PROJECTS.map((project) => (
+            <SplitProjectFigma key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      {/* 03 // config/learning.json */}
+      <LearningRadar />
+
+      {/* 04 // Integrated Terminal Output Quiz */}
+      <TerminalQuiz />
+
+      {/* Building Next + Contact CTA + Workspace Footer */}
+      <BuildingNextTeaser />
     </main>
   );
 }
