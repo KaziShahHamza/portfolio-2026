@@ -326,7 +326,10 @@ function SnakeGame() {
 
       <div className="flex flex-col sm:flex-row items-center gap-6">
         {/* Grid */}
-        <div className="relative grid grid-cols-14 gap-[2px] rounded-[8px] border border-[var(--border-subtle)] bg-[#111317] p-2">
+        <div
+          className="relative grid gap-[2px] rounded-[8px] border border-[var(--border-subtle)] bg-[#111317] p-2 shrink-0"
+          style={{ gridTemplateColumns: `repeat(${GRID}, minmax(0, 1fr))` }}
+        >
           {Array.from({ length: GRID * GRID }).map((_, i) => {
             const x = i % GRID;
             const y = Math.floor(i / GRID);

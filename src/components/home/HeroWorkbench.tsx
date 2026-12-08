@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -40,6 +41,12 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
 
 export function HeroWorkbench() {
   const prefersReduced = useReducedMotion();
+  const [activeStackTab, setActiveStackTab] = useState<string>("All");
+
+  const visibleStackGroups =
+    activeStackTab === "All"
+      ? PROFILE.categorizedStack
+      : PROFILE.categorizedStack.filter((g) => g.category === activeStackTab);
 
   return (
     <motion.section
@@ -101,17 +108,20 @@ export function HeroWorkbench() {
             {PROFILE.name}
           </h1>
 
-          {/* Role & Bio */}
+          {/* Role & Recruiter-Friendly Bio */}
           <p className="mt-3 text-base sm:text-xl font-semibold text-[var(--text-primary)]">
-            CSE Graduate &amp; Full-Stack Developer (AI/ML &amp; C++ DSA)
+            Software Engineer &amp; Full-Stack Web Developer
           </p>
           <p className="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Architecting modular full-stack web applications, deterministic
-            backend APIs, and applied AI/ML tooling backed by strong C++
-            algorithmic fundamentals.
+            Hi, I&apos;m Hamza — a Computer Science &amp; Engineering graduate who
+            turns ideas into clean, reliable websites and web apps that real
+            people enjoy using. From healthcare dashboards and e-commerce
+            storefronts to AI-powered tools, I handle both design and
+            engineering end to end, and I&apos;m excited to join a team where I
+            can ship impactful products and keep growing.
           </p>
 
-          {/* Primary & Secondary CTAs */}
+          {/* Primary CTAs + Download CV on the same row */}
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
@@ -125,10 +135,19 @@ export function HeroWorkbench() {
             >
               Contact Me ↗
             </Link>
+            <a
+              href={PROFILE.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 px-4 sm:px-5 font-mono text-xs sm:text-[13px] font-bold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/24 transition-colors"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Download CV</span>
+            </a>
           </div>
 
-          {/* Social Pills (with Icons + Names) + Gmail + CV */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          {/* Social Pills (with Icons + Names) + Gmail */}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             {PROFILE.socials.map((social) => (
               <a
                 key={social.id}
@@ -147,15 +166,6 @@ export function HeroWorkbench() {
                 </span>
               </a>
             ))}
-            <a
-              href={PROFILE.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-[6px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/15 px-3.5 font-mono text-[11.5px] font-bold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/25 transition-colors"
-            >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
           </div>
         </div>
 
@@ -174,29 +184,50 @@ export function HeroWorkbench() {
         </div>
       </div>
 
-      {/* Bottom Category-Wise Tech Stack */}
-      <div className="mt-6 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 space-y-3">
-        <div className="flex items-center justify-between font-mono text-[11px]">
-          <span className="font-bold text-[var(--text-muted)]">
-            {"// TECH_STACK (BY CATEGORY)"}
+      {/* Bottom Easy-on-the-Eyes Category-Tabbed Tech Stack */}
+      <div className="mt-7 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+          <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
+            {"// TECH_STACK"}
           </span>
-          <span className="text-[10px] text-[var(--text-muted)]">
-            {PROFILE.categorizedStack.reduce((sum, g) => sum + g.items.length, 0)} technologies
-          </span>
+
+          {/* Interactive Category Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {["All", ...PROFILE.categorizedStack.map((g) => g.category)].map(
+              (tab) => {
+                const active = activeStackTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setActiveStackTab(tab)}
+                    className={`rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--accent-primary)] font-bold text-white"
+                        : "text-[var(--text-muted)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              }
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {PROFILE.categorizedStack.map((group) => (
+        {/* Clean, airy category rows */}
+        <div className="space-y-3.5">
+          {visibleStackGroups.map((group) => (
             <div
               key={group.category}
-              className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-3"
+              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
             >
-              <div
-                className={`mb-2 font-mono text-[10.5px] font-bold uppercase tracking-wider ${group.color}`}
+              <span
+                className={`w-36 shrink-0 font-mono text-[11px] font-bold uppercase tracking-wide ${group.color}`}
               >
                 {group.category}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
+              </span>
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((tech) => (
                   <TechPill key={tech} name={tech} size="sm" />
                 ))}
