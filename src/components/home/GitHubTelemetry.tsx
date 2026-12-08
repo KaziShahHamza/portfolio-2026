@@ -1,4 +1,5 @@
 import type { GitHubTelemetryData } from "@/lib/github";
+import { PROJECTS } from "@/data/projects";
 
 interface GitHubTelemetryProps {
   data: GitHubTelemetryData;
@@ -65,7 +66,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
               Flagship Builds
             </div>
             <div className="mt-1 font-mono text-lg sm:text-xl font-bold text-[var(--syntax-yellow)]">
-              4 Curated
+              {PROJECTS.length} Curated
             </div>
           </div>
         </div>

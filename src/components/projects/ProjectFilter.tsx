@@ -8,6 +8,7 @@ const CATEGORIES: ("All" | ProjectCategory)[] = [
   "All",
   "Full-Stack",
   "E-Commerce",
+  "Client Work",
   "AI/ML",
   "Desktop",
 ];

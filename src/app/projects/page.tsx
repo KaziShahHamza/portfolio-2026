@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PROJECTS } from "@/data/projects";
 import { ROADMAP } from "@/data/roadmap";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
+import { TechPill } from "@/components/projects/TechPill";
 
 export const metadata: Metadata = {
   title: "Projects.tsx — Kazi Shah Hamza",
@@ -65,12 +66,7 @@ export default function ProjectsPage() {
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {item.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]"
-                  >
-                    {tech}
-                  </span>
+                  <TechPill key={tech} name={tech} size="sm" />
                 ))}
               </div>
             </article>

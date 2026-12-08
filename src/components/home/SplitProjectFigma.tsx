@@ -1,21 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { ProjectItem } from "@/data/projects";
+import { TechPill } from "@/components/projects/TechPill";
 
 interface SplitProjectFigmaProps {
   project: ProjectItem;
 }
 
 export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
+  const router = useRouter();
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
   const currentScreen =
     project.figmaPreviewScreens[activeScreenIdx] ??
     project.figmaPreviewScreens[0];
 
+  const caseStudyHref = `/projects/${project.slug}`;
+
   return (
-    <article className="overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm">
+    <article
+      onClick={() => router.push(caseStudyHref)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") router.push(caseStudyHref);
+      }}
+      role="link"
+      tabIndex={0}
+      aria-label={`Open ${project.title} case study`}
+      className="group overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm transition-colors hover:border-[var(--accent-primary)]/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+    >
       {/* Split Editor Header Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
         {/* Left Pane Tab */}
@@ -56,6 +71,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.figmaUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Open in Figma ↗
@@ -65,13 +81,15 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Live Demo ↗
             </a>
           ) : (
             <Link
-              href={`/projects/${project.slug}`}
+              href={caseStudyHref}
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Inspect UI →
@@ -113,12 +131,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
             {/* Techs Used Pills */}
             <div className="mt-4 flex flex-wrap gap-2">
               {project.stack.slice(0, 6).map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]"
-                >
-                  {tech}
-                </span>
+                <TechPill key={tech} name={tech} />
               ))}
             </div>
           </div>
@@ -126,7 +139,8 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
-              href={`/projects/${project.slug}`}
+              href={caseStudyHref}
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
             >
               Read Case Study →
@@ -135,6 +149,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
             >
               GitHub Source ↗
@@ -144,6 +159,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)]/45 bg-[var(--syntax-green)]/12 px-4 font-mono text-xs font-semibold text-[var(--syntax-green)] hover:bg-[var(--syntax-green)]/20 transition-colors"
               >
                 Live Site ↗
@@ -163,49 +179,64 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               </span>
             </div>
 
-            {/* Stylized IDE/App Wireframe Card */}
-            <div
-              className="my-3 rounded-[6px] border bg-[var(--bg-backdrop)] p-3.5 shadow-md"
-              style={{ borderColor: `${project.accentColor}77` }}
-            >
-              <div className="grid grid-cols-12 gap-2.5">
-                <div className="col-span-4 space-y-2 rounded bg-[var(--bg-section-header)] p-2.5">
-                  <div className="h-2 w-3/4 rounded bg-[var(--border-strong)]" />
-                  <div className="h-2 w-1/2 rounded bg-[var(--border-subtle)]" />
-                  <div className="h-2 w-5/6 rounded bg-[var(--border-subtle)]" />
-                  <div className="h-2 w-2/3 rounded bg-[var(--border-subtle)]" />
-                </div>
-                <div className="col-span-8 space-y-2.5">
-                  <div
-                    className="rounded border p-2.5"
-                    style={{
-                      borderColor: `${project.accentColor}88`,
-                      backgroundColor: `${project.accentColor}18`,
-                    }}
-                  >
-                    <div
-                      className="font-mono text-[10px] font-bold"
-                      style={{ color: project.accentColor }}
-                    >
-                      {project.title}
-                    </div>
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
-                      {currentScreen?.note}
-                    </p>
+            {/* Real App Screenshot OR Stylized Wireframe Fallback */}
+            {currentScreen?.imagePath ? (
+              <div
+                className="relative my-3 aspect-[16/10] w-full overflow-hidden rounded-[6px] border bg-[var(--bg-backdrop)] shadow-md"
+                style={{ borderColor: `${project.accentColor}77` }}
+              >
+                <Image
+                  src={currentScreen.imagePath}
+                  alt={`${project.title} — ${currentScreen.name}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-top"
+                />
+              </div>
+            ) : (
+              <div
+                className="my-3 rounded-[6px] border bg-[var(--bg-backdrop)] p-3.5 shadow-md"
+                style={{ borderColor: `${project.accentColor}77` }}
+              >
+                <div className="grid grid-cols-12 gap-2.5">
+                  <div className="col-span-4 space-y-2 rounded bg-[var(--bg-section-header)] p-2.5">
+                    <div className="h-2 w-3/4 rounded bg-[var(--border-strong)]" />
+                    <div className="h-2 w-1/2 rounded bg-[var(--border-subtle)]" />
+                    <div className="h-2 w-5/6 rounded bg-[var(--border-subtle)]" />
+                    <div className="h-2 w-2/3 rounded bg-[var(--border-subtle)]" />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                      <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                      <div className="mt-1.5 h-2 w-3/4 rounded bg-[var(--accent-primary)]/40" />
+                  <div className="col-span-8 space-y-2.5">
+                    <div
+                      className="rounded border p-2.5"
+                      style={{
+                        borderColor: `${project.accentColor}88`,
+                        backgroundColor: `${project.accentColor}18`,
+                      }}
+                    >
+                      <div
+                        className="font-mono text-[10px] font-bold"
+                        style={{ color: project.accentColor }}
+                      >
+                        {project.title}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                        {currentScreen?.note}
+                      </p>
                     </div>
-                    <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                      <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                      <div className="mt-1.5 h-2 w-2/3 rounded bg-[var(--syntax-green)]/40" />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
+                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
+                        <div className="mt-1.5 h-2 w-3/4 rounded bg-[var(--accent-primary)]/40" />
+                      </div>
+                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
+                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
+                        <div className="mt-1.5 h-2 w-2/3 rounded bg-[var(--syntax-green)]/40" />
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Screen Switcher Pills */}
             <div className="flex flex-wrap gap-1.5">
@@ -213,7 +244,10 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
                 <button
                   key={screen.name}
                   type="button"
-                  onClick={() => setActiveScreenIdx(idx)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveScreenIdx(idx);
+                  }}
                   className={`rounded px-2 py-1 font-mono text-[10px] transition-colors cursor-pointer ${
                     idx === activeScreenIdx
                       ? "bg-[var(--accent-primary)] text-white font-semibold"

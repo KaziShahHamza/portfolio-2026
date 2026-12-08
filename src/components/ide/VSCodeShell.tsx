@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { PopOSBar } from "./PopOSBar";
 import { TitleBar } from "./TitleBar";
 import { ActivityBar } from "./ActivityBar";
 import { FileExplorer } from "./FileExplorer";
@@ -42,10 +41,7 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
 
   return (
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-backdrop)] text-[var(--text-primary)]">
-      {/* 1. Pop!_OS Linux Desktop Top Bar */}
-      <PopOSBar onOpenCommandPalette={openPalette} />
-
-      {/* 2. VS Code Window Title Bar */}
+      {/* 1. VS Code Window Title Bar */}
       <TitleBar
         onOpenCommandPalette={openPalette}
         onToggleMobileDrawer={toggleMobileDrawer}

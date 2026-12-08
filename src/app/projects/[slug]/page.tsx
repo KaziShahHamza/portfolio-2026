@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { CaseStudyArchitecture } from "@/components/projects/CaseStudyArchitecture";
+import { TechPill } from "@/components/projects/TechPill";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -136,11 +138,11 @@ export default async function ProjectCaseStudyPage({
             </span>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {project.figmaPreviewScreens.map((screen) => (
               <div
                 key={screen.name}
-                className="rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)]/95 p-3.5 shadow-sm"
+                className="overflow-hidden rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)]/95 p-3 shadow-sm"
               >
                 <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                   <span className="font-bold text-[var(--text-primary)]">
@@ -150,12 +152,39 @@ export default async function ProjectCaseStudyPage({
                     {screen.viewport}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-snug text-[var(--text-secondary)]">
-                  {screen.note}
-                </p>
+                {screen.imagePath ? (
+                  <div className="relative mt-2 aspect-[16/10] w-full overflow-hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
+                    <Image
+                      src={screen.imagePath}
+                      alt={`${project.title} — ${screen.name}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 260px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <p className="mt-1.5 text-xs leading-snug text-[var(--text-secondary)]">
+                    {screen.note}
+                  </p>
+                )}
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Techs Used (placed above Problem Statement for quick scanning) */}
+      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <p className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
+          {"// TECH_STACK"}
+        </p>
+        <h2 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+          Techs Used
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <TechPill key={tech} name={tech} />
+          ))}
         </div>
       </section>
 
@@ -206,23 +235,6 @@ export default async function ProjectCaseStudyPage({
         nodes={project.architecture}
         accentColor={project.accentColor}
       />
-
-      {/* Techs Used */}
-      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
-        <h2 className="text-base font-bold text-[var(--text-primary)]">
-          Techs Used
-        </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--syntax-blue)]"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </section>
 
       {/* Next Case Study Footer */}
       {nextProject && (

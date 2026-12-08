@@ -13,17 +13,18 @@ import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
 
 export default async function HomePage() {
   const githubData = await getGitHubTelemetry();
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
 
   return (
     <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 sm:gap-12 px-4 py-5 sm:px-7 sm:py-8">
       {/* Hero Workbench */}
       <HeroWorkbench />
 
-      {/* 01 // Custom Telemetry Panel (Before Projects) */}
+      {/* 01 // Custom Telemetry Panel */}
       <section id="telemetry" className="scroll-mt-6 space-y-4">
         <div>
           <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-blue)]">
-            01 // CUSTOM TELEMETRY PANEL (BEFORE PROJECTS)
+            01 // CUSTOM TELEMETRY PANEL
           </p>
           <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
             {FEATURE_FLAGS.showLeetCode
@@ -46,37 +47,37 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 02 // Split-Editor Project Inspectors (Curated 4) */}
+      {/* 02 // Integrated Terminal Arcade (Before Featured Projects) */}
+      <TerminalQuiz />
+
+      {/* 03 // Split-Editor Project Inspectors (Featured 4) */}
       <section id="projects" className="scroll-mt-6 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-yellow)]">
-              02 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED {PROJECTS.length})
+              03 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED {featuredProjects.length})
             </p>
             <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-              Featured Projects &amp; Figma Designs
+              Featured Projects
             </h2>
           </div>
           <Link
             href="/projects"
             className="font-mono text-xs font-semibold text-[var(--syntax-blue)] hover:underline"
           >
-            View All &amp; Filter →
+            View All {PROJECTS.length} Projects →
           </Link>
         </div>
 
         <div className="space-y-5">
-          {PROJECTS.map((project) => (
+          {featuredProjects.map((project) => (
             <SplitProjectFigma key={project.slug} project={project} />
           ))}
         </div>
       </section>
 
-      {/* 03 // config/learning.json */}
+      {/* 04 // config/learning.json */}
       <LearningRadar />
-
-      {/* 04 // Integrated Terminal Output Quiz */}
-      <TerminalQuiz />
 
       {/* Building Next + Contact CTA + Workspace Footer */}
       <BuildingNextTeaser />

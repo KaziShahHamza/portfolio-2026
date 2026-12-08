@@ -1,107 +1,130 @@
 export interface TechMythQuestion {
   id: string;
-  category: "JavaScript" | "Next.js" | "CSS" | "Git" | "HTTP";
+  category: "Cloud" | "AI Industry" | "Open Source" | "Hardware" | "Startups";
   statement: string;
   answer: boolean;
   explanation: string;
 }
 
-export interface TerminalQuizQuestion {
+export interface FunTriviaQuestion {
   id: string;
-  language: "JavaScript" | "TypeScript" | "Python";
+  category: string;
   prompt: string;
-  code: string;
+  hint: string;
   options: string[];
   correctIndex: number;
-  explanation: string;
+  funFact: string;
 }
 
 export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
   {
     id: "myth-1",
-    category: "JavaScript",
-    statement: "In JavaScript, `typeof null` evaluates to `\"object\"`.",
+    category: "Cloud",
+    statement:
+      "Over 90% of the world's top public cloud workloads and all top 500 supercomputers run on Linux.",
     answer: true,
     explanation:
-      "True! It's a famous legacy quirk from JS's first implementation where null had the same 0x00 type tag as objects.",
+      "True! Linux powers the vast majority of cloud servers, containers, and 100% of the TOP500 supercomputers globally.",
   },
   {
     id: "myth-2",
-    category: "Next.js",
+    category: "AI Industry",
     statement:
-      "React Server Components in Next.js App Router ship their component code to the browser bundle.",
+      "Nvidia started as an AI chip company in the 1990s specifically to train neural networks.",
     answer: false,
     explanation:
-      "False! Server Components execute only on the server and stream rendered UI payloads—keeping zero-bundle dependencies off the client.",
+      "False! Nvidia was founded in 1993 to build 3D graphics chips for PC gaming. Its GPUs later became the backbone of modern AI.",
   },
   {
     id: "myth-3",
-    category: "HTTP",
+    category: "Open Source",
     statement:
-      "HTTP 401 Unauthorized actually means 'Unauthenticated', while 403 means 'Forbidden'.",
+      "Amazon Web Services (AWS) originally grew out of internal infrastructure built to scale Amazon.com.",
     answer: true,
     explanation:
-      "True! 401 indicates missing or invalid authentication credentials; 403 means the server knows who you are but denies permission.",
+      "True! Amazon standardized its internal servers and storage, then launched S3 and EC2 publicly in 2006—sparking the modern cloud industry.",
   },
   {
     id: "myth-4",
-    category: "Git",
+    category: "Hardware",
     statement:
-      "`git reset --soft HEAD~1` deletes your last commit AND discards all working directory changes.",
+      "Most of the world's leading-edge AI and smartphone chips are manufactured inside the United States.",
     answer: false,
     explanation:
-      "False! `--soft` moves HEAD back by one commit while keeping all changes staged in the index. `--hard` discards them.",
+      "False! While many chips are designed in the US (Apple, Nvidia, AMD), the vast majority of cutting-edge fabrication is done by TSMC in Taiwan.",
   },
   {
     id: "myth-5",
-    category: "CSS",
+    category: "Startups",
     statement:
-      "`position: sticky` stops working if an ancestor element has `overflow: hidden`.",
+      "GitHub started as a weekend side project before becoming Microsoft's $7.5B acquisition.",
     answer: true,
     explanation:
-      "True! `overflow: hidden` creates a new scroll container; use `overflow: clip` instead if you need clipping without breaking sticky positioning.",
+      "True! Its founders started GitHub in late 2007 as a side project to make collaborating on code easier.",
   },
 ];
 
-export const TERMINAL_QUIZ_QUESTIONS: TerminalQuizQuestion[] = [
+export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
   {
-    id: "term-1",
-    language: "JavaScript",
-    prompt: "What does this snippet log to stdout?",
-    code: `console.log(1 + "2" + 3);\nconsole.log(1 + 2 + "3");`,
-    options: [`"123" and "33"`, `"6" and "6"`, `"123" and "123"`, `NaN and "33"`],
+    id: "fun-1",
+    category: "Everyday Tech",
+    prompt: "What was the very first item ever sold on eBay in 1995?",
+    hint: "It wasn't even working when the buyer bought it!",
+    options: [
+      "A broken laser pointer",
+      "A vintage baseball card",
+      "A second-hand floppy disk",
+      "A Nokia mobile phone",
+    ],
     correctIndex: 0,
-    explanation:
-      "Addition evaluates left-to-right: `1 + \"2\"` becomes `\"12\"`, then `\"123\"`. In line 2, `1 + 2` is `3`, then `3 + \"3\"` becomes `\"33\"`.",
+    funFact:
+      "It sold for $14.83! When founder Pierre Omidyar asked if the buyer knew it was broken, the buyer replied: 'I'm a collector of broken laser pointers.'",
   },
   {
-    id: "term-2",
-    language: "JavaScript",
-    prompt: "Predict the console output order:",
-    code: `console.log("A");\nsetTimeout(() => console.log("B"), 0);\nPromise.resolve().then(() => console.log("C"));\nconsole.log("D");`,
-    options: ["A, B, C, D", "A, D, C, B", "A, D, B, C", "A, C, D, B"],
+    id: "fun-2",
+    category: "Tech Names",
+    prompt:
+      "Before it was renamed 'Google', what did Larry Page and Sergey Brin originally call their search engine?",
+    hint: "It was a playful pun on checking website 'backlinks'.",
+    options: ["PageFind", "BackRub", "WebCrawl", "InfoNet"],
     correctIndex: 1,
-    explanation:
-      "Synchronous logs (`A`, `D`) run first, then the microtask queue (`Promise.then` -> `C`), and finally the macrotask queue (`setTimeout` -> `B`).",
+    funFact:
+      "They called it BackRub in 1996 because the system checked website 'backlinks' to estimate how important a page was!",
   },
   {
-    id: "term-3",
-    language: "Python",
-    prompt: "What is printed by this Python snippet?",
-    code: `a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))`,
-    options: ["3", "4", "TypeError", "None"],
+    id: "fun-3",
+    category: "World Firsts",
+    prompt: "What was the first video ever uploaded to YouTube in April 2005?",
+    hint: "It's only 19 seconds long and features elephants.",
+    options: [
+      "Charlie Bit My Finger",
+      "Me at the zoo",
+      "Evolution of Dance",
+      "First iPhone Unboxing",
+    ],
     correctIndex: 1,
-    explanation:
-      "`b = a` binds both names to the same list object in memory, so mutating `b` mutates `a` as well.",
+    funFact:
+      "Co-founder Jawed Karim filmed 'Me at the zoo' in front of the elephants at the San Diego Zoo—it now has over 300 million views!",
   },
   {
-    id: "term-4",
-    language: "TypeScript",
-    prompt: "What is the runtime output of `Boolean([])` and `Boolean(\"\")`?",
-    code: `console.log(Boolean([]), Boolean(""));`,
-    options: ["false false", "true false", "false true", "true true"],
+    id: "fun-4",
+    category: "Everyday Tech",
+    prompt:
+      "Which everyday wireless technology is named after a 10th-century Viking king who united Denmark and Norway?",
+    hint: "You use it every day to connect wireless earbuds.",
+    options: ["Wi-Fi", "Bluetooth", "NFC", "AirDrop"],
     correctIndex: 1,
-    explanation:
-      "Empty arrays are objects, and all objects are truthy in JS/TS (`true`). Empty strings are falsy (`false`).",
+    funFact:
+      "King Harald 'Bluetooth' Gormsson united Scandinavian tribes—just like Bluetooth unites different devices! Even its logo combines his Norse runes.",
+  },
+  {
+    id: "fun-5",
+    category: "Big Tech History",
+    prompt: "Which company originally started in 1889 making handmade playing cards?",
+    hint: "Today it's famous for Mario and Zelda.",
+    options: ["Sony", "Samsung", "Nintendo", "Atari"],
+    correctIndex: 2,
+    funFact:
+      "Nintendo was founded in Kyoto, Japan in 1889 as a hanafuda playing card company—almost a century before releasing the NES!",
   },
 ];

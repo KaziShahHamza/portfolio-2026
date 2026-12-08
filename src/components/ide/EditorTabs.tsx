@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_TABS, getRouteMeta } from "./route-meta";
+import { BarPetsTrack } from "./VSCodePets";
 
 export function EditorTabs() {
   const pathname = usePathname();
@@ -60,6 +61,9 @@ export function EditorTabs() {
           <span className="font-mono md:font-sans">{currentMeta.fileName}</span>
         </Link>
       )}
+
+      {/* VS Code Pets playing in the right empty area of the Editor Tabs bar */}
+      <BarPetsTrack variant="tabs" />
     </nav>
   );
 }
