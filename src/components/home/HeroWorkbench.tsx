@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -41,12 +40,6 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
 
 export function HeroWorkbench() {
   const prefersReduced = useReducedMotion();
-  const [activeStackTab, setActiveStackTab] = useState<string>("All");
-
-  const visibleStackGroups =
-    activeStackTab === "All"
-      ? PROFILE.categorizedStack
-      : PROFILE.categorizedStack.filter((g) => g.category === activeStackTab);
 
   return (
     <motion.section
@@ -113,7 +106,7 @@ export function HeroWorkbench() {
             Software Engineer &amp; Full-Stack Web Developer
           </p>
           <p className="mt-2.5 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
-            Hi, I&apos;m Hamza — a Computer Science &amp; Engineering graduate who
+            Hi, I&apos;m Hamza - a Computer Science &amp; Engineering graduate who
             turns ideas into clean, reliable websites and web apps that real
             people enjoy using. From healthcare dashboards and e-commerce
             storefronts to AI-powered tools, I handle both design and
@@ -184,40 +177,15 @@ export function HeroWorkbench() {
         </div>
       </div>
 
-      {/* Bottom Easy-on-the-Eyes Category-Tabbed Tech Stack */}
-      <div className="mt-7 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
-          <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
-            {"// TECH_STACK"}
-          </span>
-
-          {/* Interactive Category Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {["All", ...PROFILE.categorizedStack.map((g) => g.category)].map(
-              (tab) => {
-                const active = activeStackTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveStackTab(tab)}
-                    className={`rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[var(--accent-primary)] font-bold text-white"
-                        : "text-[var(--text-muted)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              }
-            )}
-          </div>
+      {/* Bottom Clean Category-Wise Tech Stack */}
+      <div className="mt-7 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 sm:p-5 space-y-3.5">
+        <div className="border-b border-[var(--border-subtle)] pb-2.5 font-mono text-[11px] font-bold text-[var(--text-muted)]">
+          {"// TECH_STACK"}
         </div>
 
         {/* Clean, airy category rows */}
         <div className="space-y-3.5">
-          {visibleStackGroups.map((group) => (
+          {PROFILE.categorizedStack.map((group) => (
             <div
               key={group.category}
               className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"

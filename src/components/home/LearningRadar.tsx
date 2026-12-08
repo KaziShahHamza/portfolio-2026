@@ -5,7 +5,7 @@ export function LearningRadar() {
     <section id="learning" className="scroll-mt-6 space-y-4">
       <div>
         <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-green)]">
-          03 // {LEARNING_RADAR.fileName}
+          04 // {LEARNING_RADAR.fileName}
         </p>
         <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
           Learning &amp; Planned to Learn

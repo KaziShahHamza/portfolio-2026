@@ -1,15 +1,23 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useTheme } from "next-themes";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
 import { FUN_TRIVIA_QUESTIONS } from "@/data/quiz";
 
-type ArcadeTab = "dino" | "snake" | "trivia";
+type ArcadeTab = "dino" | "snake" | "tictactoe" | "trivia";
 
 /* ------------------------------------------------------------------ */
-/* 1. MINI DINO RUNNER (NO-INTERNET STYLE)                            */
+/* 1. WIDE & RELAXED DINO RUNNER (NO-INTERNET STYLE)                  */
 /* ------------------------------------------------------------------ */
 function DinoRunnerGame() {
+  const { resolvedTheme } = useTheme();
+  const isLight = resolvedTheme === "light";
+  const isLightRef = useRef(isLight);
+  useEffect(() => {
+    isLightRef.current = isLight;
+  }, [isLight]);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<"idle" | "playing" | "gameover">("idle");
   const [score, setScore] = useState(0);
@@ -20,7 +28,7 @@ function DinoRunnerGame() {
     dinoY: 0,
     vy: 0,
     obstacles: [] as { x: number; w: number; h: number }[],
-    speed: 4.5,
+    speed: 3.4,
     ticks: 0,
     score: 0,
   });
@@ -31,8 +39,8 @@ function DinoRunnerGame() {
       s.running = true;
       s.dinoY = 0;
       s.vy = 0;
-      s.obstacles = [{ x: 560, w: 18, h: 30 }];
-      s.speed = 4.6;
+      s.obstacles = [{ x: 960, w: 20, h: 32 }];
+      s.speed = 3.4;
       s.ticks = 0;
       s.score = 0;
       setScore(0);
@@ -40,7 +48,7 @@ function DinoRunnerGame() {
       return;
     }
     if (s.dinoY === 0) {
-      s.vy = 10.8;
+      s.vy = 10.2;
     }
   }, []);
 
@@ -64,23 +72,23 @@ function DinoRunnerGame() {
     if (!ctx) return;
 
     let rafId = 0;
-    const W = 560;
-    const H = 170;
-    const GROUND_Y = 138;
-    const DINO_X = 56;
-    const DINO_W = 26;
-    const DINO_H = 30;
+    const W = 960;
+    const H = 190;
+    const GROUND_Y = 156;
+    const DINO_X = 72;
+    const DINO_W = 28;
+    const DINO_H = 34;
 
     const drawFrame = () => {
       const s = stateRef.current;
 
       if (s.running) {
         s.ticks += 1;
-        s.vy -= 0.58;
+        s.vy -= 0.46;
         s.dinoY = Math.max(0, s.dinoY + s.vy);
         if (s.dinoY === 0) s.vy = 0;
 
-        s.speed = Math.min(8.5, 4.6 + s.ticks * 0.0014);
+        s.speed = Math.min(6.2, 3.4 + s.ticks * 0.0008);
 
         for (const ob of s.obstacles) {
           ob.x -= s.speed;
@@ -88,11 +96,11 @@ function DinoRunnerGame() {
         s.obstacles = s.obstacles.filter((ob) => ob.x + ob.w > -10);
 
         const last = s.obstacles[s.obstacles.length - 1];
-        if (!last || last.x < W - (180 + Math.random() * 140)) {
+        if (!last || last.x < W - (290 + Math.random() * 210)) {
           s.obstacles.push({
-            x: W + 20,
-            w: 16 + Math.floor(Math.random() * 10),
-            h: 24 + Math.floor(Math.random() * 16),
+            x: W + 24,
+            w: 18 + Math.floor(Math.random() * 10),
+            h: 26 + Math.floor(Math.random() * 16),
           });
         }
 
@@ -110,41 +118,42 @@ function DinoRunnerGame() {
         }
 
         if (s.running) {
-          s.score += 0.18;
+          s.score += 0.14;
           if (s.ticks % 4 === 0) {
             setScore(Math.floor(s.score));
           }
         }
       }
 
-      // Render
+      // Render full-width track (theme-aware)
+      const light = isLightRef.current;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "#111317";
+      ctx.fillStyle = light ? "#F8FAFC" : "#111317";
       ctx.fillRect(0, 0, W, H);
 
-      // Ground line
-      ctx.strokeStyle = "#333842";
+      // Ground line edge to edge
+      ctx.strokeStyle = light ? "#CBD5E1" : "#333842";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
       ctx.lineTo(W, GROUND_Y);
       ctx.stroke();
 
-      // Subtle clouds
-      ctx.fillStyle = "#2B303B";
-      ctx.fillRect(140, 30, 38, 8);
-      ctx.fillRect(380, 44, 46, 8);
+      // Subtle clouds across the wider sky
+      ctx.fillStyle = light ? "#E2E8F0" : "#2B303B";
+      ctx.fillRect(160, 32, 48, 9);
+      ctx.fillRect(460, 48, 56, 9);
+      ctx.fillRect(760, 28, 44, 9);
 
       // Dino
       const dy = GROUND_Y - DINO_H - s.dinoY;
-      ctx.fillStyle = "#98C379";
+      ctx.fillStyle = light ? "#16A34A" : "#98C379";
       ctx.fillRect(DINO_X, dy, DINO_W, DINO_H);
-      // Dino eye
-      ctx.fillStyle = "#111317";
-      ctx.fillRect(DINO_X + 18, dy + 6, 4, 4);
+      ctx.fillStyle = light ? "#FFFFFF" : "#111317";
+      ctx.fillRect(DINO_X + 19, dy + 7, 4, 4);
 
-      // Obstacles (cacti)
-      ctx.fillStyle = "#E06C75";
+      // Obstacles
+      ctx.fillStyle = light ? "#DC2626" : "#E06C75";
       for (const ob of s.obstacles) {
         ctx.fillRect(ob.x, GROUND_Y - ob.h, ob.w, ob.h);
       }
@@ -160,7 +169,7 @@ function DinoRunnerGame() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
         <span className="text-[var(--syntax-green)]">
-          kazi@pop-os:~/arcade$ ./dino-run --offline
+          kazi@pop-os:~/arcade$ ./dino-run --wide --chill
         </span>
         <div className="flex items-center gap-4">
           <span className="text-[var(--text-secondary)]">Score: {score}</span>
@@ -175,22 +184,22 @@ function DinoRunnerGame() {
         onKeyDown={(e) => {
           if (e.key === "Enter") startOrJump();
         }}
-        className="relative overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[#111317] cursor-pointer select-none"
+        className="relative overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[#F8FAFC] dark:bg-[#111317] cursor-pointer select-none"
       >
         <canvas
           ref={canvasRef}
-          width={560}
-          height={170}
-          className="block h-[170px] w-full object-contain"
+          width={960}
+          height={190}
+          className="block h-[190px] w-full"
         />
         {status !== "playing" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/55 font-mono text-center px-4">
-            <p className="text-sm font-bold text-white">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80 dark:bg-black/55 font-mono text-center px-4">
+            <p className="text-sm font-bold text-[var(--text-primary)]">
               {status === "gameover"
                 ? `GAME OVER · Score ${score}`
                 : "NO INTERNET DINO RUNNER"}
             </p>
-            <p className="mt-1 text-xs text-[#ABB2BF]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Tap anywhere or press Space / ↑ to {status === "gameover" ? "play again" : "jump"}
             </p>
           </div>
@@ -213,16 +222,17 @@ function DinoRunnerGame() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. MINI TERMINAL SNAKE GAME                                        */
+/* 2. WIDER & SLOWER TERMINAL SNAKE GAME                              */
 /* ------------------------------------------------------------------ */
-const GRID = 14;
+const SNAKE_COLS = 24;
+const SNAKE_ROWS = 12;
 type Point = { x: number; y: number };
 
 function spawnFood(snake: Point[]): Point {
   while (true) {
     const p = {
-      x: Math.floor(Math.random() * GRID),
-      y: Math.floor(Math.random() * GRID),
+      x: Math.floor(Math.random() * SNAKE_COLS),
+      y: Math.floor(Math.random() * SNAKE_ROWS),
     };
     if (!snake.some((s) => s.x === p.x && s.y === p.y)) return p;
   }
@@ -230,20 +240,20 @@ function spawnFood(snake: Point[]): Point {
 
 function SnakeGame() {
   const [snake, setSnake] = useState<Point[]>([
-    { x: 6, y: 7 },
-    { x: 5, y: 7 },
-    { x: 4, y: 7 },
+    { x: 8, y: 6 },
+    { x: 7, y: 6 },
+    { x: 6, y: 6 },
   ]);
-  const [food, setFood] = useState<Point>({ x: 10, y: 7 });
+  const [food, setFood] = useState<Point>({ x: 16, y: 6 });
   const [status, setStatus] = useState<"idle" | "playing" | "gameover">("idle");
   const [best, setBest] = useState(0);
   const dirRef = useRef<Point>({ x: 1, y: 0 });
 
   const resetGame = useCallback(() => {
     const initial = [
-      { x: 6, y: 7 },
-      { x: 5, y: 7 },
-      { x: 4, y: 7 },
+      { x: 8, y: 6 },
+      { x: 7, y: 6 },
+      { x: 6, y: 6 },
     ];
     dirRef.current = { x: 1, y: 0 };
     setSnake(initial);
@@ -290,7 +300,10 @@ function SnakeGame() {
           y: head.y + dirRef.current.y,
         };
         const hitWall =
-          next.x < 0 || next.x >= GRID || next.y < 0 || next.y >= GRID;
+          next.x < 0 ||
+          next.x >= SNAKE_COLS ||
+          next.y < 0 ||
+          next.y >= SNAKE_ROWS;
         const hitSelf = prev.some((seg) => seg.x === next.x && seg.y === next.y);
         if (hitWall || hitSelf) {
           setStatus("gameover");
@@ -306,7 +319,7 @@ function SnakeGame() {
         }
         return grown;
       });
-    }, 150);
+    }, 210);
     return () => clearInterval(interval);
   }, [status, food]);
 
@@ -316,7 +329,7 @@ function SnakeGame() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
         <span className="text-[var(--syntax-green)]">
-          kazi@pop-os:~/arcade$ ./snake --grid=14x14
+          kazi@pop-os:~/arcade$ ./snake --grid={SNAKE_COLS}x{SNAKE_ROWS} --chill
         </span>
         <div className="flex items-center gap-4">
           <span className="text-[var(--text-secondary)]">Score: {score}</span>
@@ -324,54 +337,60 @@ function SnakeGame() {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-6">
-        {/* Grid */}
-        <div
-          className="relative grid gap-[2px] rounded-[8px] border border-[var(--border-subtle)] bg-[#111317] p-2 shrink-0"
-          style={{ gridTemplateColumns: `repeat(${GRID}, minmax(0, 1fr))` }}
-        >
-          {Array.from({ length: GRID * GRID }).map((_, i) => {
-            const x = i % GRID;
-            const y = Math.floor(i / GRID);
-            const isHead = snake[0]?.x === x && snake[0]?.y === y;
-            const isBody = snake.slice(1).some((s) => s.x === x && s.y === y);
-            const isFood = food.x === x && food.y === y;
-            return (
-              <span
-                key={i}
-                className={`h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-[2px] ${
-                  isHead
-                    ? "bg-[#61AFEF]"
-                    : isBody
-                      ? "bg-[#98C379]"
-                      : isFood
-                        ? "bg-[#E06C75]"
-                        : "bg-[#1E2127]"
-                }`}
-              />
-            );
-          })}
+      <div className="flex flex-col lg:flex-row items-center gap-5">
+        {/* Wider Rectangular Grid */}
+        <div className="w-full flex-1 overflow-x-auto">
+          <div
+            className="relative grid w-full gap-[3px] rounded-[8px] border border-[var(--border-subtle)] bg-[#F1F5F9] dark:bg-[#111317] p-2.5"
+            style={{
+              gridTemplateColumns: `repeat(${SNAKE_COLS}, minmax(0, 1fr))`,
+            }}
+          >
+            {Array.from({ length: SNAKE_COLS * SNAKE_ROWS }).map((_, i) => {
+              const x = i % SNAKE_COLS;
+              const y = Math.floor(i / SNAKE_COLS);
+              const isHead = snake[0]?.x === x && snake[0]?.y === y;
+              const isBody = snake.slice(1).some((s) => s.x === x && s.y === y);
+              const isFood = food.x === x && food.y === y;
+              return (
+                <span
+                  key={i}
+                  className={`aspect-square w-full rounded-[2px] ${
+                    isHead
+                      ? "bg-[#007ACC] dark:bg-[#61AFEF]"
+                      : isBody
+                        ? "bg-[#16A34A] dark:bg-[#98C379]"
+                        : isFood
+                          ? "bg-[#DC2626] dark:bg-[#E06C75]"
+                          : "bg-[#E2E8F0] dark:bg-[#1E2127]"
+                  }`}
+                />
+              );
+            })}
 
-          {status !== "playing" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[8px] bg-black/65 font-mono text-center p-3">
-              <p className="text-xs sm:text-sm font-bold text-white">
-                {status === "gameover" ? `GAME OVER · Score ${score}` : "TERMINAL SNAKE"}
-              </p>
-              <button
-                type="button"
-                onClick={resetGame}
-                className="mt-2 rounded bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-bold text-white hover:brightness-110 cursor-pointer"
-              >
-                {status === "gameover" ? "Play Again" : "Start Game"}
-              </button>
-            </div>
-          )}
+            {status !== "playing" && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[8px] bg-white/80 dark:bg-black/65 font-mono text-center p-3">
+                <p className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">
+                  {status === "gameover"
+                    ? `GAME OVER · Score ${score}`
+                    : "TERMINAL SNAKE"}
+                </p>
+                <button
+                  type="button"
+                  onClick={resetGame}
+                  className="mt-2 rounded bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-bold text-white hover:brightness-110 cursor-pointer"
+                >
+                  {status === "gameover" ? "Play Again" : "Start Game"}
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Mobile/Desktop Controls */}
-        <div className="flex flex-col items-center gap-2">
-          <p className="font-mono text-xs text-[var(--text-secondary)] text-center">
-            Use Arrow Keys / WASD or tap controls:
+        {/* Compact Controls */}
+        <div className="flex flex-col items-center gap-2 shrink-0">
+          <p className="font-mono text-[11px] text-[var(--text-secondary)] text-center">
+            Arrow Keys / WASD
           </p>
           <div className="grid grid-cols-3 gap-1.5">
             <span />
@@ -416,7 +435,161 @@ function SnakeGame() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. NON-TECH FRIENDLY FUN TRIVIA (MCQ + FILL IN THE BLANK)          */
+/* 3. TIC-TAC-TOE (YOU VS FRIENDLY BOT)                               */
+/* ------------------------------------------------------------------ */
+type Cell = "X" | "O" | null;
+
+const WIN_LINES = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+] as const;
+
+function checkWinner(board: Cell[]): { winner: "X" | "O" | "draw" | null; line: number[] } {
+  for (const [a, b, c] of WIN_LINES) {
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return { winner: board[a], line: [a, b, c] };
+    }
+  }
+  if (board.every((cell) => cell !== null)) {
+    return { winner: "draw", line: [] };
+  }
+  return { winner: null, line: [] };
+}
+
+function pickBotMove(board: Cell[]): number {
+  const empty = board
+    .map((v, i) => (v === null ? i : -1))
+    .filter((i) => i !== -1);
+  if (empty.length === 0) return -1;
+
+  // 1. Take winning move if available
+  for (const idx of empty) {
+    const copy = [...board];
+    copy[idx] = "O";
+    if (checkWinner(copy).winner === "O") return idx;
+  }
+  // 2. Block player's immediate win
+  for (const idx of empty) {
+    const copy = [...board];
+    copy[idx] = "X";
+    if (checkWinner(copy).winner === "X") return idx;
+  }
+  // 3. Friendly random choice (beatable & fun!)
+  return empty[Math.floor(Math.random() * empty.length)];
+}
+
+function TicTacToeGame() {
+  const [board, setBoard] = useState<Cell[]>(Array(9).fill(null));
+  const [scores, setScores] = useState({ you: 0, draws: 0, bot: 0 });
+
+  const { winner, line } = checkWinner(board);
+
+  const handleCellClick = (idx: number) => {
+    if (board[idx] !== null || winner !== null) return;
+
+    const afterPlayer = [...board];
+    afterPlayer[idx] = "X";
+    const playerResult = checkWinner(afterPlayer);
+
+    if (playerResult.winner) {
+      setBoard(afterPlayer);
+      if (playerResult.winner === "X") {
+        setScores((s) => ({ ...s, you: s.you + 1 }));
+      } else if (playerResult.winner === "draw") {
+        setScores((s) => ({ ...s, draws: s.draws + 1 }));
+      }
+      return;
+    }
+
+    const botIdx = pickBotMove(afterPlayer);
+    if (botIdx !== -1) {
+      afterPlayer[botIdx] = "O";
+      const botResult = checkWinner(afterPlayer);
+      if (botResult.winner === "O") {
+        setScores((s) => ({ ...s, bot: s.bot + 1 }));
+      } else if (botResult.winner === "draw") {
+        setScores((s) => ({ ...s, draws: s.draws + 1 }));
+      }
+    }
+    setBoard(afterPlayer);
+  };
+
+  const resetBoard = () => setBoard(Array(9).fill(null));
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+        <span className="text-[var(--syntax-green)]">
+          kazi@pop-os:~/arcade$ ./tic-tac-toe --vs-bot
+        </span>
+        <div className="flex items-center gap-4">
+          <span className="text-[var(--syntax-blue)]">You (X): {scores.you}</span>
+          <span className="text-[var(--text-muted)]">Draws: {scores.draws}</span>
+          <span className="text-[var(--syntax-red)]">Bot (O): {scores.bot}</span>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row items-center gap-6">
+        <div className="grid grid-cols-3 gap-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
+          {board.map((cell, idx) => {
+            const isWinningCell = line.includes(idx);
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => handleCellClick(idx)}
+                aria-label={`Cell ${idx + 1}`}
+                className={`flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-[6px] border font-mono text-2xl font-extrabold transition-all cursor-pointer ${
+                  isWinningCell
+                    ? "border-[var(--syntax-green)] bg-[var(--syntax-green)]/20"
+                    : "border-[var(--border-strong)] bg-[var(--bg-editor)] hover:border-[var(--accent-primary)]"
+                } ${
+                  cell === "X"
+                    ? "text-[var(--syntax-blue)]"
+                    : "text-[var(--syntax-red)]"
+                }`}
+              >
+                {cell}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="space-y-3 text-center sm:text-left font-mono">
+          <p className="text-sm font-bold text-[var(--text-primary)]">
+            {winner === "X"
+              ? "🎉 You Win!"
+              : winner === "O"
+                ? "🤖 Bot Wins!"
+                : winner === "draw"
+                  ? "🤝 It's a Draw!"
+                  : "Your turn — click any square!"}
+          </p>
+          <p className="text-xs text-[var(--text-secondary)] max-w-xs">
+            Play as <span className="text-[var(--syntax-blue)] font-bold">X</span> against a friendly bot (<span className="text-[var(--syntax-red)] font-bold">O</span>).
+          </p>
+          <button
+            type="button"
+            onClick={resetBoard}
+            className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-white hover:brightness-110 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            New Round
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. NON-TECH FRIENDLY FUN TRIVIA (MCQ + FILL IN THE BLANK)          */
 /* ------------------------------------------------------------------ */
 const OPTION_LABELS = ["A", "B", "C", "D"] as const;
 
@@ -469,7 +642,6 @@ function FunTriviaGame() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Question Card */}
         <div className="lg:col-span-6 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-topbar)] p-4 space-y-2.5">
           <div className="flex items-center gap-2 font-mono text-[10.5px]">
             <span className="rounded bg-[var(--syntax-blue)]/15 px-2 py-0.5 font-bold text-[var(--syntax-blue)]">
@@ -487,7 +659,6 @@ function FunTriviaGame() {
           </p>
         </div>
 
-        {/* Interactive Answer Area */}
         <div className="lg:col-span-6 flex flex-col justify-center gap-2.5">
           {q.type === "mcq" && q.options ? (
             q.options.map((opt, idx) => {
@@ -587,21 +758,22 @@ export function TerminalQuiz() {
     <section id="terminal" className="scroll-mt-6 space-y-4">
       <div>
         <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-          04 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
+          02 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
         </p>
         <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-          Take a Quick Break — Mini Games &amp; Fun Trivia
+          Play Mini Games &amp; Fun Trivia
         </h2>
       </div>
 
       <div className="overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
         {/* Interactive Terminal Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
-          <div className="flex items-center gap-4 font-mono">
+          <div className="flex flex-wrap items-center gap-4 font-mono">
             {(
               [
                 { id: "dino", label: "🦕 DINO RUN" },
                 { id: "snake", label: "🐍 SNAKE" },
+                { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
                 { id: "trivia", label: "🎯 FUN TRIVIA" },
               ] as const
             ).map((tab) => {
@@ -631,6 +803,7 @@ export function TerminalQuiz() {
         <div className="p-4 sm:p-6">
           {activeTab === "dino" && <DinoRunnerGame />}
           {activeTab === "snake" && <SnakeGame />}
+          {activeTab === "tictactoe" && <TicTacToeGame />}
           {activeTab === "trivia" && <FunTriviaGame />}
         </div>
       </div>
