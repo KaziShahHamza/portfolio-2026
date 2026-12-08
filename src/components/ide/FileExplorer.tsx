@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { VSCodePetsPanel } from "./VSCodePets";
 
 interface FileExplorerProps {
   onNavigate?: () => void;
@@ -28,6 +29,7 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
     config: true,
     public: true,
     socials: true,
+    pets: true,
   });
 
   const toggle = (key: keyof typeof openFolders) =>
@@ -274,6 +276,23 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
             </a>
           </div>
         )}
+
+        {/* VS Code Pets Panel */}
+        <div className="border-t border-[var(--border-subtle)]">
+          <button
+            type="button"
+            onClick={() => toggle("pets")}
+            className="flex w-full items-center gap-1 bg-[var(--bg-section-header)] px-3 py-1.5 text-[11px] font-bold text-[var(--text-primary)] cursor-pointer"
+          >
+            {openFolders.pets ? (
+              <ChevronDown className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronRight className="h-3.5 w-3.5" />
+            )}
+            <span>VS CODE PETS</span>
+          </button>
+          {openFolders.pets && <VSCodePetsPanel />}
+        </div>
       </div>
     </div>
   );

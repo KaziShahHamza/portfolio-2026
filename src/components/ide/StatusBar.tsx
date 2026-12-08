@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { getRouteMeta } from "./route-meta";
+import { StatusBarPets } from "./VSCodePets";
 
 export function StatusBar() {
   const pathname = usePathname();
@@ -27,6 +28,9 @@ export function StatusBar() {
           <span className="opacity-90 truncate">· {meta.language}</span>
         </div>
       </div>
+
+      {/* Center: Mini VS Code Pets playing on the status bar */}
+      <StatusBarPets />
 
       {/* Right Status Info */}
       <div className="px-2.5 md:px-3 font-bold shrink-0">
