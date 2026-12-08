@@ -7,6 +7,7 @@ import { GitHubTelemetry } from "@/components/home/GitHubTelemetry";
 import { TechMythQuizCard } from "@/components/home/TechMythQuizCard";
 import { LeetCodeStatsCard } from "@/components/home/LeetCodeStatsCard";
 import { SplitProjectFigma } from "@/components/home/SplitProjectFigma";
+import { EducationSection } from "@/components/home/EducationSection";
 import { LearningRadar } from "@/components/home/LearningRadar";
 import { TerminalQuiz } from "@/components/home/TerminalQuiz";
 import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
@@ -50,7 +51,7 @@ export default async function HomePage() {
       {/* 02 // Integrated Terminal Arcade (Before Featured Projects) */}
       <TerminalQuiz />
 
-      {/* 03 // Split-Editor Project Inspectors (Featured 4) */}
+      {/* 03 // Split-Editor Project Inspectors (Featured 3) */}
       <section id="projects" className="scroll-mt-6 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -76,7 +77,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 04 // config/learning.json */}
+      {/* 04 // Education */}
+      <EducationSection />
+
+      {/* 05 // config/learning.json */}
       <LearningRadar />
 
       {/* Building Next + Contact CTA + Workspace Footer */}

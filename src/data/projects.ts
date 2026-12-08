@@ -283,7 +283,7 @@ export const PROJECTS: ProjectItem[] = [
       "Personal and social desktop recipe management application built with Java 17, JavaFX, FXML, and MySQL.",
     category: "Desktop",
     year: "2025",
-    featured: true,
+    featured: false,
     accentColor: "#98C379",
     githubUrl: "https://github.com/KaziShahHamza/RecipeBook-JavaFX",
     stack: [

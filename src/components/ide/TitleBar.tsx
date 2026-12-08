@@ -132,8 +132,7 @@ export function TitleBar({
 
         <a
           href={PROFILE.cvUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          download={PROFILE.cvFileName}
           className="flex h-[26px] md:h-[30px] items-center justify-center rounded-[6px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-2.5 md:px-3.5 font-mono text-[10px] md:text-[11.5px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
         >
           <span className="hidden md:inline">Download CV ↓</span>

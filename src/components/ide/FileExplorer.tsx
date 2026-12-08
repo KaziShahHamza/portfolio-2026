@@ -216,13 +216,12 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
             {openFolders.public && (
               <a
                 href={PROFILE.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={PROFILE.cvFileName}
                 onClick={onNavigate}
                 className="flex items-center gap-2 pl-8 pr-3 py-1 text-[11px] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
               >
                 <span className="font-bold text-[var(--syntax-red)]">PDF</span>
-                <span className="truncate">Kazi_Hamza_CV.pdf</span>
+                <span className="truncate">{PROFILE.cvFileName}</span>
               </a>
             )}
           </div>
@@ -266,8 +265,7 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
               ))}
             <a
               href={PROFILE.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download={PROFILE.cvFileName}
               className="px-4 py-1 text-[var(--syntax-green)] hover:bg-[var(--bg-surface-hover)]"
             >
               ↓ Download CV

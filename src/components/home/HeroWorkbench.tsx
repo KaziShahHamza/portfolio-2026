@@ -130,8 +130,7 @@ export function HeroWorkbench() {
             </Link>
             <a
               href={PROFILE.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download={PROFILE.cvFileName}
               className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 px-4 sm:px-5 font-mono text-xs sm:text-[13px] font-bold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/24 transition-colors"
             >
               <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

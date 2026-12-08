@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PROFILE } from "@/data/profile";
 import { TechPill } from "@/components/projects/TechPill";
+import { EducationSection } from "@/components/home/EducationSection";
 
 export const metadata: Metadata = {
   title: "About.tsx — Kazi Shah Hamza",
@@ -110,8 +111,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={PROFILE.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={PROFILE.cvFileName}
                 className="inline-flex h-10 items-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 font-mono text-xs font-bold text-white shadow-sm hover:brightness-110 transition-all"
               >
                 Download CV ↓
@@ -132,6 +132,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Education */}
+      <EducationSection showSectionNumber={false} />
 
       {/* Layered Tech Stack */}
       <section className="space-y-4">
@@ -162,38 +165,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Education & Engineering Approach */}
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-2.5">
-          <p className="font-mono text-[11px] font-bold text-[var(--syntax-yellow)]">
-            {"// EDUCATION_&_THESIS"}
-          </p>
-          <h2 className="text-lg font-bold text-[var(--text-primary)]">
-            {PROFILE.education.degree}
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            <strong className="text-[var(--text-primary)]">Focus:</strong>{" "}
-            {PROFILE.education.focus}
-          </p>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-            <strong className="text-[var(--text-primary)]">Thesis:</strong>{" "}
-            {PROFILE.education.thesis}
-          </p>
-        </div>
-
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-2.5">
-          <p className="font-mono text-[11px] font-bold text-[var(--syntax-green)]">
-            {"// ENGINEERING_APPROACH"}
-          </p>
-          <h2 className="text-lg font-bold text-[var(--text-primary)]">
-            How I Build Software
-          </h2>
-          <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
-            <li>• Design Figma-first for both Desktop (1440px) and Mobile (390px).</li>
-            <li>• Prefer strict TypeScript, clear data contracts, and zero-fluff UIs.</li>
-            <li>• Pair practical web engineering with C++ DSA &amp; applied ML tooling.</li>
-          </ul>
-        </div>
+      {/* Engineering Approach */}
+      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-2.5">
+        <p className="font-mono text-[11px] font-bold text-[var(--syntax-green)]">
+          {"// ENGINEERING_APPROACH"}
+        </p>
+        <h2 className="text-lg font-bold text-[var(--text-primary)]">
+          How I Build Software
+        </h2>
+        <ul className="space-y-2 text-xs sm:text-sm text-[var(--text-secondary)]">
+          <li>• Design Figma-first for both Desktop (1440px) and Mobile (390px).</li>
+          <li>• Prefer strict TypeScript, clear data contracts, and zero-fluff UIs.</li>
+          <li>• Pair practical web engineering with C++ DSA &amp; applied ML tooling.</li>
+        </ul>
       </section>
     </main>
   );

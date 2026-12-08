@@ -137,8 +137,7 @@ export function PopOSBar({ onOpenCommandPalette }: PopOSBarProps) {
               </button>
               <a
                 href={PROFILE.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                download={PROFILE.cvFileName}
                 onClick={() => setOpenMenu(null)}
                 className="flex w-full items-center justify-between rounded px-2 py-1.5 text-[var(--syntax-green)] hover:bg-[var(--bg-surface-active)]"
               >
