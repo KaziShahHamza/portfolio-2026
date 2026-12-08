@@ -10,11 +10,11 @@
 ## 1. Real Data & Content Grounding
 Use real portfolio data (no synthetic placeholder numbers):
 - **GitHub Stats (`@KaziShahHamza`):** 915 contributions (last year), 52 total public repos, 37-day current streak, language breakdown (TypeScript, JavaScript, Jupyter Notebook, CSS, C++, Python).
-- **Curated Projects (Show 2–5 only, not all 52):**
-  1. `MediSync-BD` — Personal health platform (medications, vitals, AI chat, A4 emergency card). Stack: Next.js, React, JavaScript, Tailwind CSS.
-  2. `Seven-Wear-BD` — Minimalist online storefront & admin panel with live order tracking. Stack: TypeScript, Next.js, Tailwind CSS.
-  3. `Finance-Tracker` — Multi-currency personal finance tracker. Stack: Next.js 15, TypeScript, Express, MongoDB Atlas, Tailwind CSS.
-  4. `wildfire-prediction-app` — Live ML web app from university wildfire prediction thesis. Stack: Python, ML, Web UI.
+- **Curated Projects (Show 2–5 only, not all repos):**
+  1. `MediSync-BD` — Personal health platform (medications, vitals, AI chat, A4 emergency card, blood donor directory). Stack: React 19, Vite, Express 5, MongoDB, Tailwind CSS, Google Gemini.
+  2. `Seven-Wear-BD` — Minimalist online storefront & admin panel for Bangladesh with 64-district COD and live order tracking (`sevenwear.live`). Stack: TypeScript, Next.js, Tailwind CSS, Node.js.
+  3. `wildfire-prediction-app` — Live ML web app from university wildfire prediction thesis using Random Forest & Google Earth Engine. Stack: Python, Streamlit, scikit-learn, geemap, Earth Engine API.
+  4. `RecipeBook-JavaFX` — Personal & social desktop recipe manager with auth, filtering, and Love/Save interactions. Stack: Java 17, JavaFX, FXML, MySQL (JDBC).
 - **LeetCode Gate (`NEXT_PUBLIC_SHOW_LEETCODE=false`):**
   - Hidden completely until 100+ problems are solved.
   - While hidden, the **Tech Myth True/False & Dev Quiz** occupies the right-hand slot in `01 // CUSTOM TELEMETRY PANEL` beside GitHub Telemetry.
@@ -69,3 +69,13 @@ Use real portfolio data (no synthetic placeholder numbers):
 - [ ] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast.
 - [ ] Run `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 - [ ] Deploy to Vercel with `GITHUB_TOKEN`, `RESEND_API_KEY`, and `NEXT_PUBLIC_SHOW_LEETCODE=false`.
+
+---
+
+## 4. Commit & PR Plan (Feature Branches Only)
+Never edit or commit directly on `main`. Build in 5 verified commits:
+1. **`feat: data layer, github telemetry, and assets`** — Portrait asset, `src/data/*.ts` (4 curated projects), `src/lib/github.ts`, `src/lib/feature-flags.ts`, `.env.example`.
+2. **`feat: functional VS Code + Pop!_OS IDE shell`** — `PopOSBar`, `TitleBar`, `ActivityBar`, `FileExplorer`, `MobileDrawer`, `EditorTabs`, `Breadcrumbs`, `CommandPalette`, `StatusBar`.
+3. **`feat: home workbench page`** — `HeroWorkbench`, `GitHubTelemetry`, `TechMythQuizCard`, `SplitProjectFigma`, `LearningRadar`, `TerminalQuiz`, `BuildingNextTeaser`.
+4. **`feat: projects, case studies, about, and contact pages`** — `/projects`, `/projects/[slug]`, `/about`, `/contact`, `/api/contact`.
+5. **`chore: responsive polish and final verification`** — Mobile `390px` drawer checks, Light/Dark contrast, lint/typecheck/build pass.

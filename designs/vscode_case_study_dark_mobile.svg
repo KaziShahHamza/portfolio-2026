@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1260" viewBox="0 0 390 1260" fill="none">
+  <defs>
+    <linearGradient id="vscNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#61AFEF" />
+      <stop offset="50%" stop-color="#56B6C2" />
+      <stop offset="100%" stop-color="#98C379" />
+    </linearGradient>
+    <linearGradient id="vscPrimaryBtn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007ACC" />
+      <stop offset="100%" stop-color="#005A9E" />
+    </linearGradient>
+    <linearGradient id="vscCardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007ACC" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#2D333B" stop-opacity="1" />
+      <stop offset="100%" stop-color="#56B6C2" stop-opacity="0.35" />
+    </linearGradient>
+    <pattern id="figmaCanvasDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#3E4451" />
+    </pattern>
+    <clipPath id="clip-desk-portrait"><rect x="16" y="44" width="288" height="240" rx="6"/></clipPath>
+    <clipPath id="clip-mob-portrait"><rect x="16" y="38" width="84" height="84" rx="8"/></clipPath>
+  </defs>
+  <rect width="390" height="1260" fill="#181A1F" />
+  
+  <!-- Pop!_OS Compact Mobile Top Bar -->
+  <rect width="390" height="26" fill="#111317" />
+  <text x="195" y="17" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="10.5">6:25 PM · Dhaka, BD 🇧🇩 (UTC+6:00)</text>
+  <line x1="0" y1="26" x2="390" y2="26" stroke="#252830" />
+
+  <!-- Mobile VS Code Title Bar (Explorer Drawer Icon + Command Palette + Toggle) -->
+  <g transform="translate(0, 26)">
+    <rect width="390" height="40" fill="#1E2127" />
+    <line x1="0" y1="40" x2="390" y2="40" stroke="#2B303B" />
+    <!-- Slide-Out Explorer Drawer Toggle -->
+    <rect x="10" y="7" width="28" height="26" rx="5" fill="#181A1F" stroke="#333842" />
+    <line x1="17" y1="15" x2="31" y2="15" stroke="#61AFEF" stroke-width="1.6" />
+    <line x1="17" y1="20" x2="31" y2="20" stroke="#61AFEF" stroke-width="1.6" />
+    <line x1="17" y1="25" x2="31" y2="25" stroke="#61AFEF" stroke-width="1.6" />
+
+    <rect x="46" y="7" width="212" height="26" rx="5" fill="#181A1F" stroke="#333842" />
+    <text x="152" y="24" text-anchor="middle" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10">portfolio-2026 (Drawer)</text>
+
+    <rect x="266" y="7" width="52" height="26" rx="5" fill="#181A1F" stroke="#333842" />
+    <circle cx="280" cy="20" r="5" fill="#61AFEF" />
+    <circle cx="304" cy="20" r="3.5" stroke="#636D83" stroke-width="1.3" />
+
+    <rect x="324" y="7" width="56" height="26" rx="5" fill="url(#vscPrimaryBtn)" />
+    <text x="352" y="23.5" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CV ↓</text>
+  </g>
+
+  <!-- Scrollable Editor Tabs -->
+  <g transform="translate(0, 66)">
+    <rect x="0" y="0" width="102" height="32" fill="#181A1F" stroke="#2B303B" /><text x="12" y="20" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10.5">Home.tsx</text><rect x="102" y="0" width="108" height="32" fill="#1E2127" stroke="#2B303B" /><rect x="102" y="0" width="108" height="2" fill="#007ACC" /><text x="114" y="20" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5">Projects.tsx</text><rect x="210" y="0" width="94" height="32" fill="#181A1F" stroke="#2B303B" /><text x="222" y="20" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10.5">About.tsx</text><rect x="304" y="0" width="86" height="32" fill="#181A1F" stroke="#2B303B" /><text x="316" y="20" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10.5">Contact.tsx</text>
+  </g>
+
+  <!-- Bottom Status Bar -->
+  <g transform="translate(0, 1230)">
+    <rect width="390" height="30" fill="#007ACC" />
+    <rect width="36" height="30" fill="#16825D" />
+    <text x="18" y="19" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">&gt;&lt;</text>
+    <text x="46" y="19" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5">⎇ main* · TypeScript JSX</text>
+    <text x="378" y="19" text-anchor="end" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10">BD 🇧🇩 UTC+6</text>
+  </g>
+  <g transform="translate(16, 118)">
+    <text x="0" y="18" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11">← Projects.tsx</text>
+    <text x="0" y="54" fill="url(#vscNameGrad)" font-family="Inter, sans-serif" font-size="26" font-weight="800">MediSync-BD</text>
+    <rect x="0" y="74" width="110" height="36" rx="6" fill="url(#vscPrimaryBtn)" /><text x="55" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Live ↗</text>
+    <rect x="120" y="74" width="110" height="36" rx="6" fill="#1E2127" stroke="#3E4451" /><text x="175" y="96" text-anchor="middle" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="12">GitHub</text>
+    <rect x="240" y="74" width="118" height="36" rx="6" fill="#1E2127" stroke="#98C379" /><text x="299" y="96" text-anchor="middle" fill="#98C379" font-family="Inter, sans-serif" font-size="12">Figma ↗</text>
+
+    <rect x="0" y="130" width="358" height="110" rx="10" fill="#1E2127" stroke="#E06C75" stroke-opacity="0.5" />
+    <text x="16" y="158" fill="#E06C75" font-family="JetBrains Mono, monospace" font-size="10.5">// PROBLEM_STATEMENT</text>
+    <text x="16" y="186" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13">Scattered paper medical records delay triage.</text>
+
+    <rect x="0" y="258" width="358" height="120" rx="10" fill="#1E2127" stroke="#2B303B" />
+    <text x="16" y="286" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="10.5">// TECHS_USED</text>
+    <text x="16" y="316" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="12">▲ Next.js · ⚛ React · JS · ≈ Tailwind</text>
+
+    <rect x="0" y="396" width="358" height="160" rx="10" fill="#1E2127" stroke="#2B303B" />
+    <text x="16" y="424" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="10.5">// ARCHITECTURE &amp; USER PROFILES</text>
+    <text x="16" y="454" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="12.5">Next.js → REST API → Vitals DB + AI Chat</text>
+    <text x="16" y="484" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="12.5">Users: Patients, Caregivers, Responders</text>
+  </g>
+</svg>

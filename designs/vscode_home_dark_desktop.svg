@@ -1,0 +1,754 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="4220" viewBox="0 0 1440 4220" fill="none">
+  <defs>
+    <linearGradient id="vscNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#61AFEF" />
+      <stop offset="50%" stop-color="#56B6C2" />
+      <stop offset="100%" stop-color="#98C379" />
+    </linearGradient>
+    <linearGradient id="vscPrimaryBtn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007ACC" />
+      <stop offset="100%" stop-color="#005A9E" />
+    </linearGradient>
+    <linearGradient id="vscCardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#007ACC" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#2D333B" stop-opacity="1" />
+      <stop offset="100%" stop-color="#56B6C2" stop-opacity="0.35" />
+    </linearGradient>
+    <pattern id="figmaCanvasDots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#3E4451" />
+    </pattern>
+    <clipPath id="clip-desk-portrait"><rect x="16" y="44" width="288" height="240" rx="6"/></clipPath>
+    <clipPath id="clip-mob-portrait"><rect x="16" y="38" width="84" height="84" rx="8"/></clipPath>
+  </defs>
+  <rect width="1440" height="4220" fill="#181A1F" />
+  
+  <!-- Pop!_OS Linux Top Bar -->
+  <g id="Linux_Desktop_Top_Bar">
+    <rect width="1440" height="32" fill="#111317" />
+    <line x1="0" y1="32" x2="1440" y2="32" stroke="#252830" />
+    <text x="16" y="20.5" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Workspaces</text>
+    <text x="104" y="20.5" fill="#636D83" font-family="Inter, sans-serif" font-size="12">Applications</text>
+    <text x="720" y="20.5" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Tue Dec 8 · 6:25 PM · Dhaka, BD 🇧🇩 (UTC+6:00)</text>
+    <circle cx="1316" cy="16" r="3.5" fill="#98C379" />
+    <text x="1326" y="20" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="11">Pop!_OS · 100%</text>
+  </g>
+
+  <!-- VS Code Title Bar -->
+  <g id="VSCode_Title_Bar" transform="translate(0, 32)">
+    <rect width="1440" height="42" fill="#1E2127" />
+    <line x1="0" y1="42" x2="1440" y2="42" stroke="#2B303B" />
+    <circle cx="20" cy="21" r="5.5" fill="#E06C75" />
+    <circle cx="38" cy="21" r="5.5" fill="#E5C07B" />
+    <circle cx="56" cy="21" r="5.5" fill="#98C379" />
+    <text x="82" y="25" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="12.5">File   Edit   Selection   View   Go   Run   Terminal</text>
+    <rect x="460" y="7" width="460" height="28" rx="6" fill="#181A1F" stroke="#333842" />
+    <text x="690" y="25" text-anchor="middle" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">KaziShahHamza — portfolio-2026 (Ctrl+K)</text>
+    <g transform="translate(1194, 6)">
+      <rect width="76" height="30" rx="6" fill="#181A1F" stroke="#333842" />
+      <rect x="3" y="3" width="34" height="24" rx="4" fill="#007ACC" fill-opacity="0.28" stroke="#007ACC" />
+      <path d="M21.5 10.5A4.8 4.8 0 1 0 24 17.5A3.8 3.8 0 0 1 21.5 10.5Z" fill="#61AFEF" />
+      <circle cx="56" cy="15" r="3.5" stroke="#636D83" stroke-width="1.4" />
+      <rect x="86" y="0" width="140" height="30" rx="6" fill="url(#vscPrimaryBtn)" />
+      <text x="156" y="19" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Download CV ↓</text>
+    </g>
+  </g>
+
+  <!-- Activity Bar -->
+  <g id="VSCode_Activity_Bar" transform="translate(0, 74)">
+    <rect width="48" height="4110" fill="#181A1F" />
+    <line x1="48" y1="0" x2="48" y2="4110" stroke="#2B303B" />
+    <rect x="0" y="10" width="2.5" height="36" fill="#007ACC" />
+    <rect x="14" y="18" width="16" height="20" rx="2" stroke="#FFFFFF" stroke-width="1.6" />
+    <circle cx="22" cy="76" r="7" stroke="#636D83" stroke-width="1.6" />
+    <line x1="27" y1="81" x2="32" y2="86" stroke="#636D83" stroke-width="1.6" />
+    <circle cx="33" cy="122" r="7" fill="#007ACC" />
+    <text x="33" y="125.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="9" font-weight="700">3</text>
+    <rect x="13" y="170" width="22" height="18" rx="3" stroke="#636D83" stroke-width="1.5" />
+    <text x="18" y="183" fill="#636D83" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">&gt;_</text>
+  </g>
+
+  <!-- File Explorer -->
+  <g id="VSCode_File_Explorer" transform="translate(48, 74)">
+    <rect width="240" height="4110" fill="#1B1E24" />
+    <line x1="240" y1="0" x2="240" y2="4110" stroke="#2B303B" />
+    <text x="18" y="24" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="11" font-weight="700">EXPLORER</text>
+    <rect x="0" y="36" width="240" height="24" fill="#21252B" />
+    <text x="14" y="52" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">▾ PORTFOLIO-2026</text>
+    <g transform="translate(0, 68)">
+      <text x="20" y="16" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12">▾ src/</text>
+      <text x="34" y="40" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12">▾ pages/</text>
+      <rect x="0" y="48" width="240" height="26" fill="#2C313A" /><rect x="0" y="48" width="2.5" height="26" fill="#007ACC" /><text x="50" y="65" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">TS</text><text x="72" y="65" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Home.tsx</text><text x="50" y="91" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="91" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="12">Projects.tsx</text><text x="50" y="117" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="117" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="12">About.tsx</text><text x="50" y="143" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="143" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="12">Contact.tsx</text>
+      <text x="34" y="168" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12">▾ projects/</text>
+      <text x="50" y="192" fill="#56B6C2" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="192" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">MediSync-BD.tsx</text>
+      <text x="50" y="216" fill="#56B6C2" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="216" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">Seven-Wear-BD.tsx</text>
+      <text x="50" y="240" fill="#56B6C2" font-family="JetBrains Mono, monospace" font-size="12">TS</text><text x="72" y="240" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">Finance-Tracker.tsx</text>
+      <text x="20" y="270" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12">▾ config/</text>
+      <text x="36" y="294" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="12">{}</text><text x="56" y="294" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">feature-flags.json</text>
+      <text x="36" y="318" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="12">{}</text><text x="56" y="318" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">learning.json</text>
+      <text x="20" y="348" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12">▾ public/</text>
+      <text x="36" y="372" fill="#E06C75" font-family="JetBrains Mono, monospace" font-size="11.5">PDF</text><text x="64" y="372" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11">Kazi_Hamza_CV.pdf</text>
+    </g>
+    <g transform="translate(0, 480)">
+      <line x1="0" y1="0" x2="240" y2="0" stroke="#2B303B" />
+      <rect x="0" y="1" width="240" height="24" fill="#21252B" />
+      <text x="14" y="17" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="11" font-weight="700">▾ SOCIALS &amp; TELEMETRY</text>
+      <text x="18" y="46" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5">↗ GitHub (@KaziShahHamza)</text>
+      <text x="18" y="70" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">↗ LinkedIn</text>
+      <text x="18" y="94" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">↗ X (Twitter)</text>
+      <text x="18" y="118" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">↗ Dev.to</text>
+      <text x="18" y="142" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="11.5">↓ Download CV</text>
+    </g>
+  </g>
+
+  <!-- Editor Tabs + Breadcrumbs -->
+  <g id="Editor_Tab_Bar" transform="translate(288, 74)">
+    <rect width="1152" height="38" fill="#181A1F" />
+    <line x1="0" y1="38" x2="1152" y2="38" stroke="#2B303B" />
+    <rect x="0" y="0" width="156" height="38" fill="#1E2127" stroke="#2B303B" />
+      <rect x="0" y="0" width="156" height="2.5" fill="#007ACC" />
+      <text x="16" y="23" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TS</text>
+      <text x="38" y="23" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Home.tsx</text><rect x="156" y="0" width="150" height="38" fill="#181A1F" stroke="#2B303B" />
+      
+      <text x="172" y="23" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TS</text>
+      <text x="194" y="23" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="12.5" font-weight="400">Projects.tsx</text><rect x="306" y="0" width="136" height="38" fill="#181A1F" stroke="#2B303B" />
+      
+      <text x="322" y="23" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TS</text>
+      <text x="344" y="23" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="12.5" font-weight="400">About.tsx</text><rect x="442" y="0" width="144" height="38" fill="#181A1F" stroke="#2B303B" />
+      
+      <text x="458" y="23" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TS</text>
+      <text x="480" y="23" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="12.5" font-weight="400">Contact.tsx</text>
+    <rect x="0" y="38" width="1152" height="28" fill="#1E2127" />
+    <line x1="0" y1="66" x2="1152" y2="66" stroke="#2B303B" />
+    <text x="20" y="56" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11.5">src &gt; pages &gt; <tspan fill="#E5E9F0">Home.tsx &gt; PortfolioWorkbench</tspan></text>
+  </g>
+
+  <!-- Bottom Status Bar -->
+  <g id="VSCode_Bottom_Status_Bar" transform="translate(0, 4184)">
+    <rect width="1440" height="36" fill="#007ACC" />
+    <rect width="52" height="36" fill="#16825D" />
+    <text x="26" y="22.5" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">&gt;&lt;</text>
+    <text x="68" y="22.5" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">⎇ main*</text>
+    <text x="148" y="22.5" fill="#E0F2FE" font-family="JetBrains Mono, monospace" font-size="11.5">⊗ 0   ⚠ 0   TypeScript JSX</text>
+    <text x="1420" y="22.5" text-anchor="end" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Dhaka, Bangladesh 🇧🇩 · UTC+6:00 · Prettier ✓</text>
+  </g>
+
+  <!-- Hero Section -->
+  <g transform="translate(320, 168)">
+    <rect width="1088" height="444" rx="10" fill="#1E2127" stroke="url(#vscCardStroke)" stroke-width="1.2" />
+    <g transform="translate(32, 28)">
+      <rect width="248" height="30" rx="6" fill="#98C379" fill-opacity="0.14" stroke="#98C379" stroke-opacity="0.45" />
+      <circle cx="15" cy="15" r="4" fill="#98C379" />
+      <text x="27" y="19.5" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">Available for Full-Stack &amp; AI</text>
+      <rect x="260" y="0" width="276" height="30" rx="6" fill="#181A1F" stroke="#333842" />
+      <text x="274" y="19.5" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">Dhaka, Bangladesh 🇧🇩 · UTC+6:00</text>
+      <text x="0" y="66" fill="#5C6370" font-family="JetBrains Mono, monospace" font-size="13.5">// export default function Developer() {</text>
+      <text x="0" y="132" fill="url(#vscNameGrad)" font-family="Inter, sans-serif" font-size="58" font-weight="800">Kazi Shah Hamza</text>
+      <text x="0" y="168" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="21" font-weight="600">CSE Graduate &amp; Full-Stack Developer (AI/ML &amp; C++ DSA)</text>
+      <text x="0" y="202" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="15">Architecting modular full-stack web applications, deterministic backend APIs,</text>
+      <text x="0" y="226" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="15">and applied AI/ML tooling backed by strong C++ algorithmic fundamentals.</text>
+      <rect x="0" y="254" width="196" height="44" rx="7" fill="url(#vscPrimaryBtn)" />
+      <text x="98" y="280.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">Explore Projects →</text>
+      <rect x="210" y="254" width="160" height="44" rx="7" fill="#181A1F" stroke="#3E4451" />
+      <text x="290" y="280.5" text-anchor="middle" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Contact Me ↗</text>
+      <g transform="translate(0, 320)">
+        <rect width="174" height="34" rx="6" fill="#181A1F" stroke="#333842" /><text x="87" y="21" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">@KaziShahHamza</text>
+        <rect x="184" width="106" height="34" rx="6" fill="#181A1F" stroke="#333842" /><text x="237" y="21" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">LinkedIn</text>
+        <rect x="300" width="66" height="34" rx="6" fill="#181A1F" stroke="#333842" /><text x="333" y="21" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">𝕏</text>
+        <rect x="376" width="98" height="34" rx="6" fill="#181A1F" stroke="#333842" /><text x="425" y="21" text-anchor="middle" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5">Dev.to</text>
+        <rect x="484" width="136" height="34" rx="6" fill="#007ACC" fill-opacity="0.16" stroke="#007ACC" /><text x="552" y="21" text-anchor="middle" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Download CV ↓</text>
+      </g>
+    </g>
+    <g transform="translate(744, 24)">
+      <rect width="320" height="332" rx="8" fill="#181A1F" stroke="#333842" />
+      <rect width="320" height="30" rx="8" fill="#21252B" stroke="#333842" />
+      <text x="14" y="19" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="11">IMG</text>
+      <text x="44" y="19" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11">portrait.png (1:1)</text>
+      <image href="data:image/jpeg;base64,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" x="16" y="44" width="288" height="240" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-desk-portrait)" />
+      <text x="16" y="312" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="10.5">Kazi Shah Hamza · B.Sc. CSE</text>
+      <text x="304" y="312" text-anchor="end" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="10.5">C++ / TS</text>
+    </g>
+    <g transform="translate(32, 384)">
+      <rect width="1024" height="44" rx="7" fill="#181A1F" stroke="#2B303B" />
+      <text x="16" y="26.5" fill="#636D83" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">STACK:</text>
+      <text x="78" y="26.5" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="12" font-weight="600">▲ Next.js   ·   TS TypeScript   ·   ⚛ React   ·   ≈ Tailwind   ·   ⬡ Node.js   ·   ◉ PostgreSQL   ·   🍃 MongoDB   ·   ⬡ C++   ·   🐍 Python</text>
+    </g>
+  </g>
+
+  <!-- 01 // Real GitHub Telemetry + Tech Myth True/False Replacement Slot -->
+  <g transform="translate(320, 650)">
+    <text x="0" y="0" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">01 // CUSTOM TELEMETRY PANEL (BEFORE PROJECTS)</text>
+    <text x="0" y="30" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="700">Coding Activity &amp; Tech Myth Quiz</text>
+
+    <g transform="translate(0, 48)">
+      <rect width="736" height="356" rx="10" fill="#1E2127" stroke="#2B303B" />
+      <rect width="736" height="34" rx="10" fill="#21252B" stroke="#2B303B" />
+      <text x="16" y="21" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">TELEMETRY // github.com/KaziShahHamza</text>
+      <text x="720" y="21" text-anchor="end" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="10.5">● LIVE API SYNC</text>
+      <g transform="translate(20, 50)">
+        <rect width="164" height="62" rx="6" fill="#181A1F" stroke="#2B303B" /><text x="12" y="22" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="11">Contributions (1Y)</text><text x="12" y="46" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">915</text>
+        <rect x="176" width="164" height="62" rx="6" fill="#181A1F" stroke="#2B303B" /><text x="188" y="22" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="11">Public Repos</text><text x="188" y="46" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">52</text>
+        <rect x="352" width="164" height="62" rx="6" fill="#181A1F" stroke="#2B303B" /><text x="364" y="22" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="11">Current Streak</text><text x="364" y="46" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">37 Days</text>
+        <rect x="528" width="168" height="62" rx="6" fill="#181A1F" stroke="#2B303B" /><text x="540" y="22" fill="#9DA5B4" font-family="Inter, sans-serif" font-size="11">Total PRs</text><text x="540" y="46" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">104</text>
+      </g>
+      <g transform="translate(20, 134)">
+        <text x="0" y="0" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">TOP LANGUAGES: TypeScript 44% · JavaScript 36% · C++ / Python / Other 20%</text>
+        <rect x="0" y="10" width="308" height="8" rx="3" fill="#61AFEF" />
+        <rect x="312" y="10" width="250" height="8" rx="3" fill="#E5C07B" />
+        <rect x="566" y="10" width="130" height="8" rx="3" fill="#98C379" />
+      </g>
+      <g transform="translate(20, 206)">
+        <text x="0" y="0" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">52-WEEK CONTRIBUTION HEATMAP</text>
+        <rect x="0.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="0.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="0.0" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="0.0" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="0.0" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="0.0" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="0.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="13.5" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="13.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="13.5" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="13.5" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="13.5" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="13.5" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="13.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="27.0" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="27.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="27.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="27.0" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="27.0" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="27.0" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="27.0" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="40.5" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="40.5" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="40.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="40.5" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="40.5" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="40.5" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="40.5" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="54.0" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="54.0" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="54.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="54.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="54.0" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="54.0" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="54.0" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="67.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="67.5" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="67.5" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="67.5" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="67.5" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="67.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="67.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="81.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="81.0" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="81.0" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="81.0" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="81.0" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="81.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="81.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="94.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="94.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="94.5" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="94.5" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="94.5" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="94.5" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="94.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="108.0" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="108.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="108.0" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="108.0" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="108.0" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="108.0" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="108.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="121.5" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="121.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="121.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="121.5" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="121.5" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="121.5" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="121.5" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="135.0" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="135.0" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="135.0" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="135.0" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="135.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="135.0" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="135.0" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="148.5" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="148.5" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="148.5" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="148.5" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="148.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="148.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="148.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="162.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="162.0" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="162.0" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="162.0" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="162.0" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="162.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="162.0" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="175.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="175.5" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="175.5" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="175.5" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="175.5" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="175.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="175.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="189.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="189.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="189.0" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="189.0" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="189.0" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="189.0" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="189.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="202.5" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="202.5" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="202.5" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="202.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="202.5" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="202.5" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="202.5" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="216.0" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="216.0" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="216.0" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="216.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="216.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="216.0" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="216.0" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="229.5" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="229.5" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="229.5" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="229.5" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="229.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="229.5" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="229.5" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="243.0" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="243.0" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="243.0" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="243.0" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="243.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="243.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="243.0" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="256.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="256.5" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="256.5" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="256.5" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="256.5" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="256.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="256.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="270.0" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="270.0" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="270.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="270.0" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="270.0" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="270.0" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="270.0" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="283.5" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="283.5" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="283.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="283.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="283.5" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="283.5" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="283.5" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="297.0" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="297.0" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="297.0" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="297.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="297.0" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="297.0" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="297.0" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="310.5" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="310.5" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="310.5" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="310.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="310.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="310.5" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="310.5" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="324.0" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="324.0" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="324.0" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="324.0" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="324.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="324.0" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="324.0" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="337.5" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="337.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="337.5" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="337.5" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="337.5" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="337.5" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="337.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="351.0" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="351.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="351.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="351.0" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="351.0" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="351.0" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="351.0" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="364.5" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="364.5" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="364.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="364.5" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="364.5" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="364.5" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="364.5" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="378.0" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="378.0" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="378.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="378.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="378.0" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="378.0" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="378.0" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="391.5" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="391.5" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="391.5" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="391.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="391.5" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="391.5" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="391.5" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="405.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="405.0" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="405.0" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="405.0" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="405.0" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="405.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="405.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="418.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="418.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="418.5" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="418.5" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="418.5" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="418.5" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="418.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="432.0" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="432.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="432.0" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="432.0" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="432.0" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="432.0" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="432.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="445.5" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="445.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="445.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="445.5" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="445.5" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="445.5" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="445.5" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="459.0" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="459.0" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="459.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="459.0" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="459.0" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="459.0" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="459.0" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="472.5" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="472.5" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="472.5" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="472.5" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="472.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="472.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="472.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="486.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="486.0" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="486.0" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="486.0" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="486.0" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="486.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="486.0" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="499.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="499.5" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="499.5" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="499.5" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="499.5" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="499.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="499.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="513.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="513.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="513.0" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="513.0" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="513.0" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="513.0" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="513.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="526.5" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="526.5" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="526.5" y="41.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="526.5" y="54.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="526.5" y="68.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="526.5" y="81.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="526.5" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="540.0" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="540.0" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="540.0" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="540.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="540.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="540.0" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="540.0" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="553.5" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="553.5" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="553.5" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="553.5" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="553.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="553.5" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="553.5" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="567.0" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="567.0" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="567.0" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="567.0" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="567.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="567.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="567.0" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="580.5" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="580.5" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="580.5" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="580.5" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="580.5" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="580.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="580.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="594.0" y="14.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="594.0" y="27.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="594.0" y="41.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="594.0" y="54.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="594.0" y="68.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="594.0" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="594.0" y="95.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="607.5" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="607.5" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="607.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="607.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="607.5" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="607.5" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="607.5" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="621.0" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="621.0" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="621.0" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="621.0" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="621.0" y="68.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="621.0" y="81.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="621.0" y="95.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="634.5" y="14.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="634.5" y="27.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="634.5" y="41.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="634.5" y="54.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="634.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="634.5" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="634.5" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="648.0" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="648.0" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="648.0" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="648.0" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="648.0" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="648.0" y="81.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="648.0" y="95.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="661.5" y="14.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="661.5" y="27.5" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="661.5" y="41.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="661.5" y="54.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="661.5" y="68.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="661.5" y="81.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="661.5" y="95.0" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="675.0" y="14.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="675.0" y="27.5" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="675.0" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="675.0" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="675.0" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="675.0" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="675.0" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="688.5" y="14.0" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="688.5" y="27.5" width="10" height="10" rx="2" fill="#98C379"/>
+        <rect x="688.5" y="41.0" width="10" height="10" rx="2" fill="#282C34"/>
+        <rect x="688.5" y="54.5" width="10" height="10" rx="2" fill="#2C5E3B"/>
+        <rect x="688.5" y="68.0" width="10" height="10" rx="2" fill="#377B49"/>
+        <rect x="688.5" y="81.5" width="10" height="10" rx="2" fill="#469658"/>
+        <rect x="688.5" y="95.0" width="10" height="10" rx="2" fill="#98C379"/>
+      </g>
+    </g>
+
+    <!-- Tech Myth True/False Card (Replaces Hidden LeetCode Slot) -->
+    <g transform="translate(756, 48)">
+      <rect width="332" height="356" rx="10" fill="#1E2127" stroke="#007ACC" stroke-opacity="0.6" />
+      <rect width="332" height="34" rx="10" fill="#21252B" />
+      <text x="16" y="21" fill="#C678DD" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TECH_MYTH_QUIZ.tsx</text>
+      <text x="316" y="21" text-anchor="end" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="11">🔥 Streak: 3</text>
+      <text x="20" y="66" fill="#9DA5B4" font-family="JetBrains Mono, monospace" font-size="11">MYTH OR FACT · Q1/5</text>
+      <text x="20" y="100" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="600">Next.js Server Components</text>
+      <text x="20" y="122" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="600">send zero component JS to</text>
+      <text x="20" y="144" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="600">the browser bundle.</text>
+      <rect x="20" y="182" width="140" height="44" rx="7" fill="#98C379" fill-opacity="0.16" stroke="#98C379" />
+      <text x="90" y="209" text-anchor="middle" fill="#98C379" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">TRUE</text>
+      <rect x="172" y="182" width="140" height="44" rx="7" fill="#E06C75" fill-opacity="0.16" stroke="#E06C75" />
+      <text x="242" y="209" text-anchor="middle" fill="#E06C75" font-family="Inter, sans-serif" font-size="13.5" font-weight="700">FALSE</text>
+      <rect x="20" y="252" width="292" height="78" rx="6" fill="#181A1F" stroke="#2B303B" />
+      <text x="34" y="280" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11">✓ FACT: RSCs render on the</text>
+      <text x="34" y="300" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="11">server, cutting client JS!</text>
+    </g>
+  </g>
+
+  <!-- 02 // Split-Editor Curated Projects (3 projects) -->
+  <g transform="translate(320, 1094)">
+    <text x="0" y="0" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">02 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED 3)</text>
+    <text x="0" y="30" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="700">Featured Projects &amp; Figma Designs</text>
+    <g transform="translate(0, 52)">
+      <rect width="1088" height="354" rx="10" fill="#1E2127" stroke="#2B303B" />
+      <rect width="1088" height="34" rx="10" fill="#181A1F" />
+      <line x1="0" y1="34" x2="1088" y2="34" stroke="#2B303B" />
+      <line x1="628" y1="0" x2="628" y2="354" stroke="#2B303B" />
+      <rect width="220" height="34" fill="#1E2127" />
+      <rect width="220" height="2" fill="#007ACC" />
+      <text x="14" y="21" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TS</text>
+      <text x="36" y="21" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5">MediSync-BD.tsx</text>
+
+      <rect x="628" y="0" width="248" height="34" fill="#1E2127" />
+      <rect x="628" y="0" width="248" height="2" fill="#98C379" />
+      <text x="644" y="21" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="11">❖ MediSync-BD.fig [Preview]</text>
+      <rect x="962" y="5" width="114" height="24" rx="5" fill="#007ACC" fill-opacity="0.2" stroke="#007ACC" />
+      <text x="1019" y="20.5" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Open in Figma ↗</text>
+
+      <g transform="translate(24, 56)">
+        <rect width="154" height="24" rx="5" fill="#98C379" fill-opacity="0.14" stroke="#98C379" stroke-opacity="0.45" />
+        <text x="77" y="16" text-anchor="middle" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">HEALTHTECH · 2026</text>
+        <text x="0" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="25" font-weight="700">MediSync-BD</text>
+        <rect x="0" y="74" width="580" height="74" rx="7" fill="#181A1F" stroke="#2B303B" />
+        <text x="14" y="94" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">// PROBLEM_STATEMENT</text>
+        <text x="14" y="118" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13">Scattered paper prescriptions &amp; vitals delay emergency triage.</text>
+        <g transform="translate(0, 166)"><rect x="0" y="0" width="121" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="60.5" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">▲ Next.js</text><rect x="129" y="0" width="111" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="184.5" y="19" text-anchor="middle" fill="#56B6C2" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">⚛ React</text><rect x="248" y="0" width="141" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="318.5" y="19" text-anchor="middle" fill="#E5C07B" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">JS JavaScript</text><rect x="397" y="0" width="126" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="460.0" y="19" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">≈ Tailwind</text></g>
+        <g transform="translate(0, 218)">
+          <rect width="174" height="40" rx="7" fill="url(#vscPrimaryBtn)" />
+          <text x="87" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Read Case Study →</text>
+          <rect x="188" y="0" width="146" height="40" rx="7" fill="#181A1F" stroke="#3E4451" />
+          <text x="261" y="24.5" text-anchor="middle" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13" font-weight="600">GitHub Source ↗</text>
+        </g>
+      </g>
+
+      <g transform="translate(644, 50)">
+        <rect width="428" height="288" rx="8" fill="url(#figmaCanvasDots)" stroke="#2B303B" />
+        <rect x="16" y="16" width="396" height="256" rx="6" fill="#181A1F" stroke="#98C379" stroke-opacity="0.5" />
+        <rect x="28" y="28" width="110" height="232" rx="4" fill="#21252B" />
+        <rect x="150" y="28" width="248" height="108" rx="4" fill="#007ACC" fill-opacity="0.14" stroke="#007ACC" />
+        <rect x="150" y="148" width="248" height="112" rx="4" fill="#21252B" stroke="#333842" />
+      </g>
+    </g>
+    <g transform="translate(0, 428)">
+      <rect width="1088" height="354" rx="10" fill="#1E2127" stroke="#2B303B" />
+      <rect width="1088" height="34" rx="10" fill="#181A1F" />
+      <line x1="0" y1="34" x2="1088" y2="34" stroke="#2B303B" />
+      <line x1="628" y1="0" x2="628" y2="354" stroke="#2B303B" />
+      <rect width="220" height="34" fill="#1E2127" />
+      <rect width="220" height="2" fill="#007ACC" />
+      <text x="14" y="21" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TS</text>
+      <text x="36" y="21" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5">Seven-Wear-BD.tsx</text>
+
+      <rect x="628" y="0" width="248" height="34" fill="#1E2127" />
+      <rect x="628" y="0" width="248" height="2" fill="#E5C07B" />
+      <text x="644" y="21" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="11">❖ Seven-Wear-BD.fig [Preview]</text>
+      <rect x="962" y="5" width="114" height="24" rx="5" fill="#007ACC" fill-opacity="0.2" stroke="#007ACC" />
+      <text x="1019" y="20.5" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Open in Figma ↗</text>
+
+      <g transform="translate(24, 56)">
+        <rect width="154" height="24" rx="5" fill="#E5C07B" fill-opacity="0.14" stroke="#E5C07B" stroke-opacity="0.45" />
+        <text x="77" y="16" text-anchor="middle" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">E-COMMERCE · 2025</text>
+        <text x="0" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="25" font-weight="700">Seven-Wear-BD</text>
+        <rect x="0" y="74" width="580" height="74" rx="7" fill="#181A1F" stroke="#2B303B" />
+        <text x="14" y="94" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">// PROBLEM_STATEMENT</text>
+        <text x="14" y="118" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13">Hobbyist brands lack fast storefronts with live order tracking.</text>
+        <g transform="translate(0, 166)"><rect x="0" y="0" width="141" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="70.5" y="19" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">TS TypeScript</text><rect x="149" y="0" width="121" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="209.5" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">▲ Next.js</text><rect x="278" y="0" width="126" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="341.0" y="19" text-anchor="middle" fill="#56B6C2" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">≈ Tailwind</text></g>
+        <g transform="translate(0, 218)">
+          <rect width="174" height="40" rx="7" fill="url(#vscPrimaryBtn)" />
+          <text x="87" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Read Case Study →</text>
+          <rect x="188" y="0" width="146" height="40" rx="7" fill="#181A1F" stroke="#3E4451" />
+          <text x="261" y="24.5" text-anchor="middle" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13" font-weight="600">GitHub Source ↗</text>
+        </g>
+      </g>
+
+      <g transform="translate(644, 50)">
+        <rect width="428" height="288" rx="8" fill="url(#figmaCanvasDots)" stroke="#2B303B" />
+        <rect x="16" y="16" width="396" height="256" rx="6" fill="#181A1F" stroke="#E5C07B" stroke-opacity="0.5" />
+        <rect x="28" y="28" width="110" height="232" rx="4" fill="#21252B" />
+        <rect x="150" y="28" width="248" height="108" rx="4" fill="#007ACC" fill-opacity="0.14" stroke="#007ACC" />
+        <rect x="150" y="148" width="248" height="112" rx="4" fill="#21252B" stroke="#333842" />
+      </g>
+    </g>
+    <g transform="translate(0, 804)">
+      <rect width="1088" height="354" rx="10" fill="#1E2127" stroke="#2B303B" />
+      <rect width="1088" height="34" rx="10" fill="#181A1F" />
+      <line x1="0" y1="34" x2="1088" y2="34" stroke="#2B303B" />
+      <line x1="628" y1="0" x2="628" y2="354" stroke="#2B303B" />
+      <rect width="220" height="34" fill="#1E2127" />
+      <rect width="220" height="2" fill="#007ACC" />
+      <text x="14" y="21" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TS</text>
+      <text x="36" y="21" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11.5">Finance-Tracker.tsx</text>
+
+      <rect x="628" y="0" width="248" height="34" fill="#1E2127" />
+      <rect x="628" y="0" width="248" height="2" fill="#C678DD" />
+      <text x="644" y="21" fill="#C678DD" font-family="JetBrains Mono, monospace" font-size="11">❖ Finance-Tracker.fig [Preview]</text>
+      <rect x="962" y="5" width="114" height="24" rx="5" fill="#007ACC" fill-opacity="0.2" stroke="#007ACC" />
+      <text x="1019" y="20.5" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Open in Figma ↗</text>
+
+      <g transform="translate(24, 56)">
+        <rect width="154" height="24" rx="5" fill="#C678DD" fill-opacity="0.14" stroke="#C678DD" stroke-opacity="0.45" />
+        <text x="77" y="16" text-anchor="middle" fill="#C678DD" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">FINTECH · 2025</text>
+        <text x="0" y="58" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="25" font-weight="700">Finance-Tracker</text>
+        <rect x="0" y="74" width="580" height="74" rx="7" fill="#181A1F" stroke="#2B303B" />
+        <text x="14" y="94" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">// PROBLEM_STATEMENT</text>
+        <text x="14" y="118" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13">Multi-currency personal expenses are hard to reconcile cleanly.</text>
+        <g transform="translate(0, 166)"><rect x="0" y="0" width="136" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="68.0" y="19" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">▲ Next.js 15</text><rect x="144" y="0" width="141" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="214.5" y="19" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">TS TypeScript</text><rect x="293" y="0" width="126" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="356.0" y="19" text-anchor="middle" fill="#ABB2BF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Ex Express</text><rect x="427" y="0" width="121" height="30" rx="6" fill="#181A1F" stroke="#333842" /><text x="487.5" y="19" text-anchor="middle" fill="#98C379" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">🍃 MongoDB</text></g>
+        <g transform="translate(0, 218)">
+          <rect width="174" height="40" rx="7" fill="url(#vscPrimaryBtn)" />
+          <text x="87" y="24.5" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">Read Case Study →</text>
+          <rect x="188" y="0" width="146" height="40" rx="7" fill="#181A1F" stroke="#3E4451" />
+          <text x="261" y="24.5" text-anchor="middle" fill="#E5E9F0" font-family="Inter, sans-serif" font-size="13" font-weight="600">GitHub Source ↗</text>
+        </g>
+      </g>
+
+      <g transform="translate(644, 50)">
+        <rect width="428" height="288" rx="8" fill="url(#figmaCanvasDots)" stroke="#2B303B" />
+        <rect x="16" y="16" width="396" height="256" rx="6" fill="#181A1F" stroke="#C678DD" stroke-opacity="0.5" />
+        <rect x="28" y="28" width="110" height="232" rx="4" fill="#21252B" />
+        <rect x="150" y="28" width="248" height="108" rx="4" fill="#007ACC" fill-opacity="0.14" stroke="#007ACC" />
+        <rect x="150" y="148" width="248" height="112" rx="4" fill="#21252B" stroke="#333842" />
+      </g>
+    </g>
+  </g>
+
+  <!-- 03 // config/learning.json -->
+  <g transform="translate(320, 2306)">
+    <text x="0" y="0" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">03 // config/learning.json</text>
+    <text x="0" y="30" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="700">Learning &amp; Planned to Learn</text>
+    <rect x="0" y="52" width="532" height="240" rx="10" fill="#1E2127" stroke="#2B303B" />
+    <text x="24" y="86" fill="#98C379" font-family="Inter, sans-serif" font-size="16" font-weight="700">● Currently Learning</text>
+    <text x="24" y="124" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="13">• System Design · Docker · AI Agents</text>
+    <rect x="556" y="52" width="532" height="240" rx="10" fill="#1E2127" stroke="#2B303B" />
+    <text x="580" y="86" fill="#61AFEF" font-family="Inter, sans-serif" font-size="16" font-weight="700">● Planned to Learn</text>
+    <text x="580" y="124" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="13">• AWS Cloud · GraphQL · Rust</text>
+  </g>
+
+  <!-- 04 // Integrated Terminal Output Quiz -->
+  <g transform="translate(320, 2650)">
+    <text x="0" y="0" fill="#C678DD" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">04 // INTEGRATED TERMINAL (OUTPUT QUIZ)</text>
+    <text x="0" y="30" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="26" font-weight="700">Test Your Dev Instincts</text>
+    <rect x="0" y="52" width="1088" height="360" rx="10" fill="#181A1F" stroke="url(#vscCardStroke)" />
+    <rect x="0" y="52" width="1088" height="38" rx="10" fill="#21252B" />
+    <text x="24" y="75" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="700">TERMINAL</text>
+    <text x="24" y="126" fill="#98C379" font-family="JetBrains Mono, monospace" font-size="12.5">kazi@pop-os:~/portfolio$ npx dev-quiz --mode=output</text>
+    <rect x="24" y="148" width="510" height="230" rx="8" fill="#111317" stroke="#2B303B" />
+    <text x="40" y="186" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="13">console.log("1: Start");</text>
+    <text x="40" y="216" fill="#E5E9F0" font-family="JetBrains Mono, monospace" font-size="13">setTimeout(() =&gt; console.log("2: Timer"), 0);</text>
+    <text x="40" y="246" fill="#C678DD" font-family="JetBrains Mono, monospace" font-size="13">Promise.resolve().then(() =&gt; console.log("3: Micro"));</text>
+    <text x="40" y="276" fill="#61AFEF" font-family="JetBrains Mono, monospace" font-size="13">console.log("4: End");</text>
+    <rect x="560" y="148" width="500" height="48" rx="7" fill="#1E2127" stroke="#2B303B" /><text x="578" y="177" fill="#ABB2BF" font-family="JetBrains Mono, monospace" font-size="12.5">A.  1: Start → 2: Timer → 3: Micro → 4: End</text>
+    <rect x="560" y="208" width="500" height="48" rx="7" fill="#007ACC" fill-opacity="0.22" stroke="#007ACC" /><text x="578" y="237" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">B.  1: Start → 4: End → 3: Micro → 2: Timer  ✓</text>
+  </g>
+
+  <!-- Building Next + Contact CTA -->
+  <g transform="translate(320, 3120)">
+    <rect width="1088" height="160" rx="10" fill="#1E2127" stroke="#2B303B" />
+    <text x="28" y="42" fill="#E5C07B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">BUILDING NEXT · ROADMAP</text>
+    <text x="28" y="84" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="22" font-weight="700">Autonomous Code Review &amp; Repo Triage Agent</text>
+    <rect x="854" y="56" width="206" height="44" rx="7" fill="#181A1F" stroke="#007ACC" /><text x="957" y="83" text-anchor="middle" fill="#61AFEF" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">Explore Roadmap →</text>
+
+    <rect y="192" width="1088" height="220" rx="12" fill="#1E2127" stroke="url(#vscCardStroke)" />
+    <text x="544" y="264" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="32" font-weight="800">Have a role or project in mind?</text>
+    <rect x="448" y="300" width="192" height="48" rx="8" fill="url(#vscPrimaryBtn)" /><text x="544" y="329" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="700">Get in Touch →</text>
+  </g>
+</svg>

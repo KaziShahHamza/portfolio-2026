@@ -8,7 +8,7 @@ This file is the authoritative engineering specification for **Antigravity** and
 - **v1 Routes:**
   - `/` (`Home.tsx`) — Full-length workbench landing page
   - `/projects` (`Projects.tsx`) — Curated 2–5 projects + Building Next roadmap
-  - `/projects/[slug]` (`MediSync-BD.tsx`, `Seven-Wear-BD.tsx`, `Finance-Tracker.tsx`, `wildfire-prediction-app.tsx`) — Case Study
+  - `/projects/[slug]` (`MediSync-BD.tsx`, `Seven-Wear-BD.tsx`, `wildfire-prediction-app.tsx`, `RecipeBook-JavaFX.tsx`) — Case Study
   - `/about` (`About.tsx`) — Bio, education, layered skills
   - `/contact` (`Contact.tsx`) — Contact form, availability, socials
 - **v2 Deferred:** `/writing` (Dev.to API sync) is out of scope for v1.
@@ -32,7 +32,7 @@ The IDE chrome is **functional**, not decorative:
 2. **VS Code Title Bar (`42px`):**
    - Window controls (`#E06C75`, `#E5C07B`, `#98C379`), menu labels, centered **Command Palette trigger** (`KaziShahHamza — portfolio-2026 (Workspace)` — opens on click or `Ctrl+K` / `Cmd+K` to jump to any page, project, or action), **Dark/Light toggle**, and **`Download CV ↓`** button.
 3. **Activity Bar (`48px` desktop) & File Explorer (`240px` desktop):**
-   - Clicking Explorer files (`Home.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx`, `MediSync-BD.tsx`, `Seven-Wear-BD.tsx`, `Finance-Tracker.tsx`) navigates via Next.js `<Link>` / `useRouter` and syncs the active Editor Tab.
+   - Clicking Explorer files (`Home.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx`, `MediSync-BD.tsx`, `Seven-Wear-BD.tsx`, `wildfire-prediction-app.tsx`, `RecipeBook-JavaFX.tsx`) navigates via Next.js `<Link>` / `useRouter` and syncs the active Editor Tab.
    - Clicking `config/feature-flags.json` or `config/learning.json` scrolls/navigates to that section.
    - Clicking `public/Kazi_Hamza_CV.pdf` triggers CV download/preview.
    - **Mobile (`< 768px`):** Hide the persistent Activity Bar and File Explorer; render a top-left Explorer toggle icon in the Title Bar that opens the File Explorer as a **slide-out drawer**. Keep Editor Tabs horizontally scrollable.
@@ -45,7 +45,7 @@ The IDE chrome is **functional**, not decorative:
   - **When `"false"`:** Completely hide LeetCode stats (no locked card, no `74/100` teaser). **In its place** beside the GitHub Telemetry Panel (`01 // CUSTOM TELEMETRY PANEL`), render the **Tech Myth True/False & Dev Quiz** card so the 2-column grid remains balanced.
   - **When `"true"`:** Render `LeetCodeStatsCard` beside `GitHubStatsCard`, and render the Dev Quiz in the Integrated Terminal section below.
 - **Curated Projects Limit:**
-  - Show **only 2–5 curated flagship projects** (`MediSync-BD`, `Seven-Wear-BD`, `Finance-Tracker`, `wildfire-prediction-app`), never all 52 GitHub repos.
+  - Show **only 2–5 curated flagship projects** (`MediSync-BD`, `Seven-Wear-BD`, `wildfire-prediction-app`, `RecipeBook-JavaFX`), never all GitHub repos.
 
 ## 5. Dual Theme Color Tokens
 ### Dark Mode (Default — VS Code One Dark Pro)
