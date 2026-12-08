@@ -1,0 +1,71 @@
+# Implementation Plan — VS Code + Pop!_OS Portfolio (`plan.md`)
+
+**Owner:** Kazi Shah Hamza (`KaziShahHamza`)
+**Target Agent:** Antigravity
+**Architecture:** Next.js (App Router) + TypeScript + Plain Tailwind CSS + Framer Motion
+**Deployment:** Vercel (Frontend-Only, Zero Database)
+
+---
+
+## 1. Real Data & Content Grounding
+Use real portfolio data (no synthetic placeholder numbers):
+- **GitHub Stats (`@KaziShahHamza`):** 915 contributions (last year), 52 total public repos, 37-day current streak, language breakdown (TypeScript, JavaScript, Jupyter Notebook, CSS, C++, Python).
+- **Curated Projects (Show 2–5 only, not all 52):**
+  1. `MediSync-BD` — Personal health platform (medications, vitals, AI chat, A4 emergency card). Stack: Next.js, React, JavaScript, Tailwind CSS.
+  2. `Seven-Wear-BD` — Minimalist online storefront & admin panel with live order tracking. Stack: TypeScript, Next.js, Tailwind CSS.
+  3. `Finance-Tracker` — Multi-currency personal finance tracker. Stack: Next.js 15, TypeScript, Express, MongoDB Atlas, Tailwind CSS.
+  4. `wildfire-prediction-app` — Live ML web app from university wildfire prediction thesis. Stack: Python, ML, Web UI.
+- **LeetCode Gate (`NEXT_PUBLIC_SHOW_LEETCODE=false`):**
+  - Hidden completely until 100+ problems are solved.
+  - While hidden, the **Tech Myth True/False & Dev Quiz** occupies the right-hand slot in `01 // CUSTOM TELEMETRY PANEL` beside GitHub Telemetry.
+
+---
+
+## 2. Interactive IDE Shell & Pages
+
+### Global Shell (`src/components/ide/`)
+- **Pop!_OS Top Bar:** Workspace label, live `Asia/Dhaka` (`UTC+6:00`) clock with `Dhaka, BD 🇧🇩`, `Pop!_OS · 100%`.
+- **VS Code Title Bar:** Window controls, menu bar, `Ctrl+K` / `Cmd+K` **Command Palette**, Dark/Light toggle (**One Dark Pro** ↔ **VS Code Light Modern**), `Download CV ↓`.
+- **Activity Bar + File Explorer (Desktop) / Slide-Out Drawer (Mobile):** Live Next.js routing for `Home.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx`, project files, `config/*.json`, and `Kazi_Hamza_CV.pdf`.
+- **Editor Tabs + Breadcrumbs + Bottom Status Bar:** Tracks active route dynamically.
+
+### Page Breakdown
+1. **Home (`/` — `Home.tsx`):**
+   - **Hero Workbench:** `// export default function Developer() {`, animated gradient `Kazi Shah Hamza`, `Dhaka, Bangladesh 🇧🇩 · UTC+6:00`, CTAs, social icon buttons, `IMG portrait.png (1:1)` preview tab (`hamza-portfolio.jpg`), and `STACK:` icon+name bar.
+   - **01 // Custom Telemetry Panel (Before Projects):** Live GitHub stats + 52-week contribution heatmap on the left; **Tech Myth True/False Quiz** on the right (swaps to LeetCode stats when `SHOW_LEETCODE=true`).
+   - **02 // Split-Editor Project Inspectors:** Left pane shows Problem Statement, Techs Used (icon+name), `Read Case Study →`, `GitHub Source ↗`; right pane shows `.fig [Preview]` dotted Figma canvas + `Open in Figma ↗`.
+   - **03 // `config/learning.json`:** Currently Learning (`System Design`, `Docker`, `AI Agents`) vs. Planned to Learn (`AWS`, `GraphQL`, `Rust`).
+   - **04 // Integrated Terminal:** Interactive **Guess the Output** / **True-False** terminal quiz with streak counter.
+   - **Building Next · v2 + Contact CTA + Workspace Footer.**
+2. **Projects (`/projects` — `Projects.tsx`):** Category filter (`All`, `Full-Stack`, `E-Commerce`, `AI/ML`), Split-Editor Project+Figma inspectors, and **Building Next** roadmap cards.
+3. **Case Study (`/projects/[slug]`):** Live Demo / GitHub / Figma links, App + Figma previews, **Problem Statement**, **Motivation**, **Target User Profiles**, **System Architecture** diagram, and **Techs Used** icon+name pills.
+4. **About (`/about` — `About.tsx`):** Bio, CSE education, layered skills, engineering approach.
+5. **Contact (`/contact` — `Contact.tsx`):** Availability status, validated contact form (`/api/contact` + Resend), direct social links.
+
+---
+
+## 3. Phased Build Plan for Antigravity
+
+### Phase 1: Scaffold & Dual-Theme Tokens
+- [ ] Initialize Next.js App Router (TypeScript, Tailwind CSS, `src/`).
+- [ ] Install `framer-motion`, `lucide-react`, `next-themes`, `resend`.
+- [ ] Configure `Inter` and `JetBrains Mono` via `next/font/google`.
+- [ ] Define CSS variables for **VS Code One Dark Pro** and **VS Code Light Modern** in `globals.css`.
+
+### Phase 2: Functional VS Code Shell
+- [ ] Build `PopOSBar` (live `UTC+6:00` Dhaka clock), `TitleBar` (Dark/Light toggle + `Download CV`), `ActivityBar`, `FileExplorer`, and mobile `SlideOutDrawer`.
+- [ ] Build `EditorTabs`, `Breadcrumbs`, `StatusBar`, and `CommandPalette` (`Ctrl+K` / `Cmd+K`).
+
+### Phase 3: Data, Telemetry & Quiz
+- [ ] Create `src/data/profile.ts`, `projects.ts`, `roadmap.ts`, `learning.ts`, and `quiz.ts`.
+- [ ] Implement `src/lib/github.ts` (real GitHub API with ISR `revalidate: 3600` + fallback) and `src/lib/feature-flags.ts`.
+- [ ] Build `GitHubTelemetry`, `TechMythQuizCard` (shown when `SHOW_LEETCODE=false`), `LeetCodeStatsCard` (shown when `SHOW_LEETCODE=true`), and `TerminalQuiz`.
+
+### Phase 4: Pages & Split-Editor Inspectors
+- [ ] Build `Home.tsx` (`/`), `Projects.tsx` (`/projects`), Case Study (`/projects/[slug]`), `About.tsx` (`/about`), and `Contact.tsx` (`/contact`) + `/api/contact`.
+- [ ] Ensure every project inspector pairs code/details with its Figma `.fig [Preview]` pane.
+
+### Phase 5: Verification & Vercel Deploy
+- [ ] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast.
+- [ ] Run `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+- [ ] Deploy to Vercel with `GITHUB_TOKEN`, `RESEND_API_KEY`, and `NEXT_PUBLIC_SHOW_LEETCODE=false`.

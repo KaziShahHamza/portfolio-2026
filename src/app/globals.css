@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  /* VS Code Light Modern */
+  --bg-backdrop: #f8f8f8;
+  --bg-topbar: #efefef;
+  --bg-sidebar: #f3f3f3;
+  --bg-editor: #ffffff;
+  --border-subtle: #e5e5e5;
+  --border-strong: #d4d4d4;
+  --accent-primary: #005fb8;
+  --syntax-blue: #005fb8;
+  --syntax-cyan: #098658;
+  --syntax-green: #16825d;
+  --syntax-yellow: #b45309;
+  --syntax-purple: #7c3aed;
+  --syntax-red: #cd3131;
+  --text-primary: #1f1f1f;
+  --text-secondary: #475569;
+  --text-muted: #6e7781;
+}
+
+.dark {
+  /* VS Code One Dark Pro */
+  --bg-backdrop: #181a1f;
+  --bg-topbar: #111317;
+  --bg-sidebar: #1b1e24;
+  --bg-editor: #1e2127;
+  --border-subtle: #2b303b;
+  --border-strong: #333842;
+  --accent-primary: #007acc;
+  --syntax-blue: #61afef;
+  --syntax-cyan: #56b6c2;
+  --syntax-green: #98c379;
+  --syntax-yellow: #e5c07b;
+  --syntax-purple: #c678dd;
+  --syntax-red: #e06c75;
+  --text-primary: #e5e9f0;
+  --text-secondary: #abb2bf;
+  --text-muted: #636d83;
+}
+
+body {
+  background-color: var(--bg-backdrop);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
