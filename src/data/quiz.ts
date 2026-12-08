@@ -6,14 +6,17 @@ export interface TechMythQuestion {
   explanation: string;
 }
 
-export interface TerminalQuizQuestion {
+export interface FunTriviaQuestion {
   id: string;
-  topic: "Cloud & Infra" | "AI & Chips" | "Tech History" | "Open Source";
+  type: "mcq" | "fill";
+  category: string;
   prompt: string;
-  scenario: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
+  hint: string;
+  options?: string[];
+  correctIndex?: number;
+  acceptedAnswers?: string[];
+  displayAnswer: string;
+  funFact: string;
 }
 
 export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
@@ -33,16 +36,16 @@ export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
       "Nvidia started as an AI chip company in the 1990s specifically to train neural networks.",
     answer: false,
     explanation:
-      "False! Nvidia was founded in 1993 to build 3D graphics chips for PC gaming. Its CUDA platform later became the backbone of modern AI training.",
+      "False! Nvidia was founded in 1993 to build 3D graphics chips for PC gaming. Its GPUs later became the backbone of modern AI.",
   },
   {
     id: "myth-3",
     category: "Open Source",
     statement:
-      "Amazon Web Services (AWS) originally grew out of internal infrastructure built to scale Amazon.com's retail operations.",
+      "Amazon Web Services (AWS) originally grew out of internal infrastructure built to scale Amazon.com.",
     answer: true,
     explanation:
-      "True! Amazon standardized its internal compute and storage APIs, then launched S3 and EC2 publicly in 2006—sparking the modern cloud industry.",
+      "True! Amazon standardized its internal servers and storage, then launched S3 and EC2 publicly in 2006—sparking the modern cloud industry.",
   },
   {
     id: "myth-4",
@@ -51,68 +54,88 @@ export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
       "Most of the world's leading-edge AI and smartphone chips are manufactured inside the United States.",
     answer: false,
     explanation:
-      "False! While many chips are designed in the US (Apple, Nvidia, AMD), the vast majority of sub-5nm fabrication is done by TSMC in Taiwan.",
+      "False! While many chips are designed in the US (Apple, Nvidia, AMD), the vast majority of cutting-edge fabrication is done by TSMC in Taiwan.",
   },
   {
     id: "myth-5",
     category: "Startups",
     statement:
-      "GitHub was originally built as a weekend side project before becoming Microsoft's $7.5B acquisition.",
+      "GitHub started as a weekend side project before becoming Microsoft's $7.5B acquisition.",
     answer: true,
     explanation:
-      "True! Chris Wanstrath, PJ Hyett, and Tom Preston-Werner started GitHub in late 2007 as a side project to host Git repositories cleanly.",
+      "True! Its founders started GitHub in late 2007 as a side project to make collaborating on code easier.",
   },
 ];
 
-export const TERMINAL_QUIZ_QUESTIONS: TerminalQuizQuestion[] = [
+export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
   {
-    id: "term-1",
-    topic: "AI & Chips",
-    prompt: "Which 2017 research paper introduced the Transformer architecture behind modern LLMs?",
-    scenario: `$ cat research/milestone_2017.txt\nAuthors: Vaswani et al. (Google Brain)\nImpact : Replaced RNNs with self-attention\n         Powering GPT, Gemini, Claude & Llama`,
+    id: "fun-1",
+    type: "mcq",
+    category: "Everyday Tech",
+    prompt: "What was the very first item ever sold on eBay in 1995?",
+    hint: "It wasn't even working when the buyer bought it!",
     options: [
-      "Attention Is All You Need",
-      "Deep Residual Learning for Image Recognition",
-      "Playing Atari with Deep Reinforcement Learning",
-      "Mastering the Game of Go",
+      "A broken laser pointer",
+      "A vintage baseball card",
+      "A second-hand floppy disk",
+      "A Nokia mobile phone",
     ],
     correctIndex: 0,
-    explanation:
-      "Google researchers published 'Attention Is All You Need' in 2017, introducing the Transformer architecture that sparked the generative AI boom.",
+    displayAnswer: "A broken laser pointer",
+    funFact:
+      "It sold for $14.83! When founder Pierre Omidyar asked if the buyer knew it was broken, the buyer replied: 'I'm a collector of broken laser pointers.'",
   },
   {
-    id: "term-2",
-    topic: "Cloud & Infra",
-    prompt: "Which company originally created Kubernetes before donating it to the CNCF?",
-    scenario: `$ kubectl cluster-info --history\nOrigin : Inspired by internal 'Borg' cluster manager\nYear   : Open-sourced in 2014\nStatus : Industry standard for container orchestration`,
-    options: ["Amazon", "Google", "Meta", "Netflix"],
-    correctIndex: 1,
-    explanation:
-      "Google built Kubernetes based on over a decade of running production workloads on Borg, then donated it to the Cloud Native Computing Foundation.",
+    id: "fun-2",
+    type: "fill",
+    category: "Tech Names",
+    prompt:
+      "Fill in the blank: Before it was renamed 'Google', Larry Page and Sergey Brin originally called their search engine '______'.",
+    hint: "Think of a gentle massage on your spine (starts with B, 7 letters).",
+    acceptedAnswers: ["backrub", "back rub"],
+    displayAnswer: "BackRub",
+    funFact:
+      "They called it BackRub in 1996 because the system checked website 'backlinks' to estimate how important a page was!",
   },
   {
-    id: "term-3",
-    topic: "Open Source",
-    prompt: "Why did Linus Torvalds create Git in 2005?",
-    scenario: `$ git log --reverse --origin\nProject : Linux Kernel Source Control\nTrigger : Free license revoked for previous VCS (BitKeeper)\nGoal    : Fast, distributed, cryptographically verified commits`,
+    id: "fun-3",
+    type: "mcq",
+    category: "World Firsts",
+    prompt: "What was the first video ever uploaded to YouTube in April 2005?",
+    hint: "It's only 19 seconds long and features elephants.",
     options: [
-      "To replace GitHub's paid enterprise plan",
-      "To manage Linux kernel development after losing free BitKeeper access",
-      "As a university thesis project at Helsinki",
-      "To power Docker image registries",
+      "Charlie Bit My Finger",
+      "Me at the zoo",
+      "Evolution of Dance",
+      "First iPhone Unboxing",
     ],
     correctIndex: 1,
-    explanation:
-      "Linus Torvalds wrote the initial version of Git in about two weeks in April 2005 after the Linux kernel team lost free access to BitKeeper.",
+    displayAnswer: "Me at the zoo",
+    funFact:
+      "Co-founder Jawed Karim filmed 'Me at the zoo' in front of the elephants at the San Diego Zoo—it now has over 300 million views!",
   },
   {
-    id: "term-4",
-    topic: "Tech History",
-    prompt: "What was Netflix's famous 2011 engineering tool that randomly terminated production servers to test resilience?",
-    scenario: `$ ./resilience-test --region=us-east-1\nTarget : AWS EC2 production instances\nMethod : Deliberately inject failures during business hours\nField  : Pioneered 'Chaos Engineering'`,
-    options: ["Chaos Monkey", "Server Reaper", "Cloud Breaker", "Fault Storm"],
-    correctIndex: 0,
-    explanation:
-      "Netflix created Chaos Monkey (part of the Simian Army) during its AWS migration to ensure services stayed online even when instances died unexpectedly.",
+    id: "fun-4",
+    type: "fill",
+    category: "Everyday Tech",
+    prompt:
+      "Fill in the blank: The wireless standard '______' is named after a 10th-century Viking king who united Denmark and Norway.",
+    hint: "You use it every day to connect wireless earbuds (starts with B).",
+    acceptedAnswers: ["bluetooth", "blue tooth"],
+    displayAnswer: "Bluetooth",
+    funFact:
+      "King Harald 'Bluetooth' Gormsson united Scandinavian tribes—just like Bluetooth technology unites different devices! Even its logo combines his Norse runes.",
+  },
+  {
+    id: "fun-5",
+    type: "mcq",
+    category: "Big Tech History",
+    prompt: "Which company originally started in 1889 making handmade playing cards?",
+    hint: "Today it's famous for Mario and Zelda.",
+    options: ["Sony", "Samsung", "Nintendo", "Atari"],
+    correctIndex: 2,
+    displayAnswer: "Nintendo",
+    funFact:
+      "Nintendo was founded in Kyoto, Japan in 1889 as a hanafuda playing card company—almost a century before releasing the NES!",
   },
 ];

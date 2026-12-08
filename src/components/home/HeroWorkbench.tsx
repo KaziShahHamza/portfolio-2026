@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download, Mail } from "lucide-react";
 import { PROFILE, type SocialLink } from "@/data/profile";
+import { TechPill } from "@/components/projects/TechPill";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   switch (id) {
@@ -36,19 +37,6 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
       return <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--syntax-red)]" aria-hidden="true" />;
   }
 }
-
-const STACK_BADGES = [
-  { icon: "▲", name: "Next.js", color: "text-[var(--text-primary)]" },
-  { icon: "TS", name: "TypeScript", color: "text-[var(--syntax-blue)]" },
-  { icon: "⚛", name: "React", color: "text-[var(--syntax-cyan)]" },
-  { icon: "≈", name: "Tailwind", color: "text-[var(--syntax-blue)]" },
-  { icon: "⬡", name: "Node.js", color: "text-[var(--syntax-green)]" },
-  { icon: "◉", name: "PostgreSQL", color: "text-[var(--syntax-blue)]" },
-  { icon: "🍃", name: "MongoDB", color: "text-[var(--syntax-green)]" },
-  { icon: "C++", name: "C++", color: "text-[var(--syntax-red)]" },
-  { icon: "🐍", name: "Python", color: "text-[var(--syntax-yellow)]" },
-  { icon: "☕", name: "Java", color: "text-[var(--syntax-red)]" },
-] as const;
 
 export function HeroWorkbench() {
   const prefersReduced = useReducedMotion();
@@ -186,22 +174,34 @@ export function HeroWorkbench() {
         </div>
       </div>
 
-      {/* Bottom STACK: Bar */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-4 py-2.5">
-        <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
-          STACK:
-        </span>
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-          {STACK_BADGES.map((item) => (
-            <span
-              key={item.name}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]"
+      {/* Bottom Category-Wise Tech Stack */}
+      <div className="mt-6 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 space-y-3">
+        <div className="flex items-center justify-between font-mono text-[11px]">
+          <span className="font-bold text-[var(--text-muted)]">
+            {"// TECH_STACK (BY CATEGORY)"}
+          </span>
+          <span className="text-[10px] text-[var(--text-muted)]">
+            {PROFILE.categorizedStack.reduce((sum, g) => sum + g.items.length, 0)} technologies
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {PROFILE.categorizedStack.map((group) => (
+            <div
+              key={group.category}
+              className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-3"
             >
-              <span className={`font-mono text-[11px] ${item.color}`}>
-                {item.icon}
-              </span>
-              <span>{item.name}</span>
-            </span>
+              <div
+                className={`mb-2 font-mono text-[10.5px] font-bold uppercase tracking-wider ${group.color}`}
+              >
+                {group.category}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((tech) => (
+                  <TechPill key={tech} name={tech} size="sm" />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

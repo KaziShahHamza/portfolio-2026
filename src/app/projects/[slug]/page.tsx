@@ -173,6 +173,21 @@ export default async function ProjectCaseStudyPage({
         </div>
       </section>
 
+      {/* Techs Used (placed above Problem Statement for quick scanning) */}
+      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <p className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
+          {"// TECH_STACK"}
+        </p>
+        <h2 className="mt-1 text-base font-bold text-[var(--text-primary)]">
+          Techs Used
+        </h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <TechPill key={tech} name={tech} />
+          ))}
+        </div>
+      </section>
+
       {/* Problem Statement */}
       <section className="rounded-[10px] border border-[var(--syntax-red)]/50 bg-[var(--bg-editor)] p-5 sm:p-6">
         <p className="font-mono text-[11px] font-bold text-[var(--syntax-red)]">
@@ -220,18 +235,6 @@ export default async function ProjectCaseStudyPage({
         nodes={project.architecture}
         accentColor={project.accentColor}
       />
-
-      {/* Techs Used */}
-      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
-        <h2 className="text-base font-bold text-[var(--text-primary)]">
-          Techs Used
-        </h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <TechPill key={tech} name={tech} />
-          ))}
-        </div>
-      </section>
 
       {/* Next Case Study Footer */}
       {nextProject && (

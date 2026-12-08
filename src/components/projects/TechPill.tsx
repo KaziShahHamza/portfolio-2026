@@ -41,19 +41,35 @@ function getTechMeta(name: string): TechMeta {
   if (n.includes("react")) return { icon: Atom, color: "#61AFEF" };
   if (n.includes("typescript")) return { icon: FileCode2, color: "#3178C6" };
   if (n.includes("javascript")) return { icon: Braces, color: "#E5C07B" };
-  if (n.includes("tailwind") || n === "css")
+  if (n.includes("tailwind") || n.includes("css"))
     return { icon: Palette, color: "#56B6C2" };
   if (n.includes("vite")) return { icon: Zap, color: "#C678DD" };
   if (n.includes("node")) return { icon: Box, color: "#98C379" };
-  if (n.includes("express")) return { icon: Server, color: "#ABB2BF" };
+  if (n.includes("express") || n.includes("django") || n.includes("render"))
+    return { icon: Server, color: "#98C379" };
   if (n.includes("mongo")) return { icon: Leaf, color: "#98C379" };
   if (n.includes("postgres") || n.includes("mysql") || n.includes("sql") || n.includes("jdbc"))
     return { icon: Database, color: "#61AFEF" };
-  if (n.includes("gemini") || n.includes("ai"))
+  if (
+    n.includes("gemini") ||
+    n.includes("agentic") ||
+    n.includes("antigravity") ||
+    n.includes("codex") ||
+    n.includes("llm") ||
+    n.includes("ai")
+  )
     return { icon: Sparkles, color: "#C678DD" };
-  if (n.includes("cloudinary") || n.includes("aws") || n.includes("vercel"))
+  if (
+    n.includes("cloudinary") ||
+    n.includes("aws") ||
+    n.includes("vercel") ||
+    n.includes("hostinger") ||
+    n.includes("hosting") ||
+    n.includes("colab")
+  )
     return { icon: Cloud, color: "#61AFEF" };
-  if (n.includes("chart")) return { icon: BarChart3, color: "#E06C75" };
+  if (n.includes("chart") || n.includes("matplotlib"))
+    return { icon: BarChart3, color: "#E06C75" };
   if (n.includes("figma")) return { icon: PenTool, color: "#E06C75" };
   if (n.includes("python")) return { icon: Code2, color: "#E5C07B" };
   if (n.includes("streamlit")) return { icon: Flame, color: "#E06C75" };
@@ -61,17 +77,24 @@ function getTechMeta(name: string): TechMeta {
     return { icon: Cpu, color: "#56B6C2" };
   if (n.includes("earth") || n.includes("geemap"))
     return { icon: MapPin, color: "#98C379" };
-  if (n.includes("java") || n.includes("fxml"))
+  if (n.includes("java") || n.includes("fxml") || n.includes("netbeans"))
     return { icon: Coffee, color: "#E06C75" };
   if (n.includes("c++")) return { icon: Cpu, color: "#61AFEF" };
   if (n.includes("docker")) return { icon: Container, color: "#61AFEF" };
   if (n.includes("git")) return { icon: GitBranch, color: "#E06C75" };
   if (n.includes("linux")) return { icon: Terminal, color: "#E5C07B" };
+  if (n.includes("postman")) return { icon: Zap, color: "#E5C07B" };
   if (n.includes("jwt") || n.includes("oauth"))
     return { icon: KeyRound, color: "#E5C07B" };
   if (n.includes("zod")) return { icon: ShieldCheck, color: "#61AFEF" };
   if (n.includes("framer")) return { icon: Layers, color: "#C678DD" };
-  if (n.includes("rest") || n.includes("api") || n.includes("graphql"))
+  if (
+    n.includes("rest") ||
+    n.includes("api") ||
+    n.includes("graphql") ||
+    n.includes("wordpress") ||
+    n.includes("domain")
+  )
     return { icon: Globe, color: "#56B6C2" };
   if (n.includes("mdx") || n.includes("flag"))
     return { icon: Bot, color: "#98C379" };
