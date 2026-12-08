@@ -5,7 +5,7 @@ interface GitHubTelemetryProps {
 }
 
 const HEATMAP_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: "bg-[#282C34] dark:bg-[#282C34] bg-[#EBEDF0]",
+  0: "bg-[#EBEDF0] dark:bg-[#282C34]",
   1: "bg-[#9BE9A8] dark:bg-[#2C5E3B]",
   2: "bg-[#40C463] dark:bg-[#377B49]",
   3: "bg-[#30A14E] dark:bg-[#469658]",

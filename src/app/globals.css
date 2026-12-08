@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   /* VS Code Light Modern */
   --bg-backdrop: #f8f8f8;
   --bg-topbar: #efefef;
@@ -24,6 +25,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* VS Code One Dark Pro */
   --bg-backdrop: #181a1f;
   --bg-topbar: #111317;

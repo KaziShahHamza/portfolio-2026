@@ -47,27 +47,27 @@ Use real portfolio data (no synthetic placeholder numbers):
 ## 3. Phased Build Plan for Antigravity
 
 ### Phase 1: Scaffold & Dual-Theme Tokens
-- [ ] Initialize Next.js App Router (TypeScript, Tailwind CSS, `src/`).
-- [ ] Install `framer-motion`, `lucide-react`, `next-themes`, `resend`.
-- [ ] Configure `Inter` and `JetBrains Mono` via `next/font/google`.
-- [ ] Define CSS variables for **VS Code One Dark Pro** and **VS Code Light Modern** in `globals.css`.
+- [x] Initialize Next.js App Router (TypeScript, Tailwind CSS, `src/`).
+- [x] Install `framer-motion`, `lucide-react`, `next-themes`, `resend`.
+- [x] Configure `Inter` and `JetBrains Mono` via `next/font/google`.
+- [x] Define CSS variables for **VS Code One Dark Pro** and **VS Code Light Modern** in `globals.css`.
 
 ### Phase 2: Functional VS Code Shell
-- [ ] Build `PopOSBar` (live `UTC+6:00` Dhaka clock), `TitleBar` (Dark/Light toggle + `Download CV`), `ActivityBar`, `FileExplorer`, and mobile `SlideOutDrawer`.
-- [ ] Build `EditorTabs`, `Breadcrumbs`, `StatusBar`, and `CommandPalette` (`Ctrl+K` / `Cmd+K`).
+- [x] Build `PopOSBar` (live `UTC+6:00` Dhaka clock), `TitleBar` (Dark/Light toggle + `Download CV`), `ActivityBar`, `FileExplorer`, and mobile `SlideOutDrawer`.
+- [x] Build `EditorTabs`, `Breadcrumbs`, `StatusBar`, and `CommandPalette` (`Ctrl+K` / `Cmd+K`).
 
 ### Phase 3: Data, Telemetry & Quiz
-- [ ] Create `src/data/profile.ts`, `projects.ts`, `roadmap.ts`, `learning.ts`, and `quiz.ts`.
-- [ ] Implement `src/lib/github.ts` (real GitHub API with ISR `revalidate: 3600` + fallback) and `src/lib/feature-flags.ts`.
-- [ ] Build `GitHubTelemetry`, `TechMythQuizCard` (shown when `SHOW_LEETCODE=false`), `LeetCodeStatsCard` (shown when `SHOW_LEETCODE=true`), and `TerminalQuiz`.
+- [x] Create `src/data/profile.ts`, `projects.ts`, `roadmap.ts`, `learning.ts`, and `quiz.ts`.
+- [x] Implement `src/lib/github.ts` (real GitHub API with ISR `revalidate: 3600` + fallback) and `src/lib/feature-flags.ts`.
+- [x] Build `GitHubTelemetry`, `TechMythQuizCard` (shown when `SHOW_LEETCODE=false`), `LeetCodeStatsCard` (shown when `SHOW_LEETCODE=true`), and `TerminalQuiz`.
 
 ### Phase 4: Pages & Split-Editor Inspectors
-- [ ] Build `Home.tsx` (`/`), `Projects.tsx` (`/projects`), Case Study (`/projects/[slug]`), `About.tsx` (`/about`), and `Contact.tsx` (`/contact`) + `/api/contact`.
-- [ ] Ensure every project inspector pairs code/details with its Figma `.fig [Preview]` pane.
+- [x] Build `Home.tsx` (`/`), `Projects.tsx` (`/projects`), Case Study (`/projects/[slug]`), `About.tsx` (`/about`), and `Contact.tsx` (`/contact`) + `/api/contact`.
+- [x] Ensure every project inspector pairs code/details with its Figma `.fig [Preview]` pane.
 
 ### Phase 5: Verification & Vercel Deploy
-- [ ] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast.
-- [ ] Run `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+- [x] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast.
+- [x] Run `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 - [ ] Deploy to Vercel with `GITHUB_TOKEN`, `RESEND_API_KEY`, and `NEXT_PUBLIC_SHOW_LEETCODE=false`.
 
 ---
