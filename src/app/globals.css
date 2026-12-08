@@ -6,6 +6,9 @@
   --bg-topbar: #efefef;
   --bg-sidebar: #f3f3f3;
   --bg-editor: #ffffff;
+  --bg-surface-hover: #e8e8e8;
+  --bg-surface-active: #e4ebf5;
+  --bg-section-header: #eaeaea;
   --border-subtle: #e5e5e5;
   --border-strong: #d4d4d4;
   --accent-primary: #005fb8;
@@ -26,6 +29,9 @@
   --bg-topbar: #111317;
   --bg-sidebar: #1b1e24;
   --bg-editor: #1e2127;
+  --bg-surface-hover: #252932;
+  --bg-surface-active: #2c313a;
+  --bg-section-header: #21252b;
   --border-subtle: #2b303b;
   --border-strong: #333842;
   --accent-primary: #007acc;
