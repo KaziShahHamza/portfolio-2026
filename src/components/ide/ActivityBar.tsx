@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Files, GitBranch, Search, Terminal, User } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+
+interface ActivityBarProps {
+  sidebarOpen: boolean;
+  onToggleSidebar: () => void;
+  onOpenCommandPalette: () => void;
+}
+
+export function ActivityBar({
+  sidebarOpen,
+  onToggleSidebar,
+  onOpenCommandPalette,
+}: ActivityBarProps) {
+  const pathname = usePathname();
+  const isProjects = pathname.startsWith("/projects");
+  const isAbout = pathname === "/about";
+
+  return (
+    <aside
+      aria-label="Activity bar"
+      className="hidden md:flex w-12 shrink-0 flex-col items-center justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-backdrop)] py-2 select-none"
+    >
+      <div className="flex w-full flex-col items-center gap-1">
+        {/* Explorer Toggle */}
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          title="Explorer (Toggle Sidebar)"
+          aria-label="Toggle File Explorer"
+          className={`relative flex h-11 w-full items-center justify-center transition-colors cursor-pointer ${
+            sidebarOpen
+              ? "text-[var(--text-primary)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          }`}
+        >
+          {sidebarOpen && (
+            <span
+              className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[var(--accent-primary)]"
+              aria-hidden="true"
+            />
+          )}
+          <Files className="h-5 w-5" strokeWidth={1.7} />
+        </button>
+
+        {/* Search / Command Palette */}
+        <button
+          type="button"
+          onClick={onOpenCommandPalette}
+          title="Search & Command Palette (Ctrl+K)"
+          aria-label="Open Command Palette"
+          className="flex h-11 w-full items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+        >
+          <Search className="h-5 w-5" strokeWidth={1.7} />
+        </button>
+
+        {/* Source Control / Projects Badge */}
+        <Link
+          href="/projects"
+          title="Flagship Projects"
+          aria-label="Flagship Projects"
+          className={`relative flex h-11 w-full items-center justify-center transition-colors ${
+            isProjects
+              ? "text-[var(--text-primary)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          }`}
+        >
+          {isProjects && (
+            <span
+              className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[var(--accent-primary)]"
+              aria-hidden="true"
+            />
+          )}
+          <GitBranch className="h-5 w-5" strokeWidth={1.7} />
+          <span className="absolute right-1.5 bottom-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-primary)] px-1 text-[9px] font-bold text-white">
+            {PROJECTS.length}
+          </span>
+        </Link>
+
+        {/* Integrated Terminal Jump */}
+        <Link
+          href="/#terminal"
+          title="Integrated Terminal Quiz"
+          aria-label="Jump to Integrated Terminal"
+          className="flex h-11 w-full items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <Terminal className="h-5 w-5" strokeWidth={1.7} />
+        </Link>
+      </div>
+
+      {/* Bottom: Profile / About */}
+      <div className="flex w-full flex-col items-center gap-1 pb-1">
+        <Link
+          href="/about"
+          title="About Kazi Shah Hamza"
+          aria-label="About"
+          className={`relative flex h-11 w-full items-center justify-center transition-colors ${
+            isAbout
+              ? "text-[var(--text-primary)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+          }`}
+        >
+          {isAbout && (
+            <span
+              className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-[var(--accent-primary)]"
+              aria-hidden="true"
+            />
+          )}
+          <User className="h-5 w-5" strokeWidth={1.7} />
+        </Link>
+      </div>
+    </aside>
+  );
+}

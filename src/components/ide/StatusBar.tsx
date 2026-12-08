@@ -1,0 +1,40 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { getRouteMeta } from "./route-meta";
+
+export function StatusBar() {
+  const pathname = usePathname();
+  const meta = getRouteMeta(pathname);
+
+  return (
+    <footer className="flex h-[30px] md:h-9 w-full shrink-0 items-center justify-between bg-[var(--accent-primary)] text-white font-mono text-[10.5px] md:text-[11.5px] select-none overflow-hidden">
+      <div className="flex h-full items-center min-w-0">
+        {/* Remote Indicator Badge */}
+        <div
+          className="flex h-full w-9 md:w-[52px] shrink-0 items-center justify-center bg-[#16825D] font-bold"
+          title="SSH: portfolio-2026 (Pop!_OS)"
+        >
+          &gt;&lt;
+        </div>
+
+        {/* Git Branch */}
+        <div className="flex items-center gap-3 px-3 md:px-4 truncate">
+          <span className="font-bold">⎇ main*</span>
+          <span className="hidden sm:inline opacity-90">
+            ⊗ 0 &nbsp; ⚠ 0
+          </span>
+          <span className="opacity-90 truncate">· {meta.language}</span>
+        </div>
+      </div>
+
+      {/* Right Status Info */}
+      <div className="px-3 md:px-4 font-bold shrink-0">
+        <span className="hidden md:inline">
+          Dhaka, Bangladesh 🇧🇩 · UTC+6:00 · Prettier ✓
+        </span>
+        <span className="md:hidden">BD 🇧🇩 UTC+6</span>
+      </div>
+    </footer>
+  );
+}
