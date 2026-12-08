@@ -30,10 +30,8 @@ export function StatusBar() {
 
       {/* Right Status Info */}
       <div className="px-2.5 md:px-3 font-bold shrink-0">
-        <span className="hidden md:inline">
-          Dhaka, Bangladesh 🇧🇩 · UTC+6:00 · Prettier ✓
-        </span>
-        <span className="md:hidden">BD 🇧🇩 UTC+6</span>
+        <span className="hidden md:inline">UTF-8 · Prettier ✓</span>
+        <span className="md:hidden">Prettier ✓</span>
       </div>
     </footer>
   );

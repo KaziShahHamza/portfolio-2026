@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { ProjectItem } from "@/data/projects";
+import { TechPill } from "@/components/projects/TechPill";
 
 interface SplitProjectFigmaProps {
   project: ProjectItem;
@@ -113,12 +115,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
             {/* Techs Used Pills */}
             <div className="mt-4 flex flex-wrap gap-2">
               {project.stack.slice(0, 6).map((tech) => (
-                <span
-                  key={tech}
-                  className="inline-flex items-center rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-primary)]"
-                >
-                  {tech}
-                </span>
+                <TechPill key={tech} name={tech} />
               ))}
             </div>
           </div>
@@ -163,49 +160,64 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               </span>
             </div>
 
-            {/* Stylized IDE/App Wireframe Card */}
-            <div
-              className="my-3 rounded-[6px] border bg-[var(--bg-backdrop)] p-3.5 shadow-md"
-              style={{ borderColor: `${project.accentColor}77` }}
-            >
-              <div className="grid grid-cols-12 gap-2.5">
-                <div className="col-span-4 space-y-2 rounded bg-[var(--bg-section-header)] p-2.5">
-                  <div className="h-2 w-3/4 rounded bg-[var(--border-strong)]" />
-                  <div className="h-2 w-1/2 rounded bg-[var(--border-subtle)]" />
-                  <div className="h-2 w-5/6 rounded bg-[var(--border-subtle)]" />
-                  <div className="h-2 w-2/3 rounded bg-[var(--border-subtle)]" />
-                </div>
-                <div className="col-span-8 space-y-2.5">
-                  <div
-                    className="rounded border p-2.5"
-                    style={{
-                      borderColor: `${project.accentColor}88`,
-                      backgroundColor: `${project.accentColor}18`,
-                    }}
-                  >
-                    <div
-                      className="font-mono text-[10px] font-bold"
-                      style={{ color: project.accentColor }}
-                    >
-                      {project.title}
-                    </div>
-                    <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
-                      {currentScreen?.note}
-                    </p>
+            {/* Real App Screenshot OR Stylized Wireframe Fallback */}
+            {currentScreen?.imagePath ? (
+              <div
+                className="relative my-3 aspect-[16/10] w-full overflow-hidden rounded-[6px] border bg-[var(--bg-backdrop)] shadow-md"
+                style={{ borderColor: `${project.accentColor}77` }}
+              >
+                <Image
+                  src={currentScreen.imagePath}
+                  alt={`${project.title} — ${currentScreen.name}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-top"
+                />
+              </div>
+            ) : (
+              <div
+                className="my-3 rounded-[6px] border bg-[var(--bg-backdrop)] p-3.5 shadow-md"
+                style={{ borderColor: `${project.accentColor}77` }}
+              >
+                <div className="grid grid-cols-12 gap-2.5">
+                  <div className="col-span-4 space-y-2 rounded bg-[var(--bg-section-header)] p-2.5">
+                    <div className="h-2 w-3/4 rounded bg-[var(--border-strong)]" />
+                    <div className="h-2 w-1/2 rounded bg-[var(--border-subtle)]" />
+                    <div className="h-2 w-5/6 rounded bg-[var(--border-subtle)]" />
+                    <div className="h-2 w-2/3 rounded bg-[var(--border-subtle)]" />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                      <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                      <div className="mt-1.5 h-2 w-3/4 rounded bg-[var(--accent-primary)]/40" />
+                  <div className="col-span-8 space-y-2.5">
+                    <div
+                      className="rounded border p-2.5"
+                      style={{
+                        borderColor: `${project.accentColor}88`,
+                        backgroundColor: `${project.accentColor}18`,
+                      }}
+                    >
+                      <div
+                        className="font-mono text-[10px] font-bold"
+                        style={{ color: project.accentColor }}
+                      >
+                        {project.title}
+                      </div>
+                      <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
+                        {currentScreen?.note}
+                      </p>
                     </div>
-                    <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                      <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                      <div className="mt-1.5 h-2 w-2/3 rounded bg-[var(--syntax-green)]/40" />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
+                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
+                        <div className="mt-1.5 h-2 w-3/4 rounded bg-[var(--accent-primary)]/40" />
+                      </div>
+                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
+                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
+                        <div className="mt-1.5 h-2 w-2/3 rounded bg-[var(--syntax-green)]/40" />
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Screen Switcher Pills */}
             <div className="flex flex-wrap gap-1.5">

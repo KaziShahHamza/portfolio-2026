@@ -1,6 +1,6 @@
 export interface TechMythQuestion {
   id: string;
-  category: "JavaScript" | "Next.js" | "CSS" | "Git" | "HTTP";
+  category: "Cloud" | "AI Industry" | "Open Source" | "Hardware" | "Startups";
   statement: string;
   answer: boolean;
   explanation: string;
@@ -8,9 +8,9 @@ export interface TechMythQuestion {
 
 export interface TerminalQuizQuestion {
   id: string;
-  language: "JavaScript" | "TypeScript" | "Python";
+  topic: "Cloud & Infra" | "AI & Chips" | "Tech History" | "Open Source";
   prompt: string;
-  code: string;
+  scenario: string;
   options: string[];
   correctIndex: number;
   explanation: string;
@@ -19,89 +19,100 @@ export interface TerminalQuizQuestion {
 export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
   {
     id: "myth-1",
-    category: "JavaScript",
-    statement: "In JavaScript, `typeof null` evaluates to `\"object\"`.",
+    category: "Cloud",
+    statement:
+      "Over 90% of the world's top public cloud workloads and all top 500 supercomputers run on Linux.",
     answer: true,
     explanation:
-      "True! It's a famous legacy quirk from JS's first implementation where null had the same 0x00 type tag as objects.",
+      "True! Linux powers the vast majority of cloud servers, containers, and 100% of the TOP500 supercomputers globally.",
   },
   {
     id: "myth-2",
-    category: "Next.js",
+    category: "AI Industry",
     statement:
-      "React Server Components in Next.js App Router ship their component code to the browser bundle.",
+      "Nvidia started as an AI chip company in the 1990s specifically to train neural networks.",
     answer: false,
     explanation:
-      "False! Server Components execute only on the server and stream rendered UI payloads—keeping zero-bundle dependencies off the client.",
+      "False! Nvidia was founded in 1993 to build 3D graphics chips for PC gaming. Its CUDA platform later became the backbone of modern AI training.",
   },
   {
     id: "myth-3",
-    category: "HTTP",
+    category: "Open Source",
     statement:
-      "HTTP 401 Unauthorized actually means 'Unauthenticated', while 403 means 'Forbidden'.",
+      "Amazon Web Services (AWS) originally grew out of internal infrastructure built to scale Amazon.com's retail operations.",
     answer: true,
     explanation:
-      "True! 401 indicates missing or invalid authentication credentials; 403 means the server knows who you are but denies permission.",
+      "True! Amazon standardized its internal compute and storage APIs, then launched S3 and EC2 publicly in 2006—sparking the modern cloud industry.",
   },
   {
     id: "myth-4",
-    category: "Git",
+    category: "Hardware",
     statement:
-      "`git reset --soft HEAD~1` deletes your last commit AND discards all working directory changes.",
+      "Most of the world's leading-edge AI and smartphone chips are manufactured inside the United States.",
     answer: false,
     explanation:
-      "False! `--soft` moves HEAD back by one commit while keeping all changes staged in the index. `--hard` discards them.",
+      "False! While many chips are designed in the US (Apple, Nvidia, AMD), the vast majority of sub-5nm fabrication is done by TSMC in Taiwan.",
   },
   {
     id: "myth-5",
-    category: "CSS",
+    category: "Startups",
     statement:
-      "`position: sticky` stops working if an ancestor element has `overflow: hidden`.",
+      "GitHub was originally built as a weekend side project before becoming Microsoft's $7.5B acquisition.",
     answer: true,
     explanation:
-      "True! `overflow: hidden` creates a new scroll container; use `overflow: clip` instead if you need clipping without breaking sticky positioning.",
+      "True! Chris Wanstrath, PJ Hyett, and Tom Preston-Werner started GitHub in late 2007 as a side project to host Git repositories cleanly.",
   },
 ];
 
 export const TERMINAL_QUIZ_QUESTIONS: TerminalQuizQuestion[] = [
   {
     id: "term-1",
-    language: "JavaScript",
-    prompt: "What does this snippet log to stdout?",
-    code: `console.log(1 + "2" + 3);\nconsole.log(1 + 2 + "3");`,
-    options: [`"123" and "33"`, `"6" and "6"`, `"123" and "123"`, `NaN and "33"`],
+    topic: "AI & Chips",
+    prompt: "Which 2017 research paper introduced the Transformer architecture behind modern LLMs?",
+    scenario: `$ cat research/milestone_2017.txt\nAuthors: Vaswani et al. (Google Brain)\nImpact : Replaced RNNs with self-attention\n         Powering GPT, Gemini, Claude & Llama`,
+    options: [
+      "Attention Is All You Need",
+      "Deep Residual Learning for Image Recognition",
+      "Playing Atari with Deep Reinforcement Learning",
+      "Mastering the Game of Go",
+    ],
     correctIndex: 0,
     explanation:
-      "Addition evaluates left-to-right: `1 + \"2\"` becomes `\"12\"`, then `\"123\"`. In line 2, `1 + 2` is `3`, then `3 + \"3\"` becomes `\"33\"`.",
+      "Google researchers published 'Attention Is All You Need' in 2017, introducing the Transformer architecture that sparked the generative AI boom.",
   },
   {
     id: "term-2",
-    language: "JavaScript",
-    prompt: "Predict the console output order:",
-    code: `console.log("A");\nsetTimeout(() => console.log("B"), 0);\nPromise.resolve().then(() => console.log("C"));\nconsole.log("D");`,
-    options: ["A, B, C, D", "A, D, C, B", "A, D, B, C", "A, C, D, B"],
+    topic: "Cloud & Infra",
+    prompt: "Which company originally created Kubernetes before donating it to the CNCF?",
+    scenario: `$ kubectl cluster-info --history\nOrigin : Inspired by internal 'Borg' cluster manager\nYear   : Open-sourced in 2014\nStatus : Industry standard for container orchestration`,
+    options: ["Amazon", "Google", "Meta", "Netflix"],
     correctIndex: 1,
     explanation:
-      "Synchronous logs (`A`, `D`) run first, then the microtask queue (`Promise.then` -> `C`), and finally the macrotask queue (`setTimeout` -> `B`).",
+      "Google built Kubernetes based on over a decade of running production workloads on Borg, then donated it to the Cloud Native Computing Foundation.",
   },
   {
     id: "term-3",
-    language: "Python",
-    prompt: "What is printed by this Python snippet?",
-    code: `a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))`,
-    options: ["3", "4", "TypeError", "None"],
+    topic: "Open Source",
+    prompt: "Why did Linus Torvalds create Git in 2005?",
+    scenario: `$ git log --reverse --origin\nProject : Linux Kernel Source Control\nTrigger : Free license revoked for previous VCS (BitKeeper)\nGoal    : Fast, distributed, cryptographically verified commits`,
+    options: [
+      "To replace GitHub's paid enterprise plan",
+      "To manage Linux kernel development after losing free BitKeeper access",
+      "As a university thesis project at Helsinki",
+      "To power Docker image registries",
+    ],
     correctIndex: 1,
     explanation:
-      "`b = a` binds both names to the same list object in memory, so mutating `b` mutates `a` as well.",
+      "Linus Torvalds wrote the initial version of Git in about two weeks in April 2005 after the Linux kernel team lost free access to BitKeeper.",
   },
   {
     id: "term-4",
-    language: "TypeScript",
-    prompt: "What is the runtime output of `Boolean([])` and `Boolean(\"\")`?",
-    code: `console.log(Boolean([]), Boolean(""));`,
-    options: ["false false", "true false", "false true", "true true"],
-    correctIndex: 1,
+    topic: "Tech History",
+    prompt: "What was Netflix's famous 2011 engineering tool that randomly terminated production servers to test resilience?",
+    scenario: `$ ./resilience-test --region=us-east-1\nTarget : AWS EC2 production instances\nMethod : Deliberately inject failures during business hours\nField  : Pioneered 'Chaos Engineering'`,
+    options: ["Chaos Monkey", "Server Reaper", "Cloud Breaker", "Fault Storm"],
+    correctIndex: 0,
     explanation:
-      "Empty arrays are objects, and all objects are truthy in JS/TS (`true`). Empty strings are falsy (`false`).",
+      "Netflix created Chaos Monkey (part of the Simian Army) during its AWS migration to ensure services stayed online even when instances died unexpectedly.",
   },
 ];

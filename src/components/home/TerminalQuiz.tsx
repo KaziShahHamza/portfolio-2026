@@ -32,10 +32,10 @@ export function TerminalQuiz() {
     <section id="terminal" className="scroll-mt-6 space-y-4">
       <div>
         <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-          04 // INTEGRATED TERMINAL (OUTPUT QUIZ)
+          04 // INTEGRATED TERMINAL (TECH INDUSTRY QUIZ)
         </p>
         <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-          Test Your Dev Instincts
+          Test Your Tech Industry Instincts
         </h2>
       </div>
 
@@ -66,18 +66,18 @@ export function TerminalQuiz() {
         {/* Terminal Body */}
         <div className="p-4 sm:p-6">
           <p className="font-mono text-xs sm:text-[12.5px] text-[var(--syntax-green)]">
-            kazi@pop-os:~/portfolio$ npx dev-quiz --mode=output --lang=
-            {current.language.toLowerCase()}
+            kazi@pop-os:~/portfolio$ npx tech-quiz --mode=industry --topic=
+            {current.topic.toLowerCase().replace(/\s+/g, "-")}
           </p>
           <p className="mt-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
             {current.prompt}
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {/* Code Snippet Box */}
+            {/* Industry Context Box */}
             <div className="lg:col-span-6 overflow-x-auto rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-topbar)] p-4 font-mono text-xs sm:text-[13px] leading-6 text-[var(--text-primary)]">
               <pre className="whitespace-pre-wrap break-words">
-                <code>{current.code}</code>
+                <code>{current.scenario}</code>
               </pre>
             </div>
 
@@ -152,7 +152,7 @@ export function TerminalQuiz() {
                 onClick={handleNext}
                 className="shrink-0 rounded-[6px] bg-[var(--accent-primary)] px-3.5 py-1.5 font-bold text-white hover:brightness-110 transition-all cursor-pointer"
               >
-                Next Snippet →
+                Next Question →
               </button>
             </div>
           )}

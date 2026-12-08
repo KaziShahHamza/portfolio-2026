@@ -29,6 +29,7 @@ export interface ProjectItem {
     name: string;
     viewport: "Desktop" | "Mobile" | "UI";
     note: string;
+    imagePath?: string;
   }[];
 }
 

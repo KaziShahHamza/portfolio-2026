@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PROFILE } from "@/data/profile";
+import { TechPill } from "@/components/projects/TechPill";
 
 export const metadata: Metadata = {
   title: "About.tsx — Kazi Shah Hamza",
@@ -90,12 +91,7 @@ export default function AboutPage() {
               </h3>
               <div className="mt-3.5 flex flex-wrap gap-2">
                 {layer.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]"
-                  >
-                    {skill}
-                  </span>
+                  <TechPill key={skill} name={skill} />
                 ))}
               </div>
             </div>
