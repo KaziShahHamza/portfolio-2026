@@ -1,4 +1,9 @@
-export type ProjectCategory = "Full-Stack" | "E-Commerce" | "AI/ML" | "Desktop";
+export type ProjectCategory =
+  | "Full-Stack"
+  | "E-Commerce"
+  | "Client Work"
+  | "AI/ML"
+  | "Desktop";
 
 export interface ArchitectureNode {
   layer: string;
@@ -311,6 +316,64 @@ export const PROJECTS: ProjectItem[] = [
         name: "Filter & Editor View",
         viewport: "UI",
         note: "Budget, difficulty, and category filters + Add/Edit recipe form",
+      },
+    ],
+  },
+  {
+    slug: "Mridha-Lighting-Palace",
+    fileName: "Mridha-Lighting-Palace.tsx",
+    figmaFileName: "Mridha-Lighting.fig",
+    title: "Mridha Lighting Palace (mlpbd.com)",
+    tagline:
+      "Production client website for Mridha Lighting Palace built with React 19, Vite, and handcrafted plain CSS.",
+    category: "Client Work",
+    year: "2026",
+    featured: true,
+    accentColor: "#C678DD",
+    githubUrl: "https://github.com/KaziShahHamza/Mridha-Lighting-Palace",
+    liveUrl: "https://mlpbd.com",
+    stack: ["React 19", "Vite", "React Router", "Plain CSS", "JavaScript"],
+    problemStatement:
+      "A growing lighting showroom business in Bangladesh needed a fast, clean, mobile-friendly digital storefront and catalog at mlpbd.com without heavy UI framework bloat.",
+    motivation:
+      "Delivered as a real client engagement—handcrafted with pure CSS architecture and React 19 + Vite for instant page loads, crisp product showcases, and responsive showroom browsing.",
+    targetUsers: [
+      "Homeowners, interior designers, and commercial buyers browsing lighting fixtures in Bangladesh",
+      "Showroom staff sharing direct product catalog links with customers on mobile",
+    ],
+    highlights: [
+      "Live production client website deployed at mlpbd.com",
+      "100% handcrafted plain CSS styling with zero external CSS framework overhead",
+      "Fast client-side navigation powered by React 19, React Router 7, and Vite",
+      "Responsive layout tailored for both desktop catalog viewing and mobile showroom inquiries",
+    ],
+    architecture: [
+      {
+        layer: "UI & Styling",
+        label: "Handcrafted Plain CSS",
+        detail: "Custom responsive grids, typography, and brand palette without CSS frameworks",
+      },
+      {
+        layer: "Frontend SPA",
+        label: "React 19 + React Router 7",
+        detail: "Modular product showcase sections, smooth client-side navigation & showroom info",
+      },
+      {
+        layer: "Build & Hosting",
+        label: "Vite 8 Production Bundle",
+        detail: "Optimized static assets deployed live on custom domain mlpbd.com",
+      },
+    ],
+    figmaPreviewScreens: [
+      {
+        name: "Showroom Landing",
+        viewport: "Desktop",
+        note: "Hero showcase and lighting collection highlights at mlpbd.com",
+      },
+      {
+        name: "Product Catalog",
+        viewport: "Mobile",
+        note: "Responsive plain-CSS fixture gallery for mobile buyers",
       },
     ],
   },

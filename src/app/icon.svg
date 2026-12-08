@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="khGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#61AFEF" />
+      <stop offset="50%" stop-color="#56B6C2" />
+      <stop offset="100%" stop-color="#98C379" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#181A1F" stroke="#007ACC" stroke-width="3" />
+  <rect x="2" y="2" width="60" height="12" rx="14" fill="#21252B" />
+  <circle cx="13" cy="9.5" r="2.2" fill="#E06C75" />
+  <circle cx="21" cy="9.5" r="2.2" fill="#E5C07B" />
+  <circle cx="29" cy="9.5" r="2.2" fill="#98C379" />
+  <text
+    x="32"
+    y="44"
+    text-anchor="middle"
+    fill="url(#khGrad)"
+    font-family="monospace"
+    font-size="23"
+    font-weight="800"
+    letter-spacing="-1"
+  >
+    &lt;KH/&gt;
+  </text>
+</svg>
