@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
 import { FUN_TRIVIA_QUESTIONS } from "@/data/quiz";
@@ -125,37 +125,143 @@ function DinoRunnerGame() {
         }
       }
 
-      // Render full-width track (theme-aware)
+      // Render full-width scenic pixel-art track (theme-aware)
       const light = isLightRef.current;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = light ? "#F8FAFC" : "#111317";
+
+      // 1. Sky Gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      if (light) {
+        sky.addColorStop(0, "#E0F2FE");
+        sky.addColorStop(1, "#F8FAFC");
+      } else {
+        sky.addColorStop(0, "#0F172A");
+        sky.addColorStop(1, "#181A1F");
+      }
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
-      // Ground line edge to edge
-      ctx.strokeStyle = light ? "#CBD5E1" : "#333842";
+      // 2. Sun (Light) or Moon & Stars (Dark)
+      if (light) {
+        ctx.fillStyle = "#FDE047";
+        ctx.beginPath();
+        ctx.arc(W - 84, 38, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(253, 224, 71, 0.25)";
+        ctx.beginPath();
+        ctx.arc(W - 84, 38, 24, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#E5C07B";
+        ctx.beginPath();
+        ctx.arc(W - 84, 38, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(W - 78, 34, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Twinkling stars
+        ctx.fillStyle = "#94A3B8";
+        for (const [sx, sy] of [
+          [110, 24],
+          [260, 42],
+          [420, 18],
+          [590, 36],
+          [740, 22],
+          [820, 52],
+        ]) {
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+      }
+
+      // 3. Drifting Puffy Pixel Clouds
+      const cloudOffset = (s.ticks * 0.4) % (W + 120);
+      ctx.fillStyle = light ? "#FFFFFF" : "#252B37";
+      for (const [cx, cy] of [
+        [200, 38],
+        [520, 54],
+        [840, 32],
+      ]) {
+        const x = ((cx - cloudOffset + W + 120) % (W + 120)) - 60;
+        ctx.fillRect(x, cy, 44, 10);
+        ctx.fillRect(x + 8, cy - 6, 26, 8);
+      }
+
+      // 4. Distant Parallax Hills
+      ctx.fillStyle = light ? "#E2E8F0" : "#1E2430";
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.quadraticCurveTo(180, GROUND_Y - 38, 380, GROUND_Y);
+      ctx.quadraticCurveTo(600, GROUND_Y - 46, 820, GROUND_Y);
+      ctx.quadraticCurveTo(900, GROUND_Y - 22, W, GROUND_Y);
+      ctx.fill();
+
+      // 5. Ground Fill + Horizon Line + Scrolling Pebbles
+      ctx.fillStyle = light ? "#F1F5F9" : "#111317";
+      ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+      ctx.strokeStyle = light ? "#94A3B8" : "#3E4451";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
       ctx.lineTo(W, GROUND_Y);
       ctx.stroke();
 
-      // Subtle clouds across the wider sky
-      ctx.fillStyle = light ? "#E2E8F0" : "#2B303B";
-      ctx.fillRect(160, 32, 48, 9);
-      ctx.fillRect(460, 48, 56, 9);
-      ctx.fillRect(760, 28, 44, 9);
+      const pebbleShift = (s.ticks * s.speed) % 48;
+      ctx.fillStyle = light ? "#CBD5E1" : "#2B303B";
+      for (let gx = -pebbleShift; gx < W; gx += 48) {
+        ctx.fillRect(gx, GROUND_Y + 8, 12, 2);
+        ctx.fillRect(gx + 22, GROUND_Y + 15, 6, 2);
+      }
 
-      // Dino
+      // 6. Pixel-Art T-Rex Dino (with 2-frame running legs!)
       const dy = GROUND_Y - DINO_H - s.dinoY;
-      ctx.fillStyle = light ? "#16A34A" : "#98C379";
-      ctx.fillRect(DINO_X, dy, DINO_W, DINO_H);
+      const dinoColor = light ? "#15803D" : "#98C379";
+      const legFrame = s.dinoY > 0 ? 0 : Math.floor(s.ticks / 6) % 2;
+      ctx.fillStyle = dinoColor;
+      // Head & Snout
+      ctx.fillRect(DINO_X + 10, dy, 18, 12);
+      ctx.fillRect(DINO_X + 22, dy + 8, 6, 4);
+      // Neck & Torso
+      ctx.fillRect(DINO_X + 8, dy + 11, 13, 14);
+      // Tail
+      ctx.fillRect(DINO_X + 2, dy + 15, 7, 6);
+      ctx.fillRect(DINO_X, dy + 12, 4, 5);
+      // Tiny Arm
+      ctx.fillRect(DINO_X + 21, dy + 15, 5, 3);
+      // Eye
       ctx.fillStyle = light ? "#FFFFFF" : "#111317";
-      ctx.fillRect(DINO_X + 19, dy + 7, 4, 4);
+      ctx.fillRect(DINO_X + 19, dy + 3, 3, 3);
+      // Animated Legs
+      ctx.fillStyle = dinoColor;
+      if (legFrame === 0) {
+        ctx.fillRect(DINO_X + 9, dy + 25, 4, 9);
+        ctx.fillRect(DINO_X + 16, dy + 25, 4, 6);
+      } else {
+        ctx.fillRect(DINO_X + 9, dy + 25, 4, 6);
+        ctx.fillRect(DINO_X + 16, dy + 25, 4, 9);
+      }
 
-      // Obstacles
-      ctx.fillStyle = light ? "#DC2626" : "#E06C75";
+      // 7. Pixel-Art Branching Cacti Obstacles
+      const cactusColor = light ? "#DC2626" : "#E06C75";
+      const cactusHighlight = light ? "#EF4444" : "#F08C94";
       for (const ob of s.obstacles) {
-        ctx.fillRect(ob.x, GROUND_Y - ob.h, ob.w, ob.h);
+        const top = GROUND_Y - ob.h;
+        const trunkW = Math.max(8, Math.floor(ob.w * 0.45));
+        const trunkX = ob.x + Math.floor((ob.w - trunkW) / 2);
+
+        ctx.fillStyle = cactusColor;
+        // Main stem
+        ctx.fillRect(trunkX, top, trunkW, ob.h);
+        // Left arm
+        ctx.fillRect(ob.x, top + 8, trunkX - ob.x + 2, 4);
+        ctx.fillRect(ob.x, top + 4, 4, 8);
+        // Right arm
+        ctx.fillRect(trunkX + trunkW - 2, top + 12, ob.x + ob.w - (trunkX + trunkW) + 2, 4);
+        ctx.fillRect(ob.x + ob.w - 4, top + 7, 4, 9);
+        // Subtle vertical highlight
+        ctx.fillStyle = cactusHighlight;
+        ctx.fillRect(trunkX + 2, top + 2, 2, ob.h - 4);
       }
 
       rafId = requestAnimationFrame(drawFrame);
@@ -222,10 +328,10 @@ function DinoRunnerGame() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. WIDER & SLOWER TERMINAL SNAKE GAME                              */
+/* 2. WIDER & SLOWER TERMINAL SNAKE GAME (SMALLER SQUARES)            */
 /* ------------------------------------------------------------------ */
-const SNAKE_COLS = 24;
-const SNAKE_ROWS = 12;
+const SNAKE_COLS = 30;
+const SNAKE_ROWS = 14;
 type Point = { x: number; y: number };
 
 function spawnFood(snake: Point[]): Point {
@@ -341,7 +447,7 @@ function SnakeGame() {
         {/* Wider Rectangular Grid */}
         <div className="w-full flex-1 overflow-x-auto">
           <div
-            className="relative grid w-full gap-[3px] rounded-[8px] border border-[var(--border-subtle)] bg-[#F1F5F9] dark:bg-[#111317] p-2.5"
+            className="relative grid w-full max-w-[740px] gap-[2px] rounded-[8px] border border-[var(--border-subtle)] bg-[#F1F5F9] dark:bg-[#111317] p-2"
             style={{
               gridTemplateColumns: `repeat(${SNAKE_COLS}, minmax(0, 1fr))`,
             }}
@@ -355,14 +461,14 @@ function SnakeGame() {
               return (
                 <span
                   key={i}
-                  className={`aspect-square w-full rounded-[2px] ${
+                  className={`aspect-square w-full ${
                     isHead
-                      ? "bg-[#007ACC] dark:bg-[#61AFEF]"
+                      ? "rounded-[3px] bg-[#007ACC] dark:bg-[#61AFEF]"
                       : isBody
-                        ? "bg-[#16A34A] dark:bg-[#98C379]"
+                        ? "rounded-[2px] bg-[#16A34A] dark:bg-[#98C379]"
                         : isFood
-                          ? "bg-[#DC2626] dark:bg-[#E06C75]"
-                          : "bg-[#E2E8F0] dark:bg-[#1E2127]"
+                          ? "rounded-full bg-[#DC2626] dark:bg-[#E06C75]"
+                          : "rounded-[2px] bg-[#E2E8F0] dark:bg-[#1E2127]"
                   }`}
                 />
               );
@@ -589,7 +695,7 @@ function TicTacToeGame() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. NON-TECH FRIENDLY FUN TRIVIA (MCQ + FILL IN THE BLANK)          */
+/* 4. NON-TECH FRIENDLY FUN TRIVIA (MCQ ONLY)                         */
 /* ------------------------------------------------------------------ */
 const OPTION_LABELS = ["A", "B", "C", "D"] as const;
 
@@ -598,7 +704,6 @@ function FunTriviaGame() {
   const [answered, setAnswered] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-  const [fillValue, setFillValue] = useState("");
   const [streak, setStreak] = useState(0);
 
   const q = FUN_TRIVIA_QUESTIONS[index];
@@ -612,21 +717,10 @@ function FunTriviaGame() {
     setStreak((prev) => (right ? prev + 1 : 0));
   };
 
-  const handleFillSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (answered || !fillValue.trim()) return;
-    const normalized = fillValue.trim().toLowerCase();
-    const right = (q.acceptedAnswers ?? []).some((ans) => normalized === ans);
-    setAnswered(true);
-    setIsCorrect(right);
-    setStreak((prev) => (right ? prev + 1 : 0));
-  };
-
   const handleNext = () => {
     setAnswered(false);
     setIsCorrect(false);
     setSelectedIdx(null);
-    setFillValue("");
     setIndex((prev) => (prev + 1) % FUN_TRIVIA_QUESTIONS.length);
   };
 
@@ -634,7 +728,7 @@ function FunTriviaGame() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
         <span className="text-[var(--syntax-green)]">
-          kazi@pop-os:~/arcade$ ./fun-trivia --mode={q.type}
+          kazi@pop-os:~/arcade$ ./fun-trivia --mode=mcq
         </span>
         <span className="text-[var(--syntax-yellow)]">
           🔥 Streak: {streak} · {index + 1}/{FUN_TRIVIA_QUESTIONS.length}
@@ -648,7 +742,7 @@ function FunTriviaGame() {
               {q.category}
             </span>
             <span className="text-[var(--text-muted)] uppercase">
-              {q.type === "mcq" ? "Multiple Choice" : "Fill in the Blank"}
+              Multiple Choice
             </span>
           </div>
           <p className="text-sm sm:text-[15px] font-semibold leading-snug text-[var(--text-primary)]">
@@ -660,64 +754,43 @@ function FunTriviaGame() {
         </div>
 
         <div className="lg:col-span-6 flex flex-col justify-center gap-2.5">
-          {q.type === "mcq" && q.options ? (
-            q.options.map((opt, idx) => {
-              const chosen = selectedIdx === idx;
-              const rightOpt = idx === q.correctIndex;
-              let cls =
-                "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]";
-              if (answered) {
-                if (rightOpt) {
-                  cls =
-                    "border-[var(--syntax-green)] bg-[var(--syntax-green)]/18 text-[var(--text-primary)] font-semibold";
-                } else if (chosen) {
-                  cls =
-                    "border-[var(--syntax-red)] bg-[var(--syntax-red)]/18 text-[var(--text-primary)]";
-                } else {
-                  cls =
-                    "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-muted)] opacity-70";
-                }
+          {q.options.map((opt, idx) => {
+            const chosen = selectedIdx === idx;
+            const rightOpt = idx === q.correctIndex;
+            let cls =
+              "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]";
+            if (answered) {
+              if (rightOpt) {
+                cls =
+                  "border-[var(--syntax-green)] bg-[var(--syntax-green)]/18 text-[var(--text-primary)] font-semibold";
+              } else if (chosen) {
+                cls =
+                  "border-[var(--syntax-red)] bg-[var(--syntax-red)]/18 text-[var(--text-primary)]";
+              } else {
+                cls =
+                  "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-muted)] opacity-70";
               }
-              return (
-                <button
-                  key={opt}
-                  type="button"
-                  disabled={answered}
-                  onClick={() => handleMcq(idx)}
-                  className={`flex items-center justify-between rounded-[7px] border px-4 py-2.5 text-left font-mono text-xs transition-all cursor-pointer disabled:cursor-default ${cls}`}
-                >
-                  <span>
-                    <span className="mr-2 font-bold text-[var(--syntax-blue)]">
-                      {OPTION_LABELS[idx]}.
-                    </span>
-                    {opt}
-                  </span>
-                  {answered && rightOpt && (
-                    <span className="font-bold text-[var(--syntax-green)]">✓</span>
-                  )}
-                </button>
-              );
-            })
-          ) : (
-            <form onSubmit={handleFillSubmit} className="space-y-3">
-              <input
-                type="text"
+            }
+            return (
+              <button
+                key={opt}
+                type="button"
                 disabled={answered}
-                value={fillValue}
-                onChange={(e) => setFillValue(e.target.value)}
-                placeholder="Type your guess here..."
-                className="h-11 w-full rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3.5 font-mono text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
-              />
-              {!answered && (
-                <button
-                  type="submit"
-                  className="rounded-[7px] bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-bold text-white hover:brightness-110 cursor-pointer"
-                >
-                  Check Answer →
-                </button>
-              )}
-            </form>
-          )}
+                onClick={() => handleMcq(idx)}
+                className={`flex items-center justify-between rounded-[7px] border px-4 py-2.5 text-left font-mono text-xs transition-all cursor-pointer disabled:cursor-default ${cls}`}
+              >
+                <span>
+                  <span className="mr-2 font-bold text-[var(--syntax-blue)]">
+                    {OPTION_LABELS[idx]}.
+                  </span>
+                  {opt}
+                </span>
+                {answered && rightOpt && (
+                  <span className="font-bold text-[var(--syntax-green)]">✓</span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -731,7 +804,7 @@ function FunTriviaGame() {
                   : "text-[var(--syntax-red)]"
               }`}
             >
-              {isCorrect ? "[NICE!]" : `[ANSWER: ${q.displayAnswer}]`}
+              {isCorrect ? "[NICE!]" : `[ANSWER: ${q.options[q.correctIndex]}]`}
             </span>
             {q.funFact}
           </p>

@@ -122,6 +122,75 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    slug: "wildfire-prediction-app",
+    fileName: "wildfire-prediction-app.tsx",
+    figmaFileName: "Wildfire-GIS.fig",
+    title: "Wildfire Prediction App",
+    tagline:
+      "Live machine learning web application from my university thesis predicting wildfire risk using Random Forest & Google Earth Engine.",
+    category: "AI/ML",
+    year: "2025",
+    featured: true,
+    accentColor: "#E06C75",
+    githubUrl: "https://github.com/KaziShahHamza/wildfire-prediction-app",
+    stack: [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "Machine Learning",
+      "Google Earth Engine",
+      "geemap",
+      "Pandas",
+      "NumPy",
+      "Google Colab",
+      "REST APIs",
+    ],
+    problemStatement:
+      "Wildfire research models often remain trapped inside static Jupyter/Colab notebooks, making it difficult for non-technical stakeholders to test environmental inputs or visualize geospatial fire risk interactively.",
+    motivation:
+      "Created as the live deployment companion to my undergraduate CSE thesis (Wildfire_Prediciton_Research), turning trained satellite & meteorological models into an accessible geospatial web tool.",
+    targetUsers: [
+      "Environmental researchers evaluating wildfire risk indices from remote sensing inputs",
+      "Academic reviewers testing thesis model predictions interactively",
+      "GIS learners exploring Google Earth Engine + scikit-learn deployment pipelines",
+    ],
+    highlights: [
+      "Serializes trained Random Forest classifier (wildfire_rf_model.pkl) and feature scaler (scaler.pkl) via joblib",
+      "Integrates geemap and Google Earth Engine API for live geospatial map rendering",
+      "Interactive Streamlit interface for environmental parameter inference and risk probability output",
+      "Bridges Google Colab thesis experimentation directly into a reproducible Python web app",
+    ],
+    architecture: [
+      {
+        layer: "Interactive UI",
+        label: "Streamlit Web Interface",
+        detail: "Parameter sliders, location input, risk gauge & interactive geemap canvas",
+      },
+      {
+        layer: "Geospatial Data",
+        label: "Google Earth Engine + geemap",
+        detail: "Satellite imagery & environmental feature extraction for target coordinates",
+      },
+      {
+        layer: "ML Inference",
+        label: "scikit-learn Random Forest + StandardScaler",
+        detail: "Pre-trained .pkl artifacts loaded via joblib for low-latency risk classification",
+      },
+    ],
+    figmaPreviewScreens: [
+      {
+        name: "Geospatial Risk Map",
+        viewport: "Desktop",
+        note: "Interactive Earth Engine map overlay with fire-risk probability zones",
+      },
+      {
+        name: "Feature Input Panel",
+        viewport: "UI",
+        note: "Meteorological & vegetation index controls feeding the RF pipeline",
+      },
+    ],
+  },
+  {
     slug: "Seven-Wear-BD",
     fileName: "Seven-Wear-BD.tsx",
     figmaFileName: "SevenWear-MinimalLuxe.fig",
@@ -202,75 +271,6 @@ export const PROJECTS: ProjectItem[] = [
         name: "07c Admin Orders",
         viewport: "Desktop",
         note: "Order fulfillment table with instant status updates",
-      },
-    ],
-  },
-  {
-    slug: "wildfire-prediction-app",
-    fileName: "wildfire-prediction-app.tsx",
-    figmaFileName: "Wildfire-GIS.fig",
-    title: "Wildfire Prediction App",
-    tagline:
-      "Live machine learning web application from my university thesis predicting wildfire risk using Random Forest & Google Earth Engine.",
-    category: "AI/ML",
-    year: "2025",
-    featured: true,
-    accentColor: "#E06C75",
-    githubUrl: "https://github.com/KaziShahHamza/wildfire-prediction-app",
-    stack: [
-      "Python",
-      "Streamlit",
-      "scikit-learn",
-      "Machine Learning",
-      "Google Earth Engine",
-      "geemap",
-      "Pandas",
-      "NumPy",
-      "Google Colab",
-      "REST APIs",
-    ],
-    problemStatement:
-      "Wildfire research models often remain trapped inside static Jupyter/Colab notebooks, making it difficult for non-technical stakeholders to test environmental inputs or visualize geospatial fire risk interactively.",
-    motivation:
-      "Created as the live deployment companion to my undergraduate CSE thesis (Wildfire_Prediciton_Research), turning trained satellite & meteorological models into an accessible geospatial web tool.",
-    targetUsers: [
-      "Environmental researchers evaluating wildfire risk indices from remote sensing inputs",
-      "Academic reviewers testing thesis model predictions interactively",
-      "GIS learners exploring Google Earth Engine + scikit-learn deployment pipelines",
-    ],
-    highlights: [
-      "Serializes trained Random Forest classifier (wildfire_rf_model.pkl) and feature scaler (scaler.pkl) via joblib",
-      "Integrates geemap and Google Earth Engine API for live geospatial map rendering",
-      "Interactive Streamlit interface for environmental parameter inference and risk probability output",
-      "Bridges Google Colab thesis experimentation directly into a reproducible Python web app",
-    ],
-    architecture: [
-      {
-        layer: "Interactive UI",
-        label: "Streamlit Web Interface",
-        detail: "Parameter sliders, location input, risk gauge & interactive geemap canvas",
-      },
-      {
-        layer: "Geospatial Data",
-        label: "Google Earth Engine + geemap",
-        detail: "Satellite imagery & environmental feature extraction for target coordinates",
-      },
-      {
-        layer: "ML Inference",
-        label: "scikit-learn Random Forest + StandardScaler",
-        detail: "Pre-trained .pkl artifacts loaded via joblib for low-latency risk classification",
-      },
-    ],
-    figmaPreviewScreens: [
-      {
-        name: "Geospatial Risk Map",
-        viewport: "Desktop",
-        note: "Interactive Earth Engine map overlay with fire-risk probability zones",
-      },
-      {
-        name: "Feature Input Panel",
-        viewport: "UI",
-        note: "Meteorological & vegetation index controls feeding the RF pipeline",
       },
     ],
   },

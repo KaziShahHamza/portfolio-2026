@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { ProjectItem } from "@/data/projects";
 import { TechPill } from "@/components/projects/TechPill";
 
@@ -11,13 +12,25 @@ interface SplitProjectFigmaProps {
 }
 
 export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
+  const router = useRouter();
   const [activeScreenIdx, setActiveScreenIdx] = useState(0);
   const currentScreen =
     project.figmaPreviewScreens[activeScreenIdx] ??
     project.figmaPreviewScreens[0];
 
+  const caseStudyHref = `/projects/${project.slug}`;
+
   return (
-    <article className="overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm">
+    <article
+      onClick={() => router.push(caseStudyHref)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") router.push(caseStudyHref);
+      }}
+      role="link"
+      tabIndex={0}
+      aria-label={`Open ${project.title} case study`}
+      className="group overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm transition-colors hover:border-[var(--accent-primary)]/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+    >
       {/* Split Editor Header Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
         {/* Left Pane Tab */}
@@ -58,6 +71,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.figmaUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Open in Figma ↗
@@ -67,13 +81,15 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Live Demo ↗
             </a>
           ) : (
             <Link
-              href={`/projects/${project.slug}`}
+              href={caseStudyHref}
+              onClick={(e) => e.stopPropagation()}
               className="shrink-0 rounded-[5px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/18 px-2.5 py-1 text-[11px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/28 transition-colors"
             >
               Inspect UI →
@@ -123,7 +139,8 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
-              href={`/projects/${project.slug}`}
+              href={caseStudyHref}
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
             >
               Read Case Study →
@@ -132,6 +149,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
             >
               GitHub Source ↗
@@ -141,6 +159,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
                 className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)]/45 bg-[var(--syntax-green)]/12 px-4 font-mono text-xs font-semibold text-[var(--syntax-green)] hover:bg-[var(--syntax-green)]/20 transition-colors"
               >
                 Live Site ↗
@@ -225,7 +244,10 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
                 <button
                   key={screen.name}
                   type="button"
-                  onClick={() => setActiveScreenIdx(idx)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveScreenIdx(idx);
+                  }}
                   className={`rounded px-2 py-1 font-mono text-[10px] transition-colors cursor-pointer ${
                     idx === activeScreenIdx
                       ? "bg-[var(--accent-primary)] text-white font-semibold"

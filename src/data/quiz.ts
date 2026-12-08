@@ -8,14 +8,11 @@ export interface TechMythQuestion {
 
 export interface FunTriviaQuestion {
   id: string;
-  type: "mcq" | "fill";
   category: string;
   prompt: string;
   hint: string;
-  options?: string[];
-  correctIndex?: number;
-  acceptedAnswers?: string[];
-  displayAnswer: string;
+  options: string[];
+  correctIndex: number;
   funFact: string;
 }
 
@@ -70,7 +67,6 @@ export const TECH_MYTH_QUESTIONS: TechMythQuestion[] = [
 export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
   {
     id: "fun-1",
-    type: "mcq",
     category: "Everyday Tech",
     prompt: "What was the very first item ever sold on eBay in 1995?",
     hint: "It wasn't even working when the buyer bought it!",
@@ -81,25 +77,22 @@ export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
       "A Nokia mobile phone",
     ],
     correctIndex: 0,
-    displayAnswer: "A broken laser pointer",
     funFact:
       "It sold for $14.83! When founder Pierre Omidyar asked if the buyer knew it was broken, the buyer replied: 'I'm a collector of broken laser pointers.'",
   },
   {
     id: "fun-2",
-    type: "fill",
     category: "Tech Names",
     prompt:
-      "Fill in the blank: Before it was renamed 'Google', Larry Page and Sergey Brin originally called their search engine '______'.",
-    hint: "Think of a gentle massage on your spine (starts with B, 7 letters).",
-    acceptedAnswers: ["backrub", "back rub"],
-    displayAnswer: "BackRub",
+      "Before it was renamed 'Google', what did Larry Page and Sergey Brin originally call their search engine?",
+    hint: "It was a playful pun on checking website 'backlinks'.",
+    options: ["PageFind", "BackRub", "WebCrawl", "InfoNet"],
+    correctIndex: 1,
     funFact:
       "They called it BackRub in 1996 because the system checked website 'backlinks' to estimate how important a page was!",
   },
   {
     id: "fun-3",
-    type: "mcq",
     category: "World Firsts",
     prompt: "What was the first video ever uploaded to YouTube in April 2005?",
     hint: "It's only 19 seconds long and features elephants.",
@@ -110,31 +103,27 @@ export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
       "First iPhone Unboxing",
     ],
     correctIndex: 1,
-    displayAnswer: "Me at the zoo",
     funFact:
       "Co-founder Jawed Karim filmed 'Me at the zoo' in front of the elephants at the San Diego Zoo—it now has over 300 million views!",
   },
   {
     id: "fun-4",
-    type: "fill",
     category: "Everyday Tech",
     prompt:
-      "Fill in the blank: The wireless standard '______' is named after a 10th-century Viking king who united Denmark and Norway.",
-    hint: "You use it every day to connect wireless earbuds (starts with B).",
-    acceptedAnswers: ["bluetooth", "blue tooth"],
-    displayAnswer: "Bluetooth",
+      "Which everyday wireless technology is named after a 10th-century Viking king who united Denmark and Norway?",
+    hint: "You use it every day to connect wireless earbuds.",
+    options: ["Wi-Fi", "Bluetooth", "NFC", "AirDrop"],
+    correctIndex: 1,
     funFact:
-      "King Harald 'Bluetooth' Gormsson united Scandinavian tribes—just like Bluetooth technology unites different devices! Even its logo combines his Norse runes.",
+      "King Harald 'Bluetooth' Gormsson united Scandinavian tribes—just like Bluetooth unites different devices! Even its logo combines his Norse runes.",
   },
   {
     id: "fun-5",
-    type: "mcq",
     category: "Big Tech History",
     prompt: "Which company originally started in 1889 making handmade playing cards?",
     hint: "Today it's famous for Mario and Zelda.",
     options: ["Sony", "Samsung", "Nintendo", "Atari"],
     correctIndex: 2,
-    displayAnswer: "Nintendo",
     funFact:
       "Nintendo was founded in Kyoto, Japan in 1889 as a hanafuda playing card company—almost a century before releasing the NES!",
   },

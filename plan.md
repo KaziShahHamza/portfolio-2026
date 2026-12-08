@@ -10,11 +10,12 @@
 ## 1. Real Data & Content Grounding
 Use real portfolio data (no synthetic placeholder numbers):
 - **GitHub Stats (`@KaziShahHamza`):** 915 contributions (last year), 52 total public repos, 37-day current streak, language breakdown (TypeScript, JavaScript, Jupyter Notebook, CSS, C++, Python).
-- **Curated Projects (Show 2–5 only, not all repos):**
-  1. `MediSync-BD` — Personal health platform (medications, vitals, AI chat, A4 emergency card, blood donor directory). Stack: React 19, Vite, Express 5, MongoDB, Tailwind CSS, Google Gemini.
-  2. `Seven-Wear-BD` — Minimalist online storefront & admin panel for Bangladesh with 64-district COD and live order tracking (`sevenwear.live`). Stack: TypeScript, Next.js, Tailwind CSS, Node.js.
-  3. `wildfire-prediction-app` — Live ML web app from university wildfire prediction thesis using Random Forest & Google Earth Engine. Stack: Python, Streamlit, scikit-learn, geemap, Earth Engine API.
-  4. `RecipeBook-JavaFX` — Personal & social desktop recipe manager with auth, filtering, and Love/Save interactions. Stack: Java 17, JavaFX, FXML, MySQL (JDBC).
+- **Curated Projects (5 total on `/projects`, 4 featured on `/`):**
+  1. `MediSync-BD` (featured) — Personal health platform (medications, vitals, AI chat, A4 emergency card, blood donor directory).
+  2. `wildfire-prediction-app` (featured) — Live ML web app from university wildfire prediction thesis using Random Forest & Google Earth Engine.
+  3. `Seven-Wear-BD` (featured) — Minimalist online storefront & admin panel for Bangladesh with 64-district COD and live order tracking (`sevenwear.live`).
+  4. `RecipeBook-JavaFX` (featured) — Personal & social desktop recipe manager with auth, filtering, and Love/Save interactions.
+  5. `Mridha-Lighting-Palace` (`/projects` only, `featured: false`) — Client production website at `mlpbd.com` built with React 19, Vite, and Plain CSS.
 - **LeetCode Gate (`NEXT_PUBLIC_SHOW_LEETCODE=false`):**
   - Hidden completely until 100+ problems are solved.
   - While hidden, the **Tech Myth True/False & Dev Quiz** occupies the right-hand slot in `01 // CUSTOM TELEMETRY PANEL` beside GitHub Telemetry.
@@ -66,8 +67,10 @@ Use real portfolio data (no synthetic placeholder numbers):
 - [x] Ensure every project inspector pairs code/details with its Figma `.fig [Preview]` pane.
 
 ### Phase 5: Verification & Vercel Deploy
-- [x] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast.
+- [x] Verify mobile slide-out Explorer drawer (`390px`), keyboard `Ctrl+K` navigation, and Light Modern contrast (`@custom-variant dark`).
+- [x] Polish pass (`feat/ui-polish`): `KSH` gradient favicon, recruiter-friendly Hero + categorized 29-tech stack with `react-icons`, top-bar `VSCodePets`, Light/Dark scenic Dino Run + 30×14 Snake + Tic-Tac-Toe + MCQ Fun Trivia, full-card clickable projects, redesigned About hero, and `Mridha-Lighting-Palace` on `/projects`.
 - [x] Run `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+- [ ] Drop real app screenshots into `public/images/projects/<slug>/` and wire `imagePath` in `src/data/projects.ts`.
 - [ ] Deploy to Vercel with `GITHUB_TOKEN`, `RESEND_API_KEY`, and `NEXT_PUBLIC_SHOW_LEETCODE=false`.
 
 ---
