@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Download, Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { PROFILE, type SocialLink } from "@/data/profile";
 import { TechPill } from "@/components/projects/TechPill";
+import { useCVModal } from "@/components/ide/CVPreviewModal";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   switch (id) {
@@ -40,6 +41,7 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
 
 export function HeroWorkbench() {
   const prefersReduced = useReducedMotion();
+  const { openCV } = useCVModal();
 
   return (
     <motion.section
@@ -118,24 +120,39 @@ export function HeroWorkbench() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
-              className="inline-flex h-10 sm:h-11 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 sm:px-6 text-xs sm:text-[13.5px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
+              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 sm:px-6 text-xs sm:text-[13.5px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 hover:shadow active:scale-[0.98]"
             >
-              Explore Projects →
+              <span>Explore Projects</span>
+              <span
+                className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-10 sm:h-11 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-5 sm:px-6 text-xs sm:text-[13.5px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-5 sm:px-6 text-xs sm:text-[13.5px] font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
             >
-              Contact Me ↗
+              <span>Contact Me</span>
+              <span
+                className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
             </Link>
-            <a
-              href={PROFILE.cvUrl}
-              download={PROFILE.cvFileName}
-              className="inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 px-4 sm:px-5 font-mono text-xs sm:text-[13px] font-bold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/24 transition-colors"
+            <button
+              type="button"
+              onClick={openCV}
+              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 px-4 sm:px-5 font-mono text-xs sm:text-[13px] font-bold text-[var(--syntax-blue)] transition-all duration-150 hover:bg-[var(--accent-primary)]/24 active:scale-[0.98] cursor-pointer"
             >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Download CV</span>
-            </a>
+              <FileText
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:scale-110"
+                aria-hidden="true"
+              />
+              <span>View CV</span>
+            </button>
           </div>
 
           {/* Social Pills (with Icons + Names) + Gmail */}
@@ -146,7 +163,7 @@ export function HeroWorkbench() {
                 href={social.href}
                 target={social.id === "email" ? undefined : "_blank"}
                 rel={social.id === "email" ? undefined : "noopener noreferrer"}
-                className="inline-flex h-8.5 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 font-mono text-[11.5px] text-[var(--text-primary)] hover:border-[var(--syntax-blue)] hover:text-[var(--syntax-blue)] transition-colors"
+                className="inline-flex h-8.5 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 font-mono text-[11.5px] text-[var(--text-primary)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[var(--syntax-blue)]/75 hover:bg-[var(--bg-surface-hover)]/60 hover:text-[var(--syntax-blue)] active:scale-[0.98]"
               >
                 <SocialIcon id={social.id} />
                 <span>

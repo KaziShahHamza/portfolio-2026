@@ -51,6 +51,7 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     accentColor: "#61AFEF",
     githubUrl: "https://github.com/KaziShahHamza/MediSync-BD",
+    liveUrl: "https://medisync-tan.vercel.app",
     stack: [
       "React 19",
       "Vite",

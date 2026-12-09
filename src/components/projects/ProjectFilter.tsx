@@ -45,10 +45,10 @@ export function ProjectFilter() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(cat)}
-              className={`inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-xs sm:text-[13px] transition-all cursor-pointer ${
+              className={`inline-flex h-9 items-center gap-2 rounded-[6px] px-4 text-xs sm:text-[13px] transition-all duration-150 active:scale-[0.97] cursor-pointer ${
                 isActive
                   ? "bg-gradient-to-br from-[#007ACC] to-[#005A9E] font-bold text-white shadow-sm"
-                  : "border border-[var(--border-subtle)] bg-[var(--bg-editor)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                  : "border border-[var(--border-subtle)] bg-[var(--bg-editor)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 hover:text-[var(--text-primary)]"
               }`}
             >
               <span>{cat}</span>

@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Menu, Moon, Search, Sun } from "lucide-react";
-import { PROFILE } from "@/data/profile";
+import { useCVModal } from "./CVPreviewModal";
 
 interface TitleBarProps {
   onOpenCommandPalette: () => void;
@@ -20,6 +20,7 @@ export function TitleBar({
   onToggleSidebar,
 }: TitleBarProps) {
   const { resolvedTheme, setTheme } = useTheme();
+  const { openCV } = useCVModal();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -86,7 +87,7 @@ export function TitleBar({
         type="button"
         onClick={onOpenCommandPalette}
         aria-label="Open command palette"
-        className="flex h-[26px] md:h-7 flex-1 max-w-[460px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 font-mono text-[10px] md:text-[11.5px] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer truncate"
+        className="flex h-[26px] md:h-7 flex-1 max-w-[460px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 font-mono text-[10px] md:text-[11.5px] text-[var(--text-muted)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 hover:text-[var(--text-primary)] active:scale-[0.99] cursor-pointer truncate"
       >
         <Search className="h-3 w-3 shrink-0 opacity-70" />
         <span className="hidden sm:inline truncate">
@@ -130,14 +131,14 @@ export function TitleBar({
           </button>
         </div>
 
-        <a
-          href={PROFILE.cvUrl}
-          download={PROFILE.cvFileName}
-          className="flex h-[26px] md:h-[30px] items-center justify-center rounded-[6px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-2.5 md:px-3.5 font-mono text-[10px] md:text-[11.5px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
+        <button
+          type="button"
+          onClick={openCV}
+          className="flex h-[26px] md:h-[30px] items-center justify-center rounded-[6px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-2.5 md:px-3.5 font-mono text-[10px] md:text-[11.5px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.97] cursor-pointer"
         >
-          <span className="hidden md:inline">Download CV ↓</span>
-          <span className="md:hidden">CV ↓</span>
-        </a>
+          <span className="hidden md:inline">View CV</span>
+          <span className="md:hidden">CV</span>
+        </button>
       </div>
     </div>
   );

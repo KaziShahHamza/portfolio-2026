@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { ViewCVButton } from "@/components/ide/CVPreviewModal";
 
 interface EducationSectionProps {
   /** Render the numbered homepage section heading (`04 // EDUCATION`). */
@@ -24,16 +25,18 @@ export function EducationSection({
           </h2>
         </div>
 
-        <a
-          href={PROFILE.cvUrl}
-          download={PROFILE.cvFileName}
-          className="font-mono text-xs font-semibold text-[var(--syntax-blue)] hover:underline"
-        >
-          Download Full CV ↓
-        </a>
+        <ViewCVButton className="group/cv inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--syntax-blue)] hover:underline cursor-pointer">
+          <span>View Full CV</span>
+          <span
+            className="inline-block transition-transform duration-150 group-hover/cv:translate-x-0.5"
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </ViewCVButton>
       </div>
 
-      <div className="relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 shadow-sm">
+      <div className="ide-card group relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 shadow-sm">
         {/* Subtle top accent line */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#C678DD] via-[#61AFEF] to-[#56B6C2]"
@@ -43,7 +46,7 @@ export function EducationSection({
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           {/* Left: Degree & Institution */}
           <div className="flex items-start gap-4">
-            <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] text-[var(--syntax-purple)]">
+            <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] text-[var(--syntax-purple)] transition-colors duration-150 group-hover:border-[var(--syntax-purple)]/60 group-hover:bg-[var(--syntax-purple)]/10">
               <GraduationCap className="h-6 w-6" aria-hidden="true" />
             </div>
 
@@ -93,7 +96,7 @@ export function EducationSection({
 
         {/* Details Grid: Focus & Final Thesis */}
         <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-5 md:grid-cols-2">
-          <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5 sm:p-4">
+          <div className="ide-subcard rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5 sm:p-4">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--syntax-cyan)]">
               Academic Focus
             </p>
@@ -102,16 +105,22 @@ export function EducationSection({
             </p>
           </div>
 
-          <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5 sm:p-4">
+          <div className="ide-subcard rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5 sm:p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--syntax-yellow)]">
                 Final Thesis
               </p>
               <Link
                 href={`/projects/${education.thesisSlug}`}
-                className="font-mono text-[11px] font-semibold text-[var(--syntax-blue)] hover:underline"
+                className="group/link inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--syntax-blue)] hover:underline"
               >
-                View Case Study →
+                <span>View Case Study</span>
+                <span
+                  className="inline-block transition-transform duration-150 group-hover/link:translate-x-0.5"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
               </Link>
             </div>
             <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">

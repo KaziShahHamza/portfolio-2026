@@ -78,7 +78,7 @@ export default async function ProjectCaseStudyPage({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
+              className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.98]"
             >
               Live Demo ↗
             </a>
@@ -87,7 +87,7 @@ export default async function ProjectCaseStudyPage({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+            className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
           >
             GitHub Repo ↗
           </a>
@@ -96,7 +96,7 @@ export default async function ProjectCaseStudyPage({
               href={project.figmaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--syntax-green)] hover:bg-[var(--syntax-green)]/12 transition-colors"
+              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-purple)]/60 bg-[var(--syntax-purple)]/12 px-5 text-xs sm:text-[13px] font-semibold text-[var(--syntax-purple)] transition-all duration-150 hover:bg-[var(--syntax-purple)]/22 active:scale-[0.98]"
             >
               Open in Figma ↗
             </a>
@@ -106,7 +106,7 @@ export default async function ProjectCaseStudyPage({
 
       {/* Split Preview: Key Engineering Highlights vs Figma Flows */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <div className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
             {"// KEY_HIGHLIGHTS"}
           </div>
@@ -200,7 +200,7 @@ export default async function ProjectCaseStudyPage({
 
       {/* Motivation + Target User Profiles */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <p className="font-mono text-[11px] font-bold text-[var(--syntax-green)]">
             {"// MOTIVATION"}
           </p>
@@ -212,7 +212,7 @@ export default async function ProjectCaseStudyPage({
           </p>
         </div>
 
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <p className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
             {"// TARGET_USER_PROFILES"}
           </p>
@@ -238,18 +238,24 @@ export default async function ProjectCaseStudyPage({
 
       {/* Next Case Study Footer */}
       {nextProject && (
-        <div className="flex items-center justify-between rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 py-4">
+        <div className="ide-card flex items-center justify-between rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 py-4">
           <Link
             href="/projects"
-            className="font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="group inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
-            ← All Projects
+            <span className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5">
+              ←
+            </span>
+            <span>All Projects</span>
           </Link>
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="font-mono text-xs font-bold text-[var(--syntax-blue)] hover:underline"
+            className="group inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--syntax-blue)] hover:underline"
           >
-            Next: {nextProject.fileName} →
+            <span>Next: {nextProject.fileName}</span>
+            <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
+              →
+            </span>
           </Link>
         </div>
       )}

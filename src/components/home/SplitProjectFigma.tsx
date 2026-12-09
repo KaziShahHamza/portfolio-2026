@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { SiFigma } from "react-icons/si";
 import type { ProjectItem } from "@/data/projects";
 import { TechPill } from "@/components/projects/TechPill";
 
@@ -29,7 +30,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
       role="link"
       tabIndex={0}
       aria-label={`Open ${project.title} case study`}
-      className="group overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm transition-colors hover:border-[var(--accent-primary)]/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+      className="ide-card group overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/70 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
     >
       {/* Split Editor Header Bar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
@@ -114,7 +115,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               {project.category} · {project.year}
             </span>
 
-            <h3 className="mt-2.5 text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+            <h3 className="mt-2.5 text-xl sm:text-2xl font-bold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--syntax-blue)]">
               {project.title}
             </h3>
 
@@ -137,20 +138,26 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <Link
               href={caseStudyHref}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
+              className="group/cta inline-flex h-10 items-center justify-center gap-1.5 rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.98]"
             >
-              Read Case Study →
+              <span>Read Case Study</span>
+              <span
+                className="inline-block transition-transform duration-150 group-hover/cta:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
             </Link>
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
             >
               GitHub Source ↗
             </a>
@@ -160,9 +167,21 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)]/45 bg-[var(--syntax-green)]/12 px-4 font-mono text-xs font-semibold text-[var(--syntax-green)] hover:bg-[var(--syntax-green)]/20 transition-colors"
+                className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)]/45 bg-[var(--syntax-green)]/12 px-4 font-mono text-xs font-semibold text-[var(--syntax-green)] transition-all duration-150 hover:bg-[var(--syntax-green)]/22 active:scale-[0.98]"
               >
                 Live Site ↗
+              </a>
+            )}
+            {project.figmaUrl && (
+              <a
+                href={project.figmaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--syntax-purple)]/45 bg-[var(--syntax-purple)]/12 px-4 font-mono text-xs font-semibold text-[var(--syntax-purple)] transition-all duration-150 hover:bg-[var(--syntax-purple)]/22 active:scale-[0.98]"
+              >
+                <SiFigma className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Figma ↗</span>
               </a>
             )}
           </div>

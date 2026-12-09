@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { useCVModal } from "./CVPreviewModal";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -35,6 +36,7 @@ interface CommandItem {
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
+  const { openCV } = useCVModal();
   const prefersReduced = useReducedMotion();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -151,6 +153,18 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         icon: "theme",
       },
       {
+        id: "act-cv-preview",
+        label: `Preview ${PROFILE.cvFileName}`,
+        subtitle: "Open inline CV viewer with download option",
+        group: "Actions",
+        keywords: "cv resume pdf preview view",
+        action: () => {
+          onClose();
+          openCV();
+        },
+        icon: "file",
+      },
+      {
         id: "act-cv",
         label: `Download ${PROFILE.cvFileName}`,
         subtitle: "Download resume / CV PDF directly",
@@ -170,7 +184,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     ];
 
     return [...pageItems, ...projectItems, ...sectionItems, ...actionItems];
-  }, [onClose, resolvedTheme, router, setTheme]);
+  }, [onClose, openCV, resolvedTheme, router, setTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

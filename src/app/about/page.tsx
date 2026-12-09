@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PROFILE } from "@/data/profile";
 import { TechPill } from "@/components/projects/TechPill";
 import { EducationSection } from "@/components/home/EducationSection";
+import { ViewCVButton } from "@/components/ide/CVPreviewModal";
 
 export const metadata: Metadata = {
   title: "About.tsx — Kazi Shah Hamza",
@@ -32,7 +33,7 @@ export default function AboutPage() {
       </header>
 
       {/* Bio Hero Card */}
-      <section className="relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-6 sm:p-8 shadow-sm">
+      <section className="ide-card relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-6 sm:p-8 shadow-sm">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#61AFEF] via-[#56B6C2] to-[#98C379]"
           aria-hidden="true"
@@ -81,7 +82,7 @@ export default function AboutPage() {
 
             {/* Quick Highlights */}
             <div className="grid grid-cols-3 gap-2.5 pt-1 max-w-lg">
-              <div className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
+              <div className="ide-subcard rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
                 <div className="font-mono text-[10px] text-[var(--text-muted)]">
                   DEGREE
                 </div>
@@ -89,7 +90,7 @@ export default function AboutPage() {
                   B.Sc. CSE
                 </div>
               </div>
-              <div className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
+              <div className="ide-subcard rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
                 <div className="font-mono text-[10px] text-[var(--text-muted)]">
                   FOCUS
                 </div>
@@ -97,7 +98,7 @@ export default function AboutPage() {
                   Full-Stack &amp; AI
                 </div>
               </div>
-              <div className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
+              <div className="ide-subcard rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3 py-2">
                 <div className="font-mono text-[10px] text-[var(--text-muted)]">
                   SHIPPED
                 </div>
@@ -109,22 +110,18 @@ export default function AboutPage() {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href={PROFILE.cvUrl}
-                download={PROFILE.cvFileName}
-                className="inline-flex h-10 items-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 font-mono text-xs font-bold text-white shadow-sm hover:brightness-110 transition-all"
-              >
-                Download CV ↓
-              </a>
+              <ViewCVButton className="inline-flex h-10 items-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 font-mono text-xs font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.98] cursor-pointer">
+                View CV
+              </ViewCVButton>
               <Link
                 href="/projects"
-                className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 font-mono text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 font-mono text-xs font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
               >
                 View Projects →
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 font-mono text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                className="inline-flex h-10 items-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-4 font-mono text-xs font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
               >
                 Contact Me ↗
               </Link>
@@ -145,7 +142,7 @@ export default function AboutPage() {
           {PROFILE.skillLayers.map((layer, idx) => (
             <div
               key={layer.layer}
-              className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5"
+              className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5"
             >
               <p
                 className={`font-mono text-[11px] font-bold uppercase ${LAYER_ACCENTS[idx % LAYER_ACCENTS.length]}`}
@@ -166,7 +163,7 @@ export default function AboutPage() {
       </section>
 
       {/* Engineering Approach */}
-      <section className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-2.5">
+      <section className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-2.5">
         <p className="font-mono text-[11px] font-bold text-[var(--syntax-green)]">
           {"// ENGINEERING_APPROACH"}
         </p>

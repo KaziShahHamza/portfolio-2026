@@ -18,7 +18,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
   const totalTopPct = topLangs.reduce((sum, l) => sum + l.percentage, 0) || 100;
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
+    <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
       {/* Panel Header */}
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 font-mono text-[11px]">
         <a
@@ -37,7 +37,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
       <div className="flex flex-1 flex-col justify-between gap-5 p-4 sm:p-5">
         {/* 4 Metric Tiles */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
+          <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
               Contributions (1Y)
             </div>
@@ -45,7 +45,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
               {data.totalContributions}
             </div>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
+          <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
               Public Repos
             </div>
@@ -53,7 +53,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
               {data.publicRepos}
             </div>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
+          <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
               Current Streak
             </div>
@@ -61,7 +61,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
               {data.currentStreak} Days
             </div>
           </div>
-          <div className="rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
+          <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
               Flagship Builds
             </div>
@@ -118,7 +118,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
                     <span
                       key={day.date}
                       title={`${day.date}: ${day.count} contributions`}
-                      className={`h-[10px] w-[10px] rounded-[2px] ${HEATMAP_LEVEL_CLASSES[day.level]}`}
+                      className={`h-[10px] w-[10px] rounded-[2px] transition-transform duration-100 hover:scale-125 hover:ring-1 hover:ring-[var(--text-primary)]/40 ${HEATMAP_LEVEL_CLASSES[day.level]}`}
                     />
                   ))}
                 </div>
