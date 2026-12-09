@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { CaseStudyArchitecture } from "@/components/projects/CaseStudyArchitecture";
+import { CaseStudyImageSlider } from "@/components/projects/CaseStudyImageSlider";
 import { TechPill } from "@/components/projects/TechPill";
 
 export function generateStaticParams() {
@@ -125,52 +125,12 @@ export default async function ProjectCaseStudyPage({
           </ul>
         </div>
 
-        <div className="figma-dots flex flex-col justify-between rounded-[10px] border border-[var(--border-subtle)] p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 font-mono text-xs">
-            <span
-              className="font-bold"
-              style={{ color: project.accentColor }}
-            >
-              ❖ {project.figmaFileName} [Figma Flows]
-            </span>
-            <span className="rounded border border-[var(--border-strong)] bg-[var(--bg-editor)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]">
-              {project.figmaPreviewScreens.length} screens
-            </span>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {project.figmaPreviewScreens.map((screen) => (
-              <div
-                key={screen.name}
-                className="overflow-hidden rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)]/95 p-3 shadow-sm"
-              >
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="font-bold text-[var(--text-primary)]">
-                    {screen.name}
-                  </span>
-                  <span className="text-[10px] text-[var(--text-muted)]">
-                    {screen.viewport}
-                  </span>
-                </div>
-                {screen.imagePath ? (
-                  <div className="relative mt-2 aspect-[16/10] w-full overflow-hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
-                    <Image
-                      src={screen.imagePath}
-                      alt={`${project.title} — ${screen.name}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 260px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                ) : (
-                  <p className="mt-1.5 text-xs leading-snug text-[var(--text-secondary)]">
-                    {screen.note}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <CaseStudyImageSlider
+          projectTitle={project.title}
+          figmaFileName={project.figmaFileName}
+          accentColor={project.accentColor}
+          screens={project.figmaPreviewScreens}
+        />
       </section>
 
       {/* Techs Used (placed above Problem Statement for quick scanning) */}

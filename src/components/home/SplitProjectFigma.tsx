@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SiFigma } from "react-icons/si";
 import type { ProjectItem } from "@/data/projects";
 import { TechPill } from "@/components/projects/TechPill";
+import { CaseStudyImageSlider } from "@/components/projects/CaseStudyImageSlider";
 
 interface SplitProjectFigmaProps {
   project: ProjectItem;
@@ -14,11 +13,6 @@ interface SplitProjectFigmaProps {
 
 export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
   const router = useRouter();
-  const [activeScreenIdx, setActiveScreenIdx] = useState(0);
-  const currentScreen =
-    project.figmaPreviewScreens[activeScreenIdx] ??
-    project.figmaPreviewScreens[0];
-
   const caseStudyHref = `/projects/${project.slug}`;
 
   return (
@@ -187,97 +181,15 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
           </div>
         </div>
 
-        {/* Right Pane: Dotted Figma Canvas Preview */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-3 p-4 sm:p-5 bg-[var(--bg-backdrop)]/40">
-          <div className="figma-dots relative flex flex-1 flex-col justify-between rounded-[8px] border border-[var(--border-subtle)] p-4 min-h-[230px]">
-            {/* Canvas Top Label */}
-            <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-[var(--text-muted)]">
-              <span>{currentScreen?.name}</span>
-              <span className="rounded bg-[var(--bg-editor)] px-1.5 py-0.5 border border-[var(--border-subtle)]">
-                {currentScreen?.viewport}
-              </span>
-            </div>
-
-            {/* Real App Screenshot OR Stylized Wireframe Fallback */}
-            {currentScreen?.imagePath ? (
-              <div
-                className="relative my-3 aspect-[16/10] w-full overflow-hidden rounded-[6px] border bg-[var(--bg-backdrop)] shadow-md"
-                style={{ borderColor: `${project.accentColor}77` }}
-              >
-                <Image
-                  src={currentScreen.imagePath}
-                  alt={`${project.title} — ${currentScreen.name}`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 440px"
-                  className="object-cover object-top"
-                />
-              </div>
-            ) : (
-              <div
-                className="my-3 rounded-[6px] border bg-[var(--bg-backdrop)] p-3.5 shadow-md"
-                style={{ borderColor: `${project.accentColor}77` }}
-              >
-                <div className="grid grid-cols-12 gap-2.5">
-                  <div className="col-span-4 space-y-2 rounded bg-[var(--bg-section-header)] p-2.5">
-                    <div className="h-2 w-3/4 rounded bg-[var(--border-strong)]" />
-                    <div className="h-2 w-1/2 rounded bg-[var(--border-subtle)]" />
-                    <div className="h-2 w-5/6 rounded bg-[var(--border-subtle)]" />
-                    <div className="h-2 w-2/3 rounded bg-[var(--border-subtle)]" />
-                  </div>
-                  <div className="col-span-8 space-y-2.5">
-                    <div
-                      className="rounded border p-2.5"
-                      style={{
-                        borderColor: `${project.accentColor}88`,
-                        backgroundColor: `${project.accentColor}18`,
-                      }}
-                    >
-                      <div
-                        className="font-mono text-[10px] font-bold"
-                        style={{ color: project.accentColor }}
-                      >
-                        {project.title}
-                      </div>
-                      <p className="mt-1 text-[11px] leading-snug text-[var(--text-secondary)]">
-                        {currentScreen?.note}
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                        <div className="mt-1.5 h-2 w-3/4 rounded bg-[var(--accent-primary)]/40" />
-                      </div>
-                      <div className="h-10 rounded border border-[var(--border-subtle)] bg-[var(--bg-section-header)] p-2">
-                        <div className="h-1.5 w-1/2 rounded bg-[var(--border-strong)]" />
-                        <div className="mt-1.5 h-2 w-2/3 rounded bg-[var(--syntax-green)]/40" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Screen Switcher Pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {project.figmaPreviewScreens.map((screen, idx) => (
-                <button
-                  key={screen.name}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveScreenIdx(idx);
-                  }}
-                  className={`rounded px-2 py-1 font-mono text-[10px] transition-colors cursor-pointer ${
-                    idx === activeScreenIdx
-                      ? "bg-[var(--accent-primary)] text-white font-semibold"
-                      : "bg-[var(--bg-editor)] text-[var(--text-muted)] border border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {screen.name}
-                </button>
-              ))}
-            </div>
-          </div>
+        {/* Right Pane: Interactive E-Commerce Image Slider + Lightbox */}
+        <div className="lg:col-span-5 flex flex-col p-4 sm:p-5 bg-[var(--bg-backdrop)]/40">
+          <CaseStudyImageSlider
+            projectTitle={project.title}
+            figmaFileName={project.figmaFileName}
+            accentColor={project.accentColor}
+            screens={project.figmaPreviewScreens}
+            compact
+          />
         </div>
       </div>
     </article>
