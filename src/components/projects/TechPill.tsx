@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { Bot, BrainCircuit, Code2, Cpu, Globe, Sparkles } from "lucide-react";
+import { Bot, BrainCircuit, Code2, Cpu, Globe, Sparkles, Workflow } from "lucide-react";
 import { FaJava } from "react-icons/fa6";
 import {
   SiApache,
@@ -34,6 +34,7 @@ import {
   SiReactrouter,
   SiRender,
   SiScikitlearn,
+  SiSocketdotio,
   SiStreamlit,
   SiTailwindcss,
   SiTypescript,
@@ -87,7 +88,7 @@ function getTechMeta(name: string): TechMeta {
   if (n.includes("machine learning") || n.includes("deep learning"))
     return { icon: BrainCircuit, color: "#C678DD" };
   if (n.includes("scikit")) return { icon: SiScikitlearn, color: "#F7931E" };
-  if (n.includes("pandas")) return { icon: SiPandas, color: "#150458" };
+  if (n.includes("pandas")) return { icon: SiPandas, color: "#8B7CF6" };
   if (n.includes("numpy")) return { icon: SiNumpy, color: "#4DABCF" };
   if (n.includes("streamlit")) return { icon: SiStreamlit, color: "#FF4B4B" };
   if (n.includes("earth") || n.includes("geemap"))
@@ -110,6 +111,8 @@ function getTechMeta(name: string): TechMeta {
   if (n.includes("mdx")) return { icon: SiMdx, color: "#FCB32C" };
   if (n.includes("rest") || n.includes("api"))
     return { icon: Globe, color: "#56B6C2" };
+  if (n.includes("socket")) return { icon: SiSocketdotio, color: "var(--text-primary)" };
+  if (n.includes("ci/cd") || n.includes("cicd")) return { icon: Workflow, color: "#98C379" };
   if (n.includes("flag")) return { icon: Cpu, color: "#98C379" };
 
   return { icon: Code2, color: "#61AFEF" };

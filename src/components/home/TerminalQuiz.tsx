@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
-import { FUN_TRIVIA_QUESTIONS } from "@/data/quiz";
 
-type ArcadeTab = "dino" | "snake" | "tictactoe" | "trivia";
+type ArcadeTab = "dino" | "snake" | "tictactoe";
 
 /* ------------------------------------------------------------------ */
 /* 1. WIDE & RELAXED DINO RUNNER (NO-INTERNET STYLE)                  */
@@ -717,133 +716,6 @@ function TicTacToeGame() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. NON-TECH FRIENDLY FUN TRIVIA (MCQ ONLY)                         */
-/* ------------------------------------------------------------------ */
-const OPTION_LABELS = ["A", "B", "C", "D"] as const;
-
-function FunTriviaGame() {
-  const [index, setIndex] = useState(0);
-  const [answered, setAnswered] = useState(false);
-  const [isCorrect, setIsCorrect] = useState(false);
-  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-  const [streak, setStreak] = useState(0);
-
-  const q = FUN_TRIVIA_QUESTIONS[index];
-
-  const handleMcq = (idx: number) => {
-    if (answered) return;
-    const right = idx === q.correctIndex;
-    setSelectedIdx(idx);
-    setAnswered(true);
-    setIsCorrect(right);
-    setStreak((prev) => (right ? prev + 1 : 0));
-  };
-
-  const handleNext = () => {
-    setAnswered(false);
-    setIsCorrect(false);
-    setSelectedIdx(null);
-    setIndex((prev) => (prev + 1) % FUN_TRIVIA_QUESTIONS.length);
-  };
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-        <span className="text-[var(--syntax-green)]">
-          kazi@pop-os:~/arcade$ ./fun-trivia --mode=mcq
-        </span>
-        <span className="text-[var(--syntax-yellow)]">
-          🔥 Streak: {streak} · {index + 1}/{FUN_TRIVIA_QUESTIONS.length}
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="lg:col-span-6 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-topbar)] p-4 space-y-2.5">
-          <div className="flex items-center gap-2 font-mono text-[10.5px]">
-            <span className="rounded bg-[var(--syntax-blue)]/15 px-2 py-0.5 font-bold text-[var(--syntax-blue)]">
-              {q.category}
-            </span>
-            <span className="text-[var(--text-muted)] uppercase">
-              Multiple Choice
-            </span>
-          </div>
-          <p className="text-sm sm:text-[15px] font-semibold leading-snug text-[var(--text-primary)]">
-            {q.prompt}
-          </p>
-          <p className="font-mono text-xs text-[var(--text-muted)]">
-            Hint: {q.hint}
-          </p>
-        </div>
-
-        <div className="lg:col-span-6 flex flex-col justify-center gap-2.5">
-          {q.options.map((opt, idx) => {
-            const chosen = selectedIdx === idx;
-            const rightOpt = idx === q.correctIndex;
-            let cls =
-              "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]";
-            if (answered) {
-              if (rightOpt) {
-                cls =
-                  "border-[var(--syntax-green)] bg-[var(--syntax-green)]/18 text-[var(--text-primary)] font-semibold";
-              } else if (chosen) {
-                cls =
-                  "border-[var(--syntax-red)] bg-[var(--syntax-red)]/18 text-[var(--text-primary)]";
-              } else {
-                cls =
-                  "border-[var(--border-subtle)] bg-[var(--bg-backdrop)] text-[var(--text-muted)] opacity-70";
-              }
-            }
-            return (
-              <button
-                key={opt}
-                type="button"
-                disabled={answered}
-                onClick={() => handleMcq(idx)}
-                className={`flex items-center justify-between rounded-[7px] border px-4 py-2.5 text-left font-mono text-xs transition-all cursor-pointer disabled:cursor-default ${cls}`}
-              >
-                <span>
-                  <span className="mr-2 font-bold text-[var(--syntax-blue)]">
-                    {OPTION_LABELS[idx]}.
-                  </span>
-                  {opt}
-                </span>
-                {answered && rightOpt && (
-                  <span className="font-bold text-[var(--syntax-green)]">✓</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {answered && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-4 py-3 font-mono text-xs">
-          <p className="text-[var(--text-secondary)]">
-            <span
-              className={`mr-2 font-bold ${
-                isCorrect
-                  ? "text-[var(--syntax-green)]"
-                  : "text-[var(--syntax-red)]"
-              }`}
-            >
-              {isCorrect ? "[NICE!]" : `[ANSWER: ${q.options[q.correctIndex]}]`}
-            </span>
-            {q.funFact}
-          </p>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="shrink-0 rounded-[6px] bg-[var(--accent-primary)] px-3.5 py-1.5 font-bold text-white hover:brightness-110 cursor-pointer"
-          >
-            Next Question →
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* MAIN INTEGRATED TERMINAL ARCADE SHELL                              */
 /* ------------------------------------------------------------------ */
 export function TerminalQuiz() {
@@ -852,14 +724,13 @@ export function TerminalQuiz() {
   return (
     <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
       {/* Interactive Terminal Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
-        <div className="flex flex-wrap items-center gap-4 font-mono">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-3 sm:px-4 py-2 text-[10.5px] sm:text-xs">
+        <div className="flex flex-nowrap items-center gap-3 sm:gap-4 overflow-x-auto font-mono whitespace-nowrap">
           {(
             [
               { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
               { id: "dino", label: "🦕 DINO RUN" },
               { id: "snake", label: "🐍 SNAKE" },
-              { id: "trivia", label: "🎯 FUN TRIVIA" },
             ] as const
           ).map((tab) => {
             const active = activeTab === tab.id;
@@ -868,7 +739,7 @@ export function TerminalQuiz() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`pb-1 transition-colors cursor-pointer ${
+                className={`shrink-0 pb-1 transition-colors cursor-pointer ${
                   active
                     ? "border-b-2 border-[var(--accent-primary)] font-bold text-[var(--text-primary)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -889,7 +760,6 @@ export function TerminalQuiz() {
         {activeTab === "dino" && <DinoRunnerGame />}
         {activeTab === "snake" && <SnakeGame />}
         {activeTab === "tictactoe" && <TicTacToeGame />}
-        {activeTab === "trivia" && <FunTriviaGame />}
       </div>
     </div>
   );

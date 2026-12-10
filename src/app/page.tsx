@@ -81,7 +81,7 @@ export default async function HomePage() {
             03 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
           </p>
           <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-            Play Mini Games, Fun Trivia &amp; AI Quiz
+            Play Mini Games &amp; 90s AI Quiz
           </h2>
         </div>
 

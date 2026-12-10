@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GitHubTelemetryData } from "@/lib/github";
 import { PROJECTS } from "@/data/projects";
 
@@ -37,9 +37,18 @@ const HEATMAP_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
 
 export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
   const [hoveredDay, setHoveredDay] = useState<HoveredDay | null>(null);
+  const heatmapScrollRef = useRef<HTMLDivElement>(null);
   const topLangs = data.languages.slice(0, 4);
   const totalTopPct = topLangs.reduce((sum, l) => sum + l.percentage, 0) || 100;
   const activeDays = data.weeks.flat().filter((d) => d.count > 0).length;
+
+  // Scroll heatmap to the latest (rightmost) weeks by default on mobile
+  useEffect(() => {
+    const el = heatmapScrollRef.current;
+    if (el) {
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, []);
 
   return (
     <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
@@ -135,6 +144,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
             </span>
           </div>
           <div
+            ref={heatmapScrollRef}
             className="overflow-x-auto pb-1"
             onMouseLeave={() => setHoveredDay(null)}
           >
