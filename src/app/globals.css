@@ -3,16 +3,18 @@
 
 :root {
   color-scheme: light;
-  /* VS Code Light Modern */
-  --bg-backdrop: #f8f8f8;
-  --bg-topbar: #efefef;
-  --bg-sidebar: #f3f3f3;
-  --bg-editor: #ffffff;
-  --bg-surface-hover: #e8e8e8;
-  --bg-surface-active: #e4ebf5;
-  --bg-section-header: #eaeaea;
-  --border-subtle: #e5e5e5;
-  --border-strong: #d4d4d4;
+  /* VS Code Light Modern (Frosted Glass Experiment) */
+  --bg-backdrop: #f4f6fa;
+  --bg-topbar: rgba(239, 241, 245, 0.8);
+  --bg-sidebar: rgba(243, 245, 249, 0.74);
+  --bg-editor: rgba(255, 255, 255, 0.72);
+  --bg-surface-hover: rgba(230, 234, 242, 0.75);
+  --bg-surface-active: rgba(224, 233, 246, 0.85);
+  --bg-section-header: rgba(236, 239, 245, 0.78);
+  --bg-glass-subcard: rgba(248, 250, 253, 0.58);
+  --glass-highlight: rgba(255, 255, 255, 0.8);
+  --border-subtle: rgba(212, 218, 228, 0.85);
+  --border-strong: rgba(192, 200, 214, 0.9);
   --accent-primary: #005fb8;
   --syntax-blue: #005fb8;
   --syntax-cyan: #098658;
@@ -27,16 +29,18 @@
 
 .dark {
   color-scheme: dark;
-  /* VS Code One Dark Pro */
-  --bg-backdrop: #181a1f;
-  --bg-topbar: #111317;
-  --bg-sidebar: #1b1e24;
-  --bg-editor: #1e2127;
-  --bg-surface-hover: #252932;
-  --bg-surface-active: #2c313a;
-  --bg-section-header: #21252b;
-  --border-subtle: #2b303b;
-  --border-strong: #333842;
+  /* VS Code One Dark Pro (Frosted Glass Experiment) */
+  --bg-backdrop: #14171d;
+  --bg-topbar: rgba(17, 19, 23, 0.82);
+  --bg-sidebar: rgba(25, 28, 35, 0.72);
+  --bg-editor: rgba(30, 33, 40, 0.7);
+  --bg-surface-hover: rgba(40, 45, 55, 0.75);
+  --bg-surface-active: rgba(46, 52, 64, 0.85);
+  --bg-section-header: rgba(33, 37, 44, 0.78);
+  --bg-glass-subcard: rgba(22, 25, 31, 0.52);
+  --glass-highlight: rgba(255, 255, 255, 0.055);
+  --border-subtle: rgba(52, 58, 70, 0.72);
+  --border-strong: rgba(68, 75, 90, 0.82);
   --accent-primary: #007acc;
   --syntax-blue: #61afef;
   --syntax-cyan: #56b6c2;
@@ -70,8 +74,18 @@ pre,
   background-size: 16px 16px;
 }
 
-/* Subtle VS Code-grade tactile hover & focus transitions */
+/* Subtle VS Code-grade frosted glass & tactile hover transitions */
+.ide-glass {
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
 .ide-card {
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 4px 24px -16px rgba(0, 0, 0, 0.35);
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
@@ -80,10 +94,15 @@ pre,
 
 .ide-card:hover {
   border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-strong));
-  box-shadow: 0 6px 20px -14px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 10px 28px -14px rgba(0, 0, 0, 0.48);
 }
 
 .ide-subcard {
+  background-color: var(--bg-glass-subcard);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
@@ -91,7 +110,7 @@ pre,
 
 .ide-subcard:hover {
   border-color: var(--border-strong);
-  background-color: color-mix(in srgb, var(--bg-surface-hover) 45%, var(--bg-backdrop));
+  background-color: color-mix(in srgb, var(--bg-surface-hover) 55%, var(--bg-glass-subcard));
 }
 
 /* Thin VS Code-style scrollbars */

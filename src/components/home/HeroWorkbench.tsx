@@ -48,7 +48,7 @@ export function HeroWorkbench() {
       initial={prefersReduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 lg:p-8 shadow-sm"
+      className="ide-card relative overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 lg:p-8 shadow-sm"
     >
       {/* Subtle top-left accent border glow */}
       <div

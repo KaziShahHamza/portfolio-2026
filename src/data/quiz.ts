@@ -128,3 +128,119 @@ export const FUN_TRIVIA_QUESTIONS: FunTriviaQuestion[] = [
       "Nintendo was founded in Kyoto, Japan in 1889 as a hanafuda playing card company—almost a century before releasing the NES!",
   },
 ];
+
+export interface AIQuizQuestion {
+  id: string;
+  type: "mcq" | "tf";
+  category: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+}
+
+export const AI_QUIZ_QUESTIONS: AIQuizQuestion[] = [
+  {
+    id: "ai-q1",
+    type: "mcq",
+    category: "Prompting",
+    question: "What gives the best AI answer?",
+    options: [
+      "Role + clear format",
+      "One vague word",
+      "Typing in ALL CAPS",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "ai-q2",
+    type: "tf",
+    category: "Fact-Checking",
+    question: "AI chatbots never make up fake facts or sources.",
+    options: ["True", "False"],
+    correctIndex: 1,
+  },
+  {
+    id: "ai-q3",
+    type: "mcq",
+    category: "Privacy",
+    question: "What should you NEVER paste into public AI?",
+    options: [
+      "A grocery list",
+      "Passwords & bank info",
+      "A birthday wish draft",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "ai-q4",
+    type: "tf",
+    category: "Image AI",
+    question: "Adding lighting and mood details improves AI images.",
+    options: ["True", "False"],
+    correctIndex: 0,
+  },
+  {
+    id: "ai-q5",
+    type: "mcq",
+    category: "Office Work",
+    question: "Best AI use for messy meeting notes?",
+    options: [
+      "Extract tasks & owners",
+      "Delete all the notes",
+      "Make them twice as long",
+    ],
+    correctIndex: 0,
+  },
+  {
+    id: "ai-q6",
+    type: "mcq",
+    category: "AI Agents",
+    question: "What can an AI Agent do beyond normal chat?",
+    options: [
+      "Only play music",
+      "Plan steps & use tools",
+      "Work without power",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "ai-q7",
+    type: "tf",
+    category: "LLMs",
+    question: "Mixing 10 unrelated topics in one chat improves accuracy.",
+    options: ["True", "False"],
+    correctIndex: 1,
+  },
+  {
+    id: "ai-q8",
+    type: "mcq",
+    category: "Everyday AI",
+    question: "What is an AI \"hallucination\"?",
+    options: [
+      "A screen color glitch",
+      "A confident wrong answer",
+      "A slow Wi-Fi warning",
+    ],
+    correctIndex: 1,
+  },
+  {
+    id: "ai-q9",
+    type: "tf",
+    category: "Productivity",
+    question: "AI can help write Excel formulas from plain English.",
+    options: ["True", "False"],
+    correctIndex: 0,
+  },
+  {
+    id: "ai-q10",
+    type: "mcq",
+    category: "Smart Use",
+    question: "If an AI draft is 80% good, what's fastest?",
+    options: [
+      "Ask for a quick tweak",
+      "Give up and close it",
+      "Send without reading",
+    ],
+    correctIndex: 0,
+  },
+];

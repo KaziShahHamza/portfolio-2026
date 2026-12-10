@@ -25,7 +25,7 @@ export function TechMythQuizCard() {
   };
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
+    <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 font-mono text-[11px]">
         <span className="font-bold text-[var(--syntax-purple)]">

@@ -65,11 +65,23 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
           )}
 
           {/* Editor Viewport */}
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-backdrop)]">
-            <EditorTabs />
-            <Breadcrumbs />
-            <div className="flex-1 overflow-y-auto scroll-smooth">
-              {children}
+          <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-backdrop)]">
+            {/* Subtle ambient syntax-hue backdrop for frosted glass refraction */}
+            <div
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="absolute -left-28 -top-24 h-96 w-96 rounded-full bg-[var(--syntax-blue)]/[0.08] dark:bg-[var(--syntax-blue)]/[0.11] blur-3xl" />
+              <div className="absolute right-[-10%] top-[24%] h-[28rem] w-[28rem] rounded-full bg-[var(--syntax-purple)]/[0.07] dark:bg-[var(--syntax-purple)]/[0.10] blur-3xl" />
+              <div className="absolute bottom-[-12%] left-[28%] h-96 w-96 rounded-full bg-[var(--syntax-cyan)]/[0.07] dark:bg-[var(--syntax-cyan)]/[0.09] blur-3xl" />
+            </div>
+
+            <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
+              <EditorTabs />
+              <Breadcrumbs />
+              <div className="flex-1 overflow-y-auto scroll-smooth">
+                {children}
+              </div>
             </div>
           </div>
         </div>

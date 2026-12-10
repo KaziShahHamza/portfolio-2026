@@ -18,7 +18,7 @@ export function EducationSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-            {showSectionNumber ? "04 // EDUCATION" : "// EDUCATION_&_THESIS"}
+            {showSectionNumber ? "05 // EDUCATION" : "// EDUCATION_&_THESIS"}
           </p>
           <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
             Education

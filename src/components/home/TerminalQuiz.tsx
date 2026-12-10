@@ -850,7 +850,7 @@ export function TerminalQuiz() {
   const [activeTab, setActiveTab] = useState<ArcadeTab>("tictactoe");
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
+    <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
       {/* Interactive Terminal Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
         <div className="flex flex-wrap items-center gap-4 font-mono">

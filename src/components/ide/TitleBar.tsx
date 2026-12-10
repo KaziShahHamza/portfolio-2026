@@ -30,7 +30,7 @@ export function TitleBar({
   const isDark = !mounted || resolvedTheme === "dark";
 
   return (
-    <div className="flex h-10 md:h-[42px] w-full shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-editor)] px-2.5 md:px-4 select-none">
+    <div className="ide-glass flex h-10 md:h-[42px] w-full shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-editor)] px-2.5 md:px-4 select-none">
       {/* Left: Mobile Drawer Toggle OR Desktop Window Controls + Menu */}
       <div className="flex items-center gap-3 min-w-0">
         {/* Mobile Explorer Drawer Button */}
