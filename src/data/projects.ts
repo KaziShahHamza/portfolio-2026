@@ -136,6 +136,12 @@ export const PROJECTS: ProjectItem[] = [
         note: "Urgent blood donor directory filtered by blood group, district & upazila",
         imagePath: "/images/projects/MediSync-BD/blood-donor-search.png",
       },
+      {
+        name: "AI Health Assistant",
+        viewport: "Mobile",
+        note: "Bilingual (English & Bangla) AI health chat with emergency contact triage",
+        imagePath: "/images/projects/MediSync-BD/ai-assistant.png",
+      },
     ],
   },
   {
