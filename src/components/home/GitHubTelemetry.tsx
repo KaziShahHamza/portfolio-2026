@@ -177,10 +177,12 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
             typeof document !== "undefined" &&
             createPortal(
               <div
-                className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full rounded-[7px] border border-[var(--border-strong)] bg-white/95 dark:bg-[#161922]/95 px-2.5 py-1.5 font-mono text-[11px] shadow-xl backdrop-blur-xl"
+                className="pointer-events-none fixed -translate-x-1/2 -translate-y-full rounded-[7px] border border-[var(--border-strong)] px-2.5 py-1.5 font-mono text-[11px] shadow-2xl"
                 style={{
                   left: hoveredDay.x,
                   top: hoveredDay.y - 16,
+                  zIndex: 9999,
+                  backgroundColor: "var(--bg-backdrop)",
                 }}
               >
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
