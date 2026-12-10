@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { useCVModal } from "./CVPreviewModal";
 
 interface CommandPaletteProps {
   open: boolean;
@@ -35,6 +36,7 @@ interface CommandItem {
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
+  const { openCV } = useCVModal();
   const prefersReduced = useReducedMotion();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -106,21 +108,30 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         icon: "terminal",
       },
       {
-        id: "sec-learning",
-        label: "config/learning.json",
-        subtitle: "Jump to 03 // Currently Learning & Planned Radar",
+        id: "sec-terminal",
+        label: "Integrated Terminal Arcade",
+        subtitle: "Jump to 02 // Dino Run, Snake, Tic-Tac-Toe & Trivia",
         group: "Sections",
-        keywords: "learning docker system design ai agents aws rust",
-        action: () => navigate("/#learning"),
+        keywords: "terminal quiz arcade dino snake tictactoe trivia",
+        action: () => navigate("/#terminal"),
         icon: "terminal",
       },
       {
-        id: "sec-terminal",
-        label: "Integrated Terminal Quiz",
-        subtitle: "Jump to 04 // Guess the Output Interactive Terminal",
+        id: "sec-education",
+        label: "Education (B.Sc. CSE)",
+        subtitle: "Jump to 04 // Shanto-Mariam University · CGPA 3.55",
         group: "Sections",
-        keywords: "terminal quiz output streak",
-        action: () => navigate("/#terminal"),
+        keywords: "education university degree cse cgpa thesis",
+        action: () => navigate("/#education"),
+        icon: "file",
+      },
+      {
+        id: "sec-learning",
+        label: "config/learning.json",
+        subtitle: "Jump to 05 // Currently Learning & Planned Radar",
+        group: "Sections",
+        keywords: "learning docker system design ai agents aws rust",
+        action: () => navigate("/#learning"),
         icon: "terminal",
       },
     ];
@@ -142,13 +153,30 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         icon: "theme",
       },
       {
+        id: "act-cv-preview",
+        label: `Preview ${PROFILE.cvFileName}`,
+        subtitle: "Open inline CV viewer with download option",
+        group: "Actions",
+        keywords: "cv resume pdf preview view",
+        action: () => {
+          onClose();
+          openCV();
+        },
+        icon: "file",
+      },
+      {
         id: "act-cv",
-        label: "Download Kazi_Hamza_CV.pdf",
-        subtitle: "Open resume / CV in a new tab",
+        label: `Download ${PROFILE.cvFileName}`,
+        subtitle: "Download resume / CV PDF directly",
         group: "Actions",
         keywords: "cv resume pdf download",
         action: () => {
-          window.open(PROFILE.cvUrl, "_blank", "noopener,noreferrer");
+          const link = document.createElement("a");
+          link.href = PROFILE.cvUrl;
+          link.download = PROFILE.cvFileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
           onClose();
         },
         icon: "download",
@@ -156,7 +184,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     ];
 
     return [...pageItems, ...projectItems, ...sectionItems, ...actionItems];
-  }, [onClose, resolvedTheme, router, setTheme]);
+  }, [onClose, openCV, resolvedTheme, router, setTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

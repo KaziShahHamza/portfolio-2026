@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS } from "@/data/projects";
+import { useCVModal } from "./CVPreviewModal";
 
 interface FileExplorerProps {
   onNavigate?: () => void;
@@ -20,6 +21,7 @@ const PAGE_FILES = [
 
 export function FileExplorer({ onNavigate }: FileExplorerProps) {
   const pathname = usePathname();
+  const { openCV } = useCVModal();
   const [openFolders, setOpenFolders] = useState({
     workspace: true,
     src: true,
@@ -214,16 +216,17 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
             </button>
 
             {openFolders.public && (
-              <a
-                href={PROFILE.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={onNavigate}
-                className="flex items-center gap-2 pl-8 pr-3 py-1 text-[11px] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]"
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate?.();
+                  openCV();
+                }}
+                className="flex w-full items-center gap-2 pl-8 pr-3 py-1 text-left text-[11px] text-[var(--text-primary)] transition-colors duration-150 hover:bg-[var(--bg-surface-hover)] cursor-pointer"
               >
                 <span className="font-bold text-[var(--syntax-red)]">PDF</span>
-                <span className="truncate">Kazi_Hamza_CV.pdf</span>
-              </a>
+                <span className="truncate">{PROFILE.cvFileName}</span>
+              </button>
             )}
           </div>
         )}
@@ -264,14 +267,16 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
                   {social.id === "github" ? ` (${social.handle})` : ""}
                 </a>
               ))}
-            <a
-              href={PROFILE.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-1 text-[var(--syntax-green)] hover:bg-[var(--bg-surface-hover)]"
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate?.();
+                openCV();
+              }}
+              className="w-full px-4 py-1 text-left text-[var(--syntax-green)] transition-colors duration-150 hover:bg-[var(--bg-surface-hover)] cursor-pointer"
             >
-              ↓ Download CV
-            </a>
+              ▸ View / Download CV
+            </button>
           </div>
         )}
       </div>

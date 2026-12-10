@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
         {/* Left Column: Socials & Location */}
-        <aside className="lg:col-span-5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-5">
+        <aside className="ide-card lg:col-span-5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6 space-y-5">
           <div>
             <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-blue)]">
               SOCIALS &amp; LOCATION
@@ -44,9 +44,14 @@ export default function ContactPage() {
                 href={social.href}
                 target={social.id === "email" ? undefined : "_blank"}
                 rel={social.id === "email" ? undefined : "noopener noreferrer"}
-                className="flex items-center justify-between rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3.5 py-2.5 text-[var(--text-primary)] hover:border-[var(--syntax-blue)] hover:text-[var(--syntax-blue)] transition-colors"
+                className="group flex items-center justify-between rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3.5 py-2.5 text-[var(--text-primary)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[var(--syntax-blue)]/75 hover:bg-[var(--bg-surface-hover)]/60 hover:text-[var(--syntax-blue)] active:scale-[0.99]"
               >
-                <span>↗ {social.label}</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
+                  <span>{social.label}</span>
+                </span>
                 <span className="text-[11px] text-[var(--text-muted)] truncate ml-2">
                   {social.handle}
                 </span>

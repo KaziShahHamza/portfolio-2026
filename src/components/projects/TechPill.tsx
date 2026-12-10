@@ -125,12 +125,14 @@ export function TechPill({ name, size = "md" }: TechPillProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] font-mono font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] ${
+      className={`group/pill inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] font-mono font-medium text-[var(--text-primary)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-surface-hover)]/70 ${
         size === "sm" ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs"
       }`}
     >
       <Icon
-        className={size === "sm" ? "h-3.5 w-3.5 shrink-0" : "h-4 w-4 shrink-0"}
+        className={`shrink-0 transition-transform duration-150 group-hover/pill:scale-110 ${
+          size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+        }`}
         style={{ color }}
         aria-hidden={true}
       />

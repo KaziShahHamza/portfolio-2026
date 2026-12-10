@@ -5,7 +5,7 @@ export function LearningRadar() {
     <section id="learning" className="scroll-mt-6 space-y-4">
       <div>
         <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-green)]">
-          04 // {LEARNING_RADAR.fileName}
+          05 // {LEARNING_RADAR.fileName}
         </p>
         <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
           Learning &amp; Planned to Learn
@@ -14,7 +14,7 @@ export function LearningRadar() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Currently Learning */}
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-[var(--syntax-green)]">
               ● Currently Learning
@@ -28,7 +28,7 @@ export function LearningRadar() {
             {LEARNING_RADAR.currentlyLearning.map((topic) => (
               <div
                 key={topic.name}
-                className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5"
+                className="ide-subcard rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5"
               >
                 <div className="flex items-center justify-between font-mono text-xs font-bold text-[var(--text-primary)]">
                   <span>• {topic.name}</span>
@@ -55,7 +55,7 @@ export function LearningRadar() {
         </div>
 
         {/* Planned to Learn */}
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-[var(--syntax-blue)]">
               ● Planned to Learn
@@ -69,7 +69,7 @@ export function LearningRadar() {
             {LEARNING_RADAR.plannedToLearn.map((topic) => (
               <div
                 key={topic.name}
-                className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5"
+                className="ide-subcard rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5"
               >
                 <div className="flex items-center justify-between font-mono text-xs font-bold text-[var(--text-primary)]">
                   <span>• {topic.name}</span>

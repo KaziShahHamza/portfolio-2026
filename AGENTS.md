@@ -6,7 +6,7 @@ This file is the authoritative engineering specification for **Antigravity** and
 - **Owner:** Kazi Shah Hamza (`KaziShahHamza`)
 - **Theme Concept:** A fully interactive **VS Code + Pop!_OS Linux Desktop Workbench** portfolio. Every route, tab, sidebar file, split-editor, and integrated terminal feels like a real, responsive IDE.
 - **v1 Routes:**
-  - `/` (`Home.tsx`) — Full-length workbench landing page (4 featured projects)
+  - `/` (`Home.tsx`) — Full-length workbench landing page (3 featured projects + Education)
   - `/projects` (`Projects.tsx`) — All 5 curated projects (including `Mridha-Lighting-Palace` / `mlpbd.com`) + Building Next roadmap
   - `/projects/[slug]` (`MediSync-BD.tsx`, `wildfire-prediction-app.tsx`, `Seven-Wear-BD.tsx`, `RecipeBook-JavaFX.tsx`, `Mridha-Lighting-Palace.tsx`) — Case Study (with `Techs Used` placed above `Problem Statement`)
   - `/about` (`About.tsx`) — Redesigned bio hero, CSE education, layered skills
@@ -29,11 +29,11 @@ This file is the authoritative engineering specification for **Antigravity** and
 The IDE chrome is **functional**, not decorative:
 1. **VS Code Title Bar (`42px`):**
    - *(Pop!_OS top bar was intentionally removed for a cleaner viewport.)*
-   - Window controls (`#E06C75`, `#E5C07B`, `#98C379`), menu labels, centered **Command Palette trigger** (`KaziShahHamza — portfolio-2026 (Ctrl+K)` — opens on click or `Ctrl+K` / `Cmd+K` to jump to any page, project, or action), **Dark/Light toggle**, and **`Download CV ↓`** button.
+   - Window controls (`#E06C75`, `#E5C07B`, `#98C379`), menu labels, centered **Command Palette trigger** (`KaziShahHamza — portfolio-2026 (Ctrl+K)` — opens on click or `Ctrl+K` / `Cmd+K` to jump to any page, project, or action), **Dark/Light toggle**, and **`View CV`** button (opens inline `CVPreviewModal` with Download PDF & Open Tab options).
 2. **Activity Bar (`48px` desktop) & File Explorer (`240px` desktop):**
    - Clicking Explorer files (`Home.tsx`, `Projects.tsx`, `About.tsx`, `Contact.tsx`, `MediSync-BD.tsx`, `wildfire-prediction-app.tsx`, `Seven-Wear-BD.tsx`, `RecipeBook-JavaFX.tsx`, `Mridha-Lighting-Palace.tsx`) navigates via Next.js `<Link>` / `useRouter` and syncs the active Editor Tab.
    - Clicking `config/feature-flags.json` or `config/learning.json` scrolls/navigates to that section.
-   - Clicking `public/Kazi_Hamza_CV.pdf` triggers CV download/preview.
+   - Clicking `public/Kazi_Shah_Hamza_CV.pdf` opens the inline `CVPreviewModal` (view first, then download PDF if needed).
    - **Mobile (`< 768px`):** Hide the persistent Activity Bar and File Explorer; render a top-left Explorer toggle icon in the Title Bar that opens the File Explorer as a **slide-out drawer**. Keep Editor Tabs horizontally scrollable.
 3. **Editor Tabs, Breadcrumbs & VS Code Pets (`VSCodePets.tsx`):**
    - The empty right-hand space of `EditorTabs` hosts a playful pixel-art **Dog + bouncing ball** and gliding **Blue Bird**; the empty right-hand space of `Breadcrumbs` hosts a strolling/napping **Cat** and crawling **Snake** (all click-interactive and `useReducedMotion`-aware).
@@ -45,10 +45,15 @@ The IDE chrome is **functional**, not decorative:
   1. `HeroWorkbench` (recruiter-friendly intro, `Download CV` inline with primary CTAs, social icons + Gmail `kazihamza.swe@gmail.com`, 29-tech categorized stack, portrait-only box)
   2. `01 // Custom Telemetry Panel` — GitHub Telemetry + Tech Industry Myth True/False Quiz (swaps to `LeetCodeStatsCard` when `NEXT_PUBLIC_SHOW_LEETCODE=true`)
   3. `02 // Integrated Terminal Arcade` (`TerminalQuiz.tsx`) — Playable **Dino Run** (scenic pixel-art canvas), **30×14 Snake**, **Tic-Tac-Toe vs Bot**, and **MCQ-only Fun Trivia** (full Dark & Light Modern support)
-  4. `03 // Featured Projects` — 4 featured full-card clickable Split-Editor cards (`MediSync-BD`, `wildfire-prediction-app`, `Seven-Wear-BD`, `RecipeBook-JavaFX`). `Mridha-Lighting-Palace` (`mlpbd.com`) has `featured: false` so it appears on `/projects` and Explorer without crowding the homepage.
-  5. `04 // config/learning.json` (`LearningRadar`) + `BuildingNextTeaser`
-- **Project App Screenshots (Pending Drop-In):**
-  - Directories ready at `public/images/projects/{MediSync-BD,wildfire-prediction-app,Seven-Wear-BD,RecipeBook-JavaFX,Mridha-Lighting-Palace}/`. Once screenshots are dropped in, inspect them and wire `imagePath` on each project's `figmaPreviewScreens` in `src/data/projects.ts`.
+  4. `03 // Featured Projects` — 3 featured full-card clickable Split-Editor cards (`MediSync-BD`, `wildfire-prediction-app`, `Seven-Wear-BD`). `RecipeBook-JavaFX` and `Mridha-Lighting-Palace` (`mlpbd.com`) have `featured: false` so they appear on `/projects` and Explorer without crowding the homepage.
+  5. `04 // Education` (`EducationSection.tsx`) — B.Sc. in Computer Science and Engineering at Shanto-Mariam University of Creative Technology (March 2022 – August 2026, CGPA 3.55 / 4.00, Final Thesis link)
+  6. `05 // config/learning.json` (`LearningRadar`) + `BuildingNextTeaser`
+- **Project App Screenshots & Slider Rules (Important):**
+  - Directories at `public/images/projects/{MediSync-BD,wildfire-prediction-app,Seven-Wear-BD,RecipeBook-JavaFX,Mridha-Lighting-Palace}/`.
+  - **Curation Limit:** **Do NOT show all images in a project's screenshot folder.** Even if 10–15 images are uploaded, only curate and wire **3–5 main pages** into `figmaPreviewScreens` in `src/data/projects.ts` (using clean URL-safe `.png`/`.webp` filenames).
+  - **Gallery & Lightbox UX (`CaseStudyImageSlider.tsx`):** Used in both `SplitProjectFigma` (`compact` mode on `/` and `/projects`) and `/projects/[slug]`. Features a fixed-height vertically scrollable inline preview (`265px` compact / `300px` case study) with `.preview-scroll` accent scrollbar, `↕ Scroll` hint pill, thumbnail strip, and `⤢ Zoom` button. Arrows appear **only** inside the full-screen Portal Lightbox Modal (supports `←`/`→` keyboard sliding and `50%`–`250%` zoom).
+  - **Status:** `Seven-Wear-BD` has 5 curated screenshots wired; `MediSync-BD` has `liveUrl: "https://medisync-tan.vercel.app"` (`figmaUrl` + screenshots pending for remaining projects).
+- **Minimal IDE UX & Transitions (`globals.css`):** Subtle `150ms` hover states (`.ide-card`, `.ide-subcard`, `.preview-scroll`, arrow nudges, `active:scale-[0.98]`, thin scrollbars) with `prefers-reduced-motion` support — keep animations minimal and VS Code-authentic.
 
 ## 5. Dual Theme Color Tokens
 ### Dark Mode (Default — VS Code One Dark Pro)
@@ -74,7 +79,7 @@ The IDE chrome is **functional**, not decorative:
 ## 6. Directory Structure
 ```text
 public/
-├── Kazi_Hamza_CV.pdf
+├── Kazi_Shah_Hamza_CV.pdf
 └── images/
     ├── hamza-portfolio.jpg
     └── projects/

@@ -25,15 +25,20 @@ export function EditorTabs() {
           <Link
             key={tab.href}
             href={tab.href}
-            className={`relative flex shrink-0 items-center gap-2 border-r border-[var(--border-subtle)] px-3.5 md:px-4 text-[11px] md:text-[12.5px] transition-colors ${
+            className={`group/tab relative flex shrink-0 items-center gap-2 border-r border-[var(--border-subtle)] px-3.5 md:px-4 text-[11px] md:text-[12.5px] transition-colors duration-150 ${
               isActive
                 ? "bg-[var(--bg-editor)] text-[var(--text-primary)] font-semibold"
-                : "bg-[var(--bg-backdrop)] text-[var(--text-muted)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-secondary)]"
+                : "bg-[var(--bg-backdrop)] text-[var(--text-muted)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]"
             }`}
           >
-            {isActive && (
+            {isActive ? (
               <span
                 className="absolute inset-x-0 top-0 h-[2.5px] bg-[var(--accent-primary)]"
+                aria-hidden="true"
+              />
+            ) : (
+              <span
+                className="absolute inset-x-0 top-0 h-[2px] bg-[var(--accent-primary)]/45 opacity-0 transition-opacity duration-150 group-hover/tab:opacity-100"
                 aria-hidden="true"
               />
             )}

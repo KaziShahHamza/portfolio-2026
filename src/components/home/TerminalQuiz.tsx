@@ -19,6 +19,8 @@ function DinoRunnerGame() {
   }, [isLight]);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widthRef = useRef(960);
   const [status, setStatus] = useState<"idle" | "playing" | "gameover">("idle");
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
@@ -39,7 +41,7 @@ function DinoRunnerGame() {
       s.running = true;
       s.dinoY = 0;
       s.vy = 0;
-      s.obstacles = [{ x: 960, w: 20, h: 32 }];
+      s.obstacles = [{ x: widthRef.current + 24, w: 20, h: 32 }];
       s.speed = 3.4;
       s.ticks = 0;
       s.score = 0;
@@ -67,20 +69,35 @@ function DinoRunnerGame() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let rafId = 0;
-    const W = 960;
     const H = 190;
     const GROUND_Y = 156;
-    const DINO_X = 72;
     const DINO_W = 28;
     const DINO_H = 34;
 
+    const syncCanvasSize = () => {
+      const rect = container.getBoundingClientRect();
+      const logicalW = Math.max(260, Math.floor(rect.width));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      widthRef.current = logicalW;
+      canvas.width = Math.floor(logicalW * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    syncCanvasSize();
+    const ro = new ResizeObserver(syncCanvasSize);
+    ro.observe(container);
+
     const drawFrame = () => {
       const s = stateRef.current;
+      const W = widthRef.current;
+      const DINO_X = Math.min(72, Math.max(26, Math.floor(W * 0.12)));
 
       if (s.running) {
         s.ticks += 1;
@@ -96,7 +113,9 @@ function DinoRunnerGame() {
         s.obstacles = s.obstacles.filter((ob) => ob.x + ob.w > -10);
 
         const last = s.obstacles[s.obstacles.length - 1];
-        if (!last || last.x < W - (290 + Math.random() * 210)) {
+        const minGap = Math.min(290, Math.max(175, W * 0.55));
+        const randGap = Math.min(210, Math.max(90, W * 0.35));
+        if (!last || last.x < W - (minGap + Math.random() * randGap)) {
           s.obstacles.push({
             x: W + 24,
             w: 18 + Math.floor(Math.random() * 10),
@@ -142,48 +161,49 @@ function DinoRunnerGame() {
       ctx.fillRect(0, 0, W, H);
 
       // 2. Sun (Light) or Moon & Stars (Dark)
+      const celestialX = Math.max(W - 56, W * 0.86);
       if (light) {
         ctx.fillStyle = "#FDE047";
         ctx.beginPath();
-        ctx.arc(W - 84, 38, 16, 0, Math.PI * 2);
+        ctx.arc(celestialX, 38, 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "rgba(253, 224, 71, 0.25)";
         ctx.beginPath();
-        ctx.arc(W - 84, 38, 24, 0, Math.PI * 2);
+        ctx.arc(celestialX, 38, 24, 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.fillStyle = "#E5C07B";
         ctx.beginPath();
-        ctx.arc(W - 84, 38, 13, 0, Math.PI * 2);
+        ctx.arc(celestialX, 38, 13, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#0F172A";
         ctx.beginPath();
-        ctx.arc(W - 78, 34, 11, 0, Math.PI * 2);
+        ctx.arc(celestialX + 6, 34, 11, 0, Math.PI * 2);
         ctx.fill();
 
-        // Twinkling stars
+        // Twinkling stars (responsive positions)
         ctx.fillStyle = "#94A3B8";
-        for (const [sx, sy] of [
-          [110, 24],
-          [260, 42],
-          [420, 18],
-          [590, 36],
-          [740, 22],
-          [820, 52],
+        for (const [rx, sy] of [
+          [0.12, 24],
+          [0.28, 42],
+          [0.44, 18],
+          [0.62, 36],
+          [0.76, 22],
+          [0.85, 52],
         ]) {
-          ctx.fillRect(sx, sy, 2, 2);
+          ctx.fillRect(Math.floor(W * rx), sy, 2, 2);
         }
       }
 
       // 3. Drifting Puffy Pixel Clouds
       const cloudOffset = (s.ticks * 0.4) % (W + 120);
       ctx.fillStyle = light ? "#FFFFFF" : "#252B37";
-      for (const [cx, cy] of [
-        [200, 38],
-        [520, 54],
-        [840, 32],
+      for (const [rx, cy] of [
+        [0.2, 38],
+        [0.54, 54],
+        [0.86, 32],
       ]) {
-        const x = ((cx - cloudOffset + W + 120) % (W + 120)) - 60;
+        const x = ((W * rx - cloudOffset + W + 120) % (W + 120)) - 60;
         ctx.fillRect(x, cy, 44, 10);
         ctx.fillRect(x + 8, cy - 6, 26, 8);
       }
@@ -192,9 +212,9 @@ function DinoRunnerGame() {
       ctx.fillStyle = light ? "#E2E8F0" : "#1E2430";
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y);
-      ctx.quadraticCurveTo(180, GROUND_Y - 38, 380, GROUND_Y);
-      ctx.quadraticCurveTo(600, GROUND_Y - 46, 820, GROUND_Y);
-      ctx.quadraticCurveTo(900, GROUND_Y - 22, W, GROUND_Y);
+      ctx.quadraticCurveTo(W * 0.2, GROUND_Y - 34, W * 0.4, GROUND_Y);
+      ctx.quadraticCurveTo(W * 0.64, GROUND_Y - 42, W * 0.86, GROUND_Y);
+      ctx.quadraticCurveTo(W * 0.94, GROUND_Y - 20, W, GROUND_Y);
       ctx.fill();
 
       // 5. Ground Fill + Horizon Line + Scrolling Pebbles
@@ -268,7 +288,10 @@ function DinoRunnerGame() {
     };
 
     rafId = requestAnimationFrame(drawFrame);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, []);
 
   return (
@@ -284,6 +307,7 @@ function DinoRunnerGame() {
       </div>
 
       <div
+        ref={containerRef}
         onClick={startOrJump}
         role="button"
         tabIndex={0}
@@ -294,8 +318,6 @@ function DinoRunnerGame() {
       >
         <canvas
           ref={canvasRef}
-          width={960}
-          height={190}
           className="block h-[190px] w-full"
         />
         {status !== "playing" && (
@@ -825,61 +847,50 @@ function FunTriviaGame() {
 /* MAIN INTEGRATED TERMINAL ARCADE SHELL                              */
 /* ------------------------------------------------------------------ */
 export function TerminalQuiz() {
-  const [activeTab, setActiveTab] = useState<ArcadeTab>("dino");
+  const [activeTab, setActiveTab] = useState<ArcadeTab>("tictactoe");
 
   return (
-    <section id="terminal" className="scroll-mt-6 space-y-4">
-      <div>
-        <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-          02 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
-        </p>
-        <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-          Play Mini Games &amp; Fun Trivia
-        </h2>
+    <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
+      {/* Interactive Terminal Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-4 font-mono">
+          {(
+            [
+              { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
+              { id: "dino", label: "🦕 DINO RUN" },
+              { id: "snake", label: "🐍 SNAKE" },
+              { id: "trivia", label: "🎯 FUN TRIVIA" },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`pb-1 transition-colors cursor-pointer ${
+                  active
+                    ? "border-b-2 border-[var(--accent-primary)] font-bold text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="hidden sm:inline font-mono text-[10.5px] text-[var(--text-muted)]">
+          Everyone welcome · No coding required
+        </span>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
-        {/* Interactive Terminal Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
-          <div className="flex flex-wrap items-center gap-4 font-mono">
-            {(
-              [
-                { id: "dino", label: "🦕 DINO RUN" },
-                { id: "snake", label: "🐍 SNAKE" },
-                { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
-                { id: "trivia", label: "🎯 FUN TRIVIA" },
-              ] as const
-            ).map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`pb-1 transition-colors cursor-pointer ${
-                    active
-                      ? "border-b-2 border-[var(--accent-primary)] font-bold text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-          <span className="hidden sm:inline font-mono text-[10.5px] text-[var(--text-muted)]">
-            Everyone welcome · No coding required
-          </span>
-        </div>
-
-        {/* Active Arcade Body */}
-        <div className="p-4 sm:p-6">
-          {activeTab === "dino" && <DinoRunnerGame />}
-          {activeTab === "snake" && <SnakeGame />}
-          {activeTab === "tictactoe" && <TicTacToeGame />}
-          {activeTab === "trivia" && <FunTriviaGame />}
-        </div>
+      {/* Active Arcade Body */}
+      <div className="flex-1 p-4 sm:p-6">
+        {activeTab === "dino" && <DinoRunnerGame />}
+        {activeTab === "snake" && <SnakeGame />}
+        {activeTab === "tictactoe" && <TicTacToeGame />}
+        {activeTab === "trivia" && <FunTriviaGame />}
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { CaseStudyArchitecture } from "@/components/projects/CaseStudyArchitecture";
+import { CaseStudyImageSlider } from "@/components/projects/CaseStudyImageSlider";
 import { TechPill } from "@/components/projects/TechPill";
 
 export function generateStaticParams() {
@@ -78,7 +78,7 @@ export default async function ProjectCaseStudyPage({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm hover:brightness-110 transition-all"
+              className="inline-flex h-10 items-center justify-center rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 text-xs sm:text-[13px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 active:scale-[0.98]"
             >
               Live Demo ↗
             </a>
@@ -87,7 +87,7 @@ export default async function ProjectCaseStudyPage({
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+            className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
           >
             GitHub Repo ↗
           </a>
@@ -96,7 +96,7 @@ export default async function ProjectCaseStudyPage({
               href={project.figmaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-green)] bg-[var(--bg-editor)] px-5 text-xs sm:text-[13px] font-semibold text-[var(--syntax-green)] hover:bg-[var(--syntax-green)]/12 transition-colors"
+              className="inline-flex h-10 items-center justify-center rounded-[7px] border border-[var(--syntax-purple)]/60 bg-[var(--syntax-purple)]/12 px-5 text-xs sm:text-[13px] font-semibold text-[var(--syntax-purple)] transition-all duration-150 hover:bg-[var(--syntax-purple)]/22 active:scale-[0.98]"
             >
               Open in Figma ↗
             </a>
@@ -106,7 +106,7 @@ export default async function ProjectCaseStudyPage({
 
       {/* Split Preview: Key Engineering Highlights vs Figma Flows */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <div className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
             {"// KEY_HIGHLIGHTS"}
           </div>
@@ -125,52 +125,12 @@ export default async function ProjectCaseStudyPage({
           </ul>
         </div>
 
-        <div className="figma-dots flex flex-col justify-between rounded-[10px] border border-[var(--border-subtle)] p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 font-mono text-xs">
-            <span
-              className="font-bold"
-              style={{ color: project.accentColor }}
-            >
-              ❖ {project.figmaFileName} [Figma Flows]
-            </span>
-            <span className="rounded border border-[var(--border-strong)] bg-[var(--bg-editor)] px-2 py-0.5 text-[10px] text-[var(--text-muted)]">
-              {project.figmaPreviewScreens.length} screens
-            </span>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {project.figmaPreviewScreens.map((screen) => (
-              <div
-                key={screen.name}
-                className="overflow-hidden rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-editor)]/95 p-3 shadow-sm"
-              >
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="font-bold text-[var(--text-primary)]">
-                    {screen.name}
-                  </span>
-                  <span className="text-[10px] text-[var(--text-muted)]">
-                    {screen.viewport}
-                  </span>
-                </div>
-                {screen.imagePath ? (
-                  <div className="relative mt-2 aspect-[16/10] w-full overflow-hidden rounded border border-[var(--border-subtle)] bg-[var(--bg-backdrop)]">
-                    <Image
-                      src={screen.imagePath}
-                      alt={`${project.title} — ${screen.name}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 260px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                ) : (
-                  <p className="mt-1.5 text-xs leading-snug text-[var(--text-secondary)]">
-                    {screen.note}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        <CaseStudyImageSlider
+          projectTitle={project.title}
+          figmaFileName={project.figmaFileName}
+          accentColor={project.accentColor}
+          screens={project.figmaPreviewScreens}
+        />
       </section>
 
       {/* Techs Used (placed above Problem Statement for quick scanning) */}
@@ -200,7 +160,7 @@ export default async function ProjectCaseStudyPage({
 
       {/* Motivation + Target User Profiles */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <p className="font-mono text-[11px] font-bold text-[var(--syntax-green)]">
             {"// MOTIVATION"}
           </p>
@@ -212,7 +172,7 @@ export default async function ProjectCaseStudyPage({
           </p>
         </div>
 
-        <div className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
+        <div className="ide-card rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-6">
           <p className="font-mono text-[11px] font-bold text-[var(--syntax-blue)]">
             {"// TARGET_USER_PROFILES"}
           </p>
@@ -238,18 +198,24 @@ export default async function ProjectCaseStudyPage({
 
       {/* Next Case Study Footer */}
       {nextProject && (
-        <div className="flex items-center justify-between rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 py-4">
+        <div className="ide-card flex items-center justify-between rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 py-4">
           <Link
             href="/projects"
-            className="font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="group inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
-            ← All Projects
+            <span className="inline-block transition-transform duration-150 group-hover:-translate-x-0.5">
+              ←
+            </span>
+            <span>All Projects</span>
           </Link>
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="font-mono text-xs font-bold text-[var(--syntax-blue)] hover:underline"
+            className="group inline-flex items-center gap-1 font-mono text-xs font-bold text-[var(--syntax-blue)] hover:underline"
           >
-            Next: {nextProject.fileName} →
+            <span>Next: {nextProject.fileName}</span>
+            <span className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">
+              →
+            </span>
           </Link>
         </div>
       )}

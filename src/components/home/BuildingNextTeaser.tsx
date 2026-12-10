@@ -8,7 +8,7 @@ export function BuildingNextTeaser() {
   return (
     <div className="space-y-6">
       {/* Building Next Banner */}
-      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-7">
+      <section className="ide-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)] p-5 sm:p-7">
         <div className="space-y-1.5">
           <p className="font-mono text-[11px] font-bold text-[var(--syntax-yellow)]">
             BUILDING NEXT · ROADMAP ({featuredNext.version})
@@ -22,14 +22,20 @@ export function BuildingNextTeaser() {
         </div>
         <Link
           href="/projects#roadmap"
-          className="inline-flex h-11 shrink-0 items-center justify-center rounded-[7px] border border-[var(--accent-primary)] bg-[var(--bg-backdrop)] px-5 text-xs sm:text-[13.5px] font-semibold text-[var(--syntax-blue)] hover:bg-[var(--accent-primary)]/12 transition-colors"
+          className="group inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--bg-backdrop)] px-5 text-xs sm:text-[13.5px] font-semibold text-[var(--syntax-blue)] transition-all duration-150 hover:bg-[var(--accent-primary)]/14 active:scale-[0.98]"
         >
-          Explore Roadmap →
+          <span>Explore Roadmap</span>
+          <span
+            className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          >
+            →
+          </span>
         </Link>
       </section>
 
       {/* Contact CTA */}
-      <section className="relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-6 py-10 sm:py-12 text-center">
+      <section className="ide-card relative overflow-hidden rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-6 py-10 sm:py-12 text-center">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[var(--accent-primary)]/60 via-[var(--border-strong)] to-[var(--syntax-cyan)]/60"
           aria-hidden="true"
@@ -46,13 +52,19 @@ export function BuildingNextTeaser() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-[8px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-6 text-sm font-bold text-white shadow-sm hover:brightness-110 transition-all"
+            className="group inline-flex h-11 items-center justify-center gap-1.5 rounded-[8px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-6 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 hover:shadow active:scale-[0.98]"
           >
-            Get in Touch →
+            <span>Get in Touch</span>
+            <span
+              className="inline-block transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              →
+            </span>
           </Link>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex h-11 items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-5 font-mono text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+            className="inline-flex h-11 items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-5 font-mono text-xs font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
           >
             {PROFILE.email}
           </a>

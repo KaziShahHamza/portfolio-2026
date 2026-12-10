@@ -32,7 +32,7 @@ export function ActivityBar({
           onClick={onToggleSidebar}
           title="Explorer (Toggle Sidebar)"
           aria-label="Toggle File Explorer"
-          className={`relative flex h-11 w-full items-center justify-center transition-colors cursor-pointer ${
+          className={`group relative flex h-11 w-full items-center justify-center transition-colors duration-150 hover:bg-[var(--bg-surface-hover)]/50 cursor-pointer ${
             sidebarOpen
               ? "text-[var(--text-primary)]"
               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -44,7 +44,7 @@ export function ActivityBar({
               aria-hidden="true"
             />
           )}
-          <Files className="h-5 w-5" strokeWidth={1.7} />
+          <Files className="h-5 w-5 transition-transform duration-150 group-hover:scale-105" strokeWidth={1.7} />
         </button>
 
         {/* Search / Command Palette */}
@@ -53,9 +53,9 @@ export function ActivityBar({
           onClick={onOpenCommandPalette}
           title="Search & Command Palette (Ctrl+K)"
           aria-label="Open Command Palette"
-          className="flex h-11 w-full items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="group flex h-11 w-full items-center justify-center text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-surface-hover)]/50 hover:text-[var(--text-primary)] cursor-pointer"
         >
-          <Search className="h-5 w-5" strokeWidth={1.7} />
+          <Search className="h-5 w-5 transition-transform duration-150 group-hover:scale-105" strokeWidth={1.7} />
         </button>
 
         {/* Source Control / Projects Badge */}
@@ -63,7 +63,7 @@ export function ActivityBar({
           href="/projects"
           title="Flagship Projects"
           aria-label="Flagship Projects"
-          className={`relative flex h-11 w-full items-center justify-center transition-colors ${
+          className={`group relative flex h-11 w-full items-center justify-center transition-colors duration-150 hover:bg-[var(--bg-surface-hover)]/50 ${
             isProjects
               ? "text-[var(--text-primary)]"
               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -75,7 +75,7 @@ export function ActivityBar({
               aria-hidden="true"
             />
           )}
-          <GitBranch className="h-5 w-5" strokeWidth={1.7} />
+          <GitBranch className="h-5 w-5 transition-transform duration-150 group-hover:scale-105" strokeWidth={1.7} />
           <span className="absolute right-1.5 bottom-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-primary)] px-1 text-[9px] font-bold text-white">
             {PROJECTS.length}
           </span>
@@ -84,11 +84,11 @@ export function ActivityBar({
         {/* Integrated Terminal Jump */}
         <Link
           href="/#terminal"
-          title="Integrated Terminal Quiz"
+          title="Integrated Terminal Arcade"
           aria-label="Jump to Integrated Terminal"
-          className="flex h-11 w-full items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+          className="group flex h-11 w-full items-center justify-center text-[var(--text-muted)] transition-colors duration-150 hover:bg-[var(--bg-surface-hover)]/50 hover:text-[var(--text-primary)]"
         >
-          <Terminal className="h-5 w-5" strokeWidth={1.7} />
+          <Terminal className="h-5 w-5 transition-transform duration-150 group-hover:scale-105" strokeWidth={1.7} />
         </Link>
       </div>
 
@@ -98,7 +98,7 @@ export function ActivityBar({
           href="/about"
           title="About Kazi Shah Hamza"
           aria-label="About"
-          className={`relative flex h-11 w-full items-center justify-center transition-colors ${
+          className={`group relative flex h-11 w-full items-center justify-center transition-colors duration-150 hover:bg-[var(--bg-surface-hover)]/50 ${
             isAbout
               ? "text-[var(--text-primary)]"
               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -110,7 +110,7 @@ export function ActivityBar({
               aria-hidden="true"
             />
           )}
-          <User className="h-5 w-5" strokeWidth={1.7} />
+          <User className="h-5 w-5 transition-transform duration-150 group-hover:scale-105" strokeWidth={1.7} />
         </Link>
       </div>
     </aside>

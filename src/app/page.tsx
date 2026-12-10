@@ -4,9 +4,11 @@ import { FEATURE_FLAGS } from "@/lib/feature-flags";
 import { getGitHubTelemetry } from "@/lib/github";
 import { HeroWorkbench } from "@/components/home/HeroWorkbench";
 import { GitHubTelemetry } from "@/components/home/GitHubTelemetry";
+import { GitHubStatsCard } from "@/components/home/GitHubStatsCard";
 import { TechMythQuizCard } from "@/components/home/TechMythQuizCard";
 import { LeetCodeStatsCard } from "@/components/home/LeetCodeStatsCard";
 import { SplitProjectFigma } from "@/components/home/SplitProjectFigma";
+import { EducationSection } from "@/components/home/EducationSection";
 import { LearningRadar } from "@/components/home/LearningRadar";
 import { TerminalQuiz } from "@/components/home/TerminalQuiz";
 import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
@@ -29,7 +31,7 @@ export default async function HomePage() {
           <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
             {FEATURE_FLAGS.showLeetCode
               ? "GitHub & LeetCode Telemetry"
-              : "Coding Activity & Tech Myth Quiz"}
+              : "GitHub Activity & Developer Stats"}
           </h2>
         </div>
 
@@ -41,16 +43,34 @@ export default async function HomePage() {
             {FEATURE_FLAGS.showLeetCode ? (
               <LeetCodeStatsCard />
             ) : (
-              <TechMythQuizCard />
+              <GitHubStatsCard data={githubData} />
             )}
           </div>
         </div>
       </section>
 
-      {/* 02 // Integrated Terminal Arcade (Before Featured Projects) */}
-      <TerminalQuiz />
+      {/* 02 // Integrated Terminal Arcade & Tech Myths */}
+      <section id="terminal" className="scroll-mt-6 space-y-4">
+        <div>
+          <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
+            02 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
+          </p>
+          <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
+            Play Mini Games, Fun Trivia &amp; Tech Myths
+          </h2>
+        </div>
 
-      {/* 03 // Split-Editor Project Inspectors (Featured 4) */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <TerminalQuiz />
+          </div>
+          <div className="lg:col-span-4">
+            <TechMythQuizCard />
+          </div>
+        </div>
+      </section>
+
+      {/* 03 // Split-Editor Project Inspectors (Featured 3) */}
       <section id="projects" className="scroll-mt-6 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -76,7 +96,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 04 // config/learning.json */}
+      {/* 04 // Education */}
+      <EducationSection />
+
+      {/* 05 // config/learning.json */}
       <LearningRadar />
 
       {/* Building Next + Contact CTA + Workspace Footer */}

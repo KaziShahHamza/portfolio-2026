@@ -13,8 +13,15 @@ export interface ContributionDay {
 export interface GitHubTelemetryData {
   username: string;
   totalContributions: number;
+  allTimeContributions: number;
   publicRepos: number;
   currentStreak: number;
+  longestStreak: number;
+  totalStars: number;
+  totalCommitsLastYear: number;
+  totalPRs: number;
+  totalIssues: number;
+  contributedToLastYear: number;
   languages: LanguageStat[];
   weeks: ContributionDay[][];
   source: "live" | "fallback";
@@ -85,20 +92,27 @@ function generateFallbackHeatmap(): ContributionDay[][] {
 
 export const FALLBACK_GITHUB_DATA: GitHubTelemetryData = {
   username: GITHUB_USERNAME,
-  totalContributions: 915,
+  totalContributions: 968,
+  allTimeContributions: 1443,
   publicRepos: 52,
-  currentStreak: 37,
+  currentStreak: 39,
+  longestStreak: 39,
+  totalStars: 6,
+  totalCommitsLastYear: 787,
+  totalPRs: 113,
+  totalIssues: 11,
+  contributedToLastYear: 2,
   languages: [
-    { name: "TypeScript", percentage: 36, color: LANGUAGE_COLORS.TypeScript },
-    { name: "JavaScript", percentage: 26, color: LANGUAGE_COLORS.JavaScript },
+    { name: "TypeScript", percentage: 47, color: LANGUAGE_COLORS.TypeScript },
+    { name: "JavaScript", percentage: 34, color: LANGUAGE_COLORS.JavaScript },
     {
       name: "Jupyter Notebook",
-      percentage: 14,
+      percentage: 9,
       color: LANGUAGE_COLORS["Jupyter Notebook"],
     },
-    { name: "Python", percentage: 11, color: LANGUAGE_COLORS.Python },
-    { name: "CSS", percentage: 7, color: LANGUAGE_COLORS.CSS },
-    { name: "C++", percentage: 6, color: LANGUAGE_COLORS["C++"] },
+    { name: "CSS", percentage: 5, color: LANGUAGE_COLORS.CSS },
+    { name: "C++", percentage: 3, color: LANGUAGE_COLORS["C++"] },
+    { name: "Java", percentage: 2, color: LANGUAGE_COLORS.Java },
   ],
   weeks: generateFallbackHeatmap(),
   source: "fallback",
@@ -125,13 +139,47 @@ function computeCurrentStreak(weeks: ContributionDay[][]): number {
   return streak;
 }
 
+function computeLongestStreak(weeks: ContributionDay[][]): number {
+  const flat = weeks.flat();
+  let longest = 0;
+  let current = 0;
+  for (const day of flat) {
+    if (day.count > 0) {
+      current++;
+      if (current > longest) longest = current;
+    } else {
+      current = 0;
+    }
+  }
+  return longest;
+}
+
+interface YearContribution {
+  contributionCalendar?: {
+    totalContributions: number;
+  };
+}
+
 interface GraphQLResponse {
   data?: {
     user?: {
       repositories?: {
         totalCount: number;
+        nodes?: {
+          stargazerCount: number;
+        }[];
+      };
+      pullRequests?: {
+        totalCount: number;
+      };
+      issues?: {
+        totalCount: number;
+      };
+      repositoriesContributedTo?: {
+        totalCount: number;
       };
       contributionsCollection?: {
+        totalCommitContributions?: number;
         contributionCalendar?: {
           totalContributions: number;
           weeks: {
@@ -142,6 +190,7 @@ interface GraphQLResponse {
           }[];
         };
       };
+      [yearAlias: string]: unknown;
     };
   };
 }
@@ -152,13 +201,38 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetryData> {
     return FALLBACK_GITHUB_DATA;
   }
 
+  const currentYear = new Date().getUTCFullYear();
+  const years = Array.from(
+    { length: Math.max(1, currentYear - 2022 + 1) },
+    (_, i) => 2022 + i
+  );
+  const yearAliases = years
+    .map(
+      (y) =>
+        `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`
+    )
+    .join("\n        ");
+
   const query = `
     query($login: String!) {
       user(login: $login) {
-        repositories(privacy: PUBLIC) {
+        repositories(privacy: PUBLIC, first: 100, ownerAffiliations: OWNER) {
+          totalCount
+          nodes {
+            stargazerCount
+          }
+        }
+        pullRequests {
+          totalCount
+        }
+        issues {
+          totalCount
+        }
+        repositoriesContributedTo(contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
           totalCount
         }
         contributionsCollection {
+          totalCommitContributions
           contributionCalendar {
             totalContributions
             weeks {
@@ -169,6 +243,7 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetryData> {
             }
           }
         }
+        ${yearAliases}
       }
     }
   `;
@@ -205,11 +280,31 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetryData> {
         }))
       );
 
+    const totalStars =
+      user.repositories?.nodes?.reduce((sum, r) => sum + (r.stargazerCount || 0), 0) ??
+      FALLBACK_GITHUB_DATA.totalStars;
+
+    const allTimeSum = years.reduce((sum, y) => {
+      const entry = user[`y${y}`] as YearContribution | undefined;
+      return sum + (entry?.contributionCalendar?.totalContributions ?? 0);
+    }, 0);
+
     return {
       username: GITHUB_USERNAME,
       totalContributions: calendar.totalContributions,
+      allTimeContributions: Math.max(allTimeSum, calendar.totalContributions),
       publicRepos: user.repositories?.totalCount ?? FALLBACK_GITHUB_DATA.publicRepos,
       currentStreak: computeCurrentStreak(weeks),
+      longestStreak: computeLongestStreak(weeks),
+      totalStars,
+      totalCommitsLastYear:
+        user.contributionsCollection?.totalCommitContributions ??
+        FALLBACK_GITHUB_DATA.totalCommitsLastYear,
+      totalPRs: user.pullRequests?.totalCount ?? FALLBACK_GITHUB_DATA.totalPRs,
+      totalIssues: user.issues?.totalCount ?? FALLBACK_GITHUB_DATA.totalIssues,
+      contributedToLastYear:
+        user.repositoriesContributedTo?.totalCount ??
+        FALLBACK_GITHUB_DATA.contributedToLastYear,
       languages: FALLBACK_GITHUB_DATA.languages,
       weeks,
       source: "live",

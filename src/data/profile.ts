@@ -29,9 +29,9 @@ export const PROFILE = {
   timezone: "Asia/Dhaka",
   utcOffset: "UTC+6:00",
   email: "kazihamza.swe@gmail.com",
-  cvUrl:
-    "https://drive.google.com/file/d/1HF5q5r6IKV032aNv2alA7aKrCICMGIAF/view?usp=drive_link",
-  cvLocalPath: "/Kazi_Hamza_CV.pdf",
+  cvUrl: "/Kazi_Shah_Hamza_CV.pdf",
+  cvLocalPath: "/Kazi_Shah_Hamza_CV.pdf",
+  cvFileName: "Kazi_Shah_Hamza_CV.pdf",
   avatarPath: "/images/hamza-portfolio.jpg",
   availability: {
     status: "Open to Full-Stack / Software Engineer Roles",
@@ -39,10 +39,16 @@ export const PROFILE = {
     responseTime: "Usually responds within 24 hours",
   },
   education: {
-    degree: "B.Sc. in Computer Science & Engineering (CSE)",
+    degree: "Bachelor of Science in Computer Science and Engineering",
+    shortDegree: "B.Sc. in CSE",
+    institution: "Shanto-Mariam University of Creative Technology",
+    location: "Bangladesh",
+    duration: "March 2022 – August 2026",
+    cgpa: "3.55 / 4.00",
     focus: "Software Engineering, Web Systems & Applied Machine Learning",
     thesis:
-      "Wildfire Risk Prediction using Remote Sensing (Google Earth Engine) & Random Forest Classifiers",
+      "California Wildfire 3-Day Forecast — Predictive wildfire modeling using historical environmental & seasonal weather datasets, Random Forest classifiers, and Streamlit.",
+    thesisSlug: "wildfire-prediction-app",
   },
   socials: [
     {
