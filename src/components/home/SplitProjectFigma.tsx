@@ -114,7 +114,7 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
             </h3>
 
             {/* // PROBLEM_STATEMENT Box */}
-            <div className="mt-3.5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5">
+            <div className="ide-subcard mt-3.5 rounded-[7px] border border-[var(--border-subtle)] p-3.5">
               <div className="font-mono text-[10.5px] font-bold text-[var(--syntax-yellow)]">
                 {`// PROBLEM_STATEMENT`}
               </div>
@@ -123,9 +123,9 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               </p>
             </div>
 
-            {/* Techs Used Pills */}
+            {/* Techs Used Pills (all techs from case study) */}
             <div className="mt-4 flex flex-wrap gap-2">
-              {project.stack.slice(0, 6).map((tech) => (
+              {project.stack.map((tech) => (
                 <TechPill key={tech} name={tech} />
               ))}
             </div>

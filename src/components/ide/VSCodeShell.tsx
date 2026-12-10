@@ -48,10 +48,9 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
           className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
         >
-          <div className="ambient-orb-a absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full bg-[var(--syntax-blue)]/[0.16] dark:bg-[var(--syntax-blue)]/[0.20] blur-[100px]" />
-          <div className="ambient-orb-b absolute right-[-8%] top-[18%] h-[32rem] w-[32rem] rounded-full bg-[var(--syntax-purple)]/[0.14] dark:bg-[var(--syntax-purple)]/[0.18] blur-[110px]" />
-          <div className="ambient-orb-c absolute bottom-[-14%] left-[22%] h-[28rem] w-[28rem] rounded-full bg-[var(--syntax-cyan)]/[0.14] dark:bg-[var(--syntax-cyan)]/[0.17] blur-[105px]" />
-          <div className="ambient-orb-a absolute bottom-[12%] right-[24%] h-[20rem] w-[20rem] rounded-full bg-[var(--syntax-green)]/[0.10] dark:bg-[var(--syntax-green)]/[0.12] blur-[95px]" />
+          <div className="ambient-orb-a absolute -left-32 -top-32 h-[24rem] w-[24rem] rounded-full bg-[var(--syntax-blue)]/[0.17] dark:bg-[var(--syntax-blue)]/[0.22] blur-[95px]" />
+          <div className="ambient-orb-b absolute -right-28 top-[28%] h-[25rem] w-[25rem] rounded-full bg-[#6B7B35]/[0.17] dark:bg-[#7C8C42]/[0.23] blur-[100px]" />
+          <div className="ambient-orb-c absolute -bottom-32 left-[12%] h-[24rem] w-[24rem] rounded-full bg-[var(--syntax-cyan)]/[0.15] dark:bg-[var(--syntax-cyan)]/[0.20] blur-[95px]" />
         </div>
 
         {/* Foreground IDE Shell */}
