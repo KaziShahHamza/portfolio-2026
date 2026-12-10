@@ -23,7 +23,7 @@ export function ActivityBar({
   return (
     <aside
       aria-label="Activity bar"
-      className="hidden md:flex w-12 shrink-0 flex-col items-center justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-backdrop)] py-2 select-none"
+      className="ide-glass hidden md:flex w-12 shrink-0 flex-col items-center justify-between border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] py-2 select-none"
     >
       <div className="flex w-full flex-col items-center gap-1">
         {/* Explorer Toggle */}

@@ -42,41 +42,43 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
 
   return (
     <CVModalProvider>
-      <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-backdrop)] text-[var(--text-primary)]">
-        {/* 1. VS Code Window Title Bar */}
-        <TitleBar
-          onOpenCommandPalette={openPalette}
-          onToggleMobileDrawer={toggleMobileDrawer}
-          onToggleSidebar={toggleSidebar}
-        />
+      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-backdrop)] text-[var(--text-primary)]">
+        {/* Full-viewport slow-drifting VS Code syntax-hue aurora behind all frosted glass surfaces */}
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="ambient-orb-a absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full bg-[var(--syntax-blue)]/[0.16] dark:bg-[var(--syntax-blue)]/[0.20] blur-[100px]" />
+          <div className="ambient-orb-b absolute right-[-8%] top-[18%] h-[32rem] w-[32rem] rounded-full bg-[var(--syntax-purple)]/[0.14] dark:bg-[var(--syntax-purple)]/[0.18] blur-[110px]" />
+          <div className="ambient-orb-c absolute bottom-[-14%] left-[22%] h-[28rem] w-[28rem] rounded-full bg-[var(--syntax-cyan)]/[0.14] dark:bg-[var(--syntax-cyan)]/[0.17] blur-[105px]" />
+          <div className="ambient-orb-a absolute bottom-[12%] right-[24%] h-[20rem] w-[20rem] rounded-full bg-[var(--syntax-green)]/[0.10] dark:bg-[var(--syntax-green)]/[0.12] blur-[95px]" />
+        </div>
 
-        {/* 3. Main Workbench Area (ActivityBar + FileExplorer + Editor) */}
-        <div className="flex min-h-0 flex-1 overflow-hidden">
-          <ActivityBar
-            sidebarOpen={sidebarOpen}
-            onToggleSidebar={toggleSidebar}
+        {/* Foreground IDE Shell */}
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
+          {/* 1. VS Code Window Title Bar */}
+          <TitleBar
             onOpenCommandPalette={openPalette}
+            onToggleMobileDrawer={toggleMobileDrawer}
+            onToggleSidebar={toggleSidebar}
           />
 
-          {sidebarOpen && (
-            <div className="hidden md:flex h-full shrink-0">
-              <FileExplorer />
-            </div>
-          )}
+          {/* 3. Main Workbench Area (ActivityBar + FileExplorer + Editor) */}
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <ActivityBar
+              sidebarOpen={sidebarOpen}
+              onToggleSidebar={toggleSidebar}
+              onOpenCommandPalette={openPalette}
+            />
 
-          {/* Editor Viewport */}
-          <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-backdrop)]">
-            {/* Subtle ambient syntax-hue backdrop for frosted glass refraction */}
-            <div
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-              aria-hidden="true"
-            >
-              <div className="absolute -left-28 -top-24 h-96 w-96 rounded-full bg-[var(--syntax-blue)]/[0.08] dark:bg-[var(--syntax-blue)]/[0.11] blur-3xl" />
-              <div className="absolute right-[-10%] top-[24%] h-[28rem] w-[28rem] rounded-full bg-[var(--syntax-purple)]/[0.07] dark:bg-[var(--syntax-purple)]/[0.10] blur-3xl" />
-              <div className="absolute bottom-[-12%] left-[28%] h-96 w-96 rounded-full bg-[var(--syntax-cyan)]/[0.07] dark:bg-[var(--syntax-cyan)]/[0.09] blur-3xl" />
-            </div>
+            {sidebarOpen && (
+              <div className="hidden md:flex h-full shrink-0">
+                <FileExplorer />
+              </div>
+            )}
 
-            <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
+            {/* Editor Viewport */}
+            <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-transparent">
               <EditorTabs />
               <Breadcrumbs />
               <div className="flex-1 overflow-y-auto scroll-smooth">
@@ -84,10 +86,10 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 4. Bottom Status Bar */}
-        <StatusBar />
+          {/* 4. Bottom Status Bar */}
+          <StatusBar />
+        </div>
 
         {/* Mobile Slide-Out Explorer Drawer */}
         <MobileDrawer open={mobileDrawerOpen} onClose={closeMobileDrawer} />

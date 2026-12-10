@@ -153,7 +153,7 @@ export function AIQuizCard() {
             <button
               type="button"
               onClick={startQuiz}
-              className="inline-flex h-10 items-center gap-2 rounded-[7px] bg-[var(--accent-primary)] px-5 font-mono text-xs font-bold text-white transition-all hover:opacity-90 active:scale-[0.98] cursor-pointer"
+              className="glass-btn-primary inline-flex h-10 items-center gap-2 rounded-[7px] border border-[#61AFEF]/40 bg-gradient-to-br from-[#007ACC]/80 to-[#005A9E]/85 px-5 font-mono text-xs font-bold text-white transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
             >
               <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
               Start {TOTAL_SECONDS}s Quiz

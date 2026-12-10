@@ -60,7 +60,7 @@ export function GitHubStatsCard({ data }: GitHubStatsCardProps) {
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:p-5">
         {/* Contribution Streak Row */}
-        <div className="grid grid-cols-3 items-center divide-x divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] py-3 text-center">
+        <div className="ide-subcard grid grid-cols-3 items-center divide-x divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] py-3 text-center">
           <div className="px-2">
             <div className="font-mono text-base sm:text-lg font-extrabold text-[var(--text-primary)]">
               {data.allTimeContributions.toLocaleString()}
@@ -97,7 +97,7 @@ export function GitHubStatsCard({ data }: GitHubStatsCardProps) {
           <div className="font-mono text-[10.5px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
             GitHub Stats
           </div>
-          <div className="divide-y divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3">
+          <div className="ide-subcard divide-y divide-[var(--border-subtle)] rounded-[8px] border border-[var(--border-subtle)] px-3">
             {statRows.map((row) => {
               const Icon = row.icon;
               return (

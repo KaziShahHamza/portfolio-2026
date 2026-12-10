@@ -266,7 +266,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReduced ? 0 : 0.14 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/65 backdrop-blur-sm"
           />
 
           <motion.div
@@ -274,7 +274,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: prefersReduced ? 0 : -8, scale: 0.98 }}
             transition={{ duration: prefersReduced ? 0 : 0.16 }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-2xl"
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border-strong)] bg-white/95 dark:bg-[#161922]/95 backdrop-blur-2xl shadow-2xl"
           >
             {/* Search Input */}
             <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] bg-[var(--bg-backdrop)] px-3.5 py-3">
