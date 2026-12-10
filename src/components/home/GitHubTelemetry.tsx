@@ -16,6 +16,7 @@ const HEATMAP_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
 export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
   const topLangs = data.languages.slice(0, 4);
   const totalTopPct = topLangs.reduce((sum, l) => sum + l.percentage, 0) || 100;
+  const activeDays = data.weeks.flat().filter((d) => d.count > 0).length;
 
   return (
     <div className="ide-card flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-editor)]">
@@ -39,7 +40,7 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
-              Contributions (1Y)
+              Contributions (last year)
             </div>
             <div className="mt-1 font-mono text-lg sm:text-xl font-bold text-[var(--text-primary)]">
               {data.totalContributions}
@@ -55,10 +56,10 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
           </div>
           <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">
             <div className="text-[11px] text-[var(--text-muted)]">
-              Current Streak
+              Active Days (last year)
             </div>
             <div className="mt-1 font-mono text-lg sm:text-xl font-bold text-[var(--syntax-green)]">
-              {data.currentStreak} Days
+              {activeDays} Days
             </div>
           </div>
           <div className="ide-subcard rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3">

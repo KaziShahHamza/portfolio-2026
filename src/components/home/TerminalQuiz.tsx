@@ -850,58 +850,47 @@ export function TerminalQuiz() {
   const [activeTab, setActiveTab] = useState<ArcadeTab>("tictactoe");
 
   return (
-    <section id="terminal" className="scroll-mt-6 space-y-4">
-      <div>
-        <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-          02 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
-        </p>
-        <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-          Play Mini Games &amp; Fun Trivia
-        </h2>
+    <div className="flex h-full flex-col overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
+      {/* Interactive Terminal Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-4 font-mono">
+          {(
+            [
+              { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
+              { id: "dino", label: "🦕 DINO RUN" },
+              { id: "snake", label: "🐍 SNAKE" },
+              { id: "trivia", label: "🎯 FUN TRIVIA" },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`pb-1 transition-colors cursor-pointer ${
+                  active
+                    ? "border-b-2 border-[var(--accent-primary)] font-bold text-[var(--text-primary)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+        <span className="hidden sm:inline font-mono text-[10.5px] text-[var(--text-muted)]">
+          Everyone welcome · No coding required
+        </span>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] shadow-sm">
-        {/* Interactive Terminal Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-section-header)] px-4 py-2 text-xs">
-          <div className="flex flex-wrap items-center gap-4 font-mono">
-            {(
-              [
-                { id: "tictactoe", label: "❌ TIC-TAC-TOE" },
-                { id: "dino", label: "🦕 DINO RUN" },
-                { id: "snake", label: "🐍 SNAKE" },
-                { id: "trivia", label: "🎯 FUN TRIVIA" },
-              ] as const
-            ).map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`pb-1 transition-colors cursor-pointer ${
-                    active
-                      ? "border-b-2 border-[var(--accent-primary)] font-bold text-[var(--text-primary)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-          <span className="hidden sm:inline font-mono text-[10.5px] text-[var(--text-muted)]">
-            Everyone welcome · No coding required
-          </span>
-        </div>
-
-        {/* Active Arcade Body */}
-        <div className="p-4 sm:p-6">
-          {activeTab === "dino" && <DinoRunnerGame />}
-          {activeTab === "snake" && <SnakeGame />}
-          {activeTab === "tictactoe" && <TicTacToeGame />}
-          {activeTab === "trivia" && <FunTriviaGame />}
-        </div>
+      {/* Active Arcade Body */}
+      <div className="flex-1 p-4 sm:p-6">
+        {activeTab === "dino" && <DinoRunnerGame />}
+        {activeTab === "snake" && <SnakeGame />}
+        {activeTab === "tictactoe" && <TicTacToeGame />}
+        {activeTab === "trivia" && <FunTriviaGame />}
       </div>
-    </section>
+    </div>
   );
 }
