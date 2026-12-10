@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GitCommitHorizontal } from "lucide-react";
 import { SiFigma } from "react-icons/si";
 import type { ProjectItem } from "@/data/projects";
 import { TechPill } from "@/components/projects/TechPill";
@@ -9,9 +10,10 @@ import { CaseStudyImageSlider } from "@/components/projects/CaseStudyImageSlider
 
 interface SplitProjectFigmaProps {
   project: ProjectItem;
+  commitCount?: number;
 }
 
-export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
+export function SplitProjectFigma({ project, commitCount }: SplitProjectFigmaProps) {
   const router = useRouter();
   const caseStudyHref = `/projects/${project.slug}`;
 
@@ -109,12 +111,20 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               {project.category} · {project.year}
             </span>
 
-            <h3 className="mt-2.5 text-xl sm:text-2xl font-bold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--syntax-blue)]">
-              {project.title}
-            </h3>
+            <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] transition-colors duration-150 group-hover:text-[var(--syntax-blue)]">
+                {project.title}
+              </h3>
+              {commitCount !== undefined && (
+                <span className="inline-flex items-center gap-1 rounded-[5px] border border-[var(--border-subtle)] bg-[var(--bg-glass-subcard)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--syntax-green)]">
+                  <GitCommitHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {commitCount.toLocaleString()} commits
+                </span>
+              )}
+            </div>
 
             {/* // PROBLEM_STATEMENT Box */}
-            <div className="mt-3.5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-3.5">
+            <div className="ide-subcard mt-3.5 rounded-[7px] border border-[var(--border-subtle)] p-3.5">
               <div className="font-mono text-[10.5px] font-bold text-[var(--syntax-yellow)]">
                 {`// PROBLEM_STATEMENT`}
               </div>
@@ -123,9 +133,9 @@ export function SplitProjectFigma({ project }: SplitProjectFigmaProps) {
               </p>
             </div>
 
-            {/* Techs Used Pills */}
+            {/* Techs Used Pills (all techs from case study) */}
             <div className="mt-4 flex flex-wrap gap-2">
-              {project.stack.slice(0, 6).map((tech) => (
+              {project.stack.map((tech) => (
                 <TechPill key={tech} name={tech} />
               ))}
             </div>

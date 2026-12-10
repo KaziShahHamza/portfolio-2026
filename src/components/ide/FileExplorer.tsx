@@ -36,7 +36,7 @@ export function FileExplorer({ onNavigate }: FileExplorerProps) {
     setOpenFolders((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <div className="flex h-full w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] select-none">
+    <div className="ide-glass flex h-full w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] select-none">
       <div>
         {/* Explorer Header */}
         <div className="px-4 py-2.5 text-[11px] font-bold tracking-wider text-[var(--text-muted)]">

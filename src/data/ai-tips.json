@@ -1,0 +1,152 @@
+[
+  {
+    "id": "llm-role-format",
+    "category": "LLMs",
+    "tip": "Tell the AI who it is and how you want the answer formatted — e.g., \"Act as a travel planner and give me a 3-bullet itinerary.\""
+  },
+  {
+    "id": "office-meeting-notes",
+    "category": "Office Work",
+    "tip": "Paste messy meeting notes into an AI and ask for \"Decisions made, Action items with owners, and Open questions\" in a clean table."
+  },
+  {
+    "id": "agents-multi-step",
+    "category": "AI Agents",
+    "tip": "Give AI agents a clear goal and boundaries — specify what they should research, compare, and double-check before giving you the final pick."
+  },
+  {
+    "id": "image-lighting-style",
+    "category": "Image AI",
+    "tip": "For better AI images, describe the subject, lighting, and camera angle separately — e.g., \"cozy coffee shop, golden hour sunlight, 35mm photo.\""
+  },
+  {
+    "id": "video-short-scenes",
+    "category": "Video AI",
+    "tip": "Keep AI video prompts focused on one clear action and one camera move (like \"slow pan left\") instead of cramming multiple scenes together."
+  },
+  {
+    "id": "music-mood-tempo",
+    "category": "Music AI",
+    "tip": "When generating AI music, combine genre, mood, instruments, and tempo — e.g., \"lo-fi chillhop, warm Rhodes piano, 80 BPM, rain ambience.\""
+  },
+  {
+    "id": "office-email-tone",
+    "category": "Office Work",
+    "tip": "Write your rough email in plain words first, then ask AI to \"make this polite, concise, and under 5 sentences\" — it sounds more like you."
+  },
+  {
+    "id": "llm-verify-facts",
+    "category": "LLMs",
+    "tip": "Ask the AI to \"list any assumptions you made and flag anything you are not 100% sure about\" to catch hallucinations early."
+  },
+  {
+    "id": "office-spreadsheets",
+    "category": "Office Work",
+    "tip": "Describe what you want in plain English for Excel or Google Sheets (\"sum column B only when column A says Paid\") and let AI write the formula."
+  },
+  {
+    "id": "learning-eli5",
+    "category": "Learning",
+    "tip": "Stuck on a complex topic? Ask AI to \"explain this like I'm 12 using a real-world analogy, then quiz me with 3 short questions.\""
+  },
+  {
+    "id": "image-iterate",
+    "category": "Image AI",
+    "tip": "Don't start over when an AI image is 80% right — ask for small targeted edits like \"keep the same composition, just change the background to dusk.\""
+  },
+  {
+    "id": "agents-checklists",
+    "category": "AI Agents",
+    "tip": "Before letting an AI agent send emails or book tasks, ask it to draft a short checklist and wait for your \"Go\" approval."
+  },
+  {
+    "id": "llm-show-examples",
+    "category": "LLMs",
+    "tip": "Instead of explaining your writing style, paste 1–2 examples of your past messages and say \"match this tone and length.\""
+  },
+  {
+    "id": "office-slide-outline",
+    "category": "Office Work",
+    "tip": "Turn a long report into a presentation by asking AI for \"a 7-slide outline with 1 headline and 3 short bullets per slide.\""
+  },
+  {
+    "id": "image-aspect-ratio",
+    "category": "Image AI",
+    "tip": "Always match your AI image aspect ratio to where you'll use it — 16:9 for slides/banners, 1:1 for avatars, and 9:16 for phone stories."
+  },
+  {
+    "id": "video-storyboard",
+    "category": "Video AI",
+    "tip": "Generate a still image first to lock in the look, then use image-to-video so your AI clip keeps consistent characters and lighting."
+  },
+  {
+    "id": "music-lyrics-structure",
+    "category": "Music AI",
+    "tip": "Use section tags like [Verse], [Chorus], and [Bridge] in AI music tools to get a song with a natural build-up instead of a flat loop."
+  },
+  {
+    "id": "research-compare-table",
+    "category": "Research",
+    "tip": "Comparing products or plans? Ask AI to \"make a side-by-side table of pros, cons, price, and who each option is best for.\""
+  },
+  {
+    "id": "llm-ask-questions-first",
+    "category": "LLMs",
+    "tip": "End big requests with \"Ask me 3 clarifying questions before you answer\" — it stops the AI from guessing wrong on the first try."
+  },
+  {
+    "id": "office-pdf-summary",
+    "category": "Office Work",
+    "tip": "Upload a long PDF and ask for \"the 5 most important takeaways, any deadlines mentioned, and what requires my action.\""
+  },
+  {
+    "id": "agents-recurring-research",
+    "category": "AI Agents",
+    "tip": "Use AI agents for repetitive web research like gathering prices, summarizing reviews, or compiling a shortlist of venues with links."
+  },
+  {
+    "id": "learning-language-practice",
+    "category": "Learning",
+    "tip": "Practice a new language by telling AI: \"Chat with me in Spanish at a beginner level and gently correct my mistakes at the end of each reply.\""
+  },
+  {
+    "id": "writing-cut-fluff",
+    "category": "Writing",
+    "tip": "Drafts feel wordy? Ask AI to \"cut 30% of the word count without losing any key facts or warmth.\""
+  },
+  {
+    "id": "image-negative-cues",
+    "category": "Image AI",
+    "tip": "Mention what you want to avoid in AI images — like \"clean uncluttered desk, no text overlays, natural skin texture.\""
+  },
+  {
+    "id": "audio-voice-notes",
+    "category": "Audio AI",
+    "tip": "Record a 2-minute voice ramble while walking, transcribe it with AI, and turn it into a structured to-do list or clean email."
+  },
+  {
+    "id": "office-interview-prep",
+    "category": "Career",
+    "tip": "Paste a job description and your resume, then ask AI to \"run a mock interview with 5 likely questions and critique my answers.\""
+  },
+  {
+    "id": "llm-fresh-chat",
+    "category": "LLMs",
+    "tip": "Start a fresh chat when switching topics — long, mixed threads confuse AI models and lower answer quality."
+  },
+  {
+    "id": "everyday-meal-plan",
+    "category": "Everyday AI",
+    "tip": "Snap a photo of your fridge or list 5 ingredients and ask AI for \"3 quick 20-minute dinner ideas with minimal cleanup.\""
+  },
+  {
+    "id": "privacy-redact",
+    "category": "Safety",
+    "tip": "Remove passwords, bank details, and private client names before pasting documents into any public AI chat."
+  },
+  {
+    "id": "llm-devil-advocate",
+    "category": "LLMs",
+    "tip": "Making a big decision? Ask AI to \"argue the strongest case against my plan\" to uncover blind spots before you commit."
+  }
+]

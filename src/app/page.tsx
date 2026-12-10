@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
+import aiTipsData from "@/data/ai-tips.json";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
-import { getGitHubTelemetry } from "@/lib/github";
+import { getWeeklyAINews } from "@/lib/ai-news";
+import { getGitHubTelemetry, getProjectCommitCounts } from "@/lib/github";
 import { HeroWorkbench } from "@/components/home/HeroWorkbench";
 import { GitHubTelemetry } from "@/components/home/GitHubTelemetry";
 import { GitHubStatsCard } from "@/components/home/GitHubStatsCard";
-import { TechMythQuizCard } from "@/components/home/TechMythQuizCard";
+import { TechTipsCard } from "@/components/home/TechTipsCard";
+import { AINewsCard } from "@/components/home/AINewsCard";
+import { AIQuizCard } from "@/components/home/AIQuizCard";
 import { LeetCodeStatsCard } from "@/components/home/LeetCodeStatsCard";
 import { SplitProjectFigma } from "@/components/home/SplitProjectFigma";
 import { EducationSection } from "@/components/home/EducationSection";
@@ -14,8 +18,18 @@ import { TerminalQuiz } from "@/components/home/TerminalQuiz";
 import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
 
 export default async function HomePage() {
-  const githubData = await getGitHubTelemetry();
   const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const [githubData, aiNews, commitCounts] = await Promise.all([
+    getGitHubTelemetry(),
+    getWeeklyAINews(),
+    getProjectCommitCounts(featuredProjects.map((p) => p.slug)),
+  ]);
+  const now = new Date();
+  const utcDay = Math.floor(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) /
+      86_400_000
+  );
+  const todaysTipIndex = utcDay % aiTipsData.length;
 
   return (
     <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 sm:gap-12 px-4 py-5 sm:px-7 sm:py-8">
@@ -49,14 +63,26 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 02 // Integrated Terminal Arcade & Tech Myths */}
+      {/* 02 // Daily AI Tip & Monthly AI News (Compact Strip) */}
+      <section id="tech-brief" className="scroll-mt-6 space-y-2.5">
+        <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-cyan)]">
+          02 // DAILY AI BRIEF · TODAY&apos;S AI TIP &amp; LAST 30 DAYS AI NEWS
+        </p>
+
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <TechTipsCard initialIndex={todaysTipIndex} />
+          <AINewsCard feed={aiNews} />
+        </div>
+      </section>
+
+      {/* 03 // Integrated Terminal Arcade & 100s AI Quiz */}
       <section id="terminal" className="scroll-mt-6 space-y-4">
         <div>
           <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-purple)]">
-            02 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
+            03 // INTEGRATED TERMINAL · PLAY &amp; EXPLORE
           </p>
           <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
-            Play Mini Games, Fun Trivia &amp; Tech Myths
+            Play Mini Games &amp; 90s AI Quiz
           </h2>
         </div>
 
@@ -65,17 +91,17 @@ export default async function HomePage() {
             <TerminalQuiz />
           </div>
           <div className="lg:col-span-4">
-            <TechMythQuizCard />
+            <AIQuizCard />
           </div>
         </div>
       </section>
 
-      {/* 03 // Split-Editor Project Inspectors (Featured 3) */}
+      {/* 04 // Split-Editor Project Inspectors (Featured 3) */}
       <section id="projects" className="scroll-mt-6 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11.5px] font-bold text-[var(--syntax-yellow)]">
-              03 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED {featuredProjects.length})
+              04 // SPLIT-EDITOR PROJECT INSPECTORS (CURATED {featuredProjects.length})
             </p>
             <h2 className="mt-1 text-xl sm:text-[26px] font-bold text-[var(--text-primary)]">
               Featured Projects
@@ -91,7 +117,11 @@ export default async function HomePage() {
 
         <div className="space-y-5">
           {featuredProjects.map((project) => (
-            <SplitProjectFigma key={project.slug} project={project} />
+            <SplitProjectFigma
+              key={project.slug}
+              project={project}
+              commitCount={commitCounts[project.slug]}
+            />
           ))}
         </div>
       </section>

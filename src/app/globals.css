@@ -3,16 +3,18 @@
 
 :root {
   color-scheme: light;
-  /* VS Code Light Modern */
-  --bg-backdrop: #f8f8f8;
-  --bg-topbar: #efefef;
-  --bg-sidebar: #f3f3f3;
-  --bg-editor: #ffffff;
-  --bg-surface-hover: #e8e8e8;
-  --bg-surface-active: #e4ebf5;
-  --bg-section-header: #eaeaea;
-  --border-subtle: #e5e5e5;
-  --border-strong: #d4d4d4;
+  /* VS Code Light Modern (Frosted Glass) */
+  --bg-backdrop: #eef2f8;
+  --bg-topbar: rgba(239, 242, 248, 0.62);
+  --bg-sidebar: rgba(243, 246, 251, 0.56);
+  --bg-editor: rgba(255, 255, 255, 0.58);
+  --bg-surface-hover: rgba(226, 232, 242, 0.65);
+  --bg-surface-active: rgba(216, 228, 246, 0.78);
+  --bg-section-header: rgba(235, 240, 248, 0.66);
+  --bg-glass-subcard: rgba(255, 255, 255, 0.46);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
   --accent-primary: #005fb8;
   --syntax-blue: #005fb8;
   --syntax-cyan: #098658;
@@ -27,16 +29,18 @@
 
 .dark {
   color-scheme: dark;
-  /* VS Code One Dark Pro */
-  --bg-backdrop: #181a1f;
-  --bg-topbar: #111317;
-  --bg-sidebar: #1b1e24;
-  --bg-editor: #1e2127;
-  --bg-surface-hover: #252932;
-  --bg-surface-active: #2c313a;
-  --bg-section-header: #21252b;
-  --border-subtle: #2b303b;
-  --border-strong: #333842;
+  /* VS Code One Dark Pro (Frosted Glass) */
+  --bg-backdrop: #0f1218;
+  --bg-topbar: rgba(17, 20, 27, 0.62);
+  --bg-sidebar: rgba(22, 26, 34, 0.52);
+  --bg-editor: rgba(28, 32, 42, 0.54);
+  --bg-surface-hover: rgba(45, 52, 66, 0.62);
+  --bg-surface-active: rgba(52, 60, 76, 0.74);
+  --bg-section-header: rgba(32, 37, 48, 0.62);
+  --bg-glass-subcard: rgba(18, 21, 29, 0.44);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
   --accent-primary: #007acc;
   --syntax-blue: #61afef;
   --syntax-cyan: #56b6c2;
@@ -46,7 +50,7 @@
   --syntax-red: #e06c75;
   --text-primary: #e5e9f0;
   --text-secondary: #abb2bf;
-  --text-muted: #636d83;
+  --text-muted: #768097;
 }
 
 html {
@@ -70,8 +74,81 @@ pre,
   background-size: 16px 16px;
 }
 
-/* Subtle VS Code-grade tactile hover & focus transitions */
+/* Subtle VS Code-grade frosted glass & slow ambient aurora animations */
+@keyframes glass-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(22vw, 12vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(6vw, 24vh, 0) scale(0.96);
+  }
+}
+
+@keyframes glass-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18vw, 18vh, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-8vw, -16vh, 0) scale(0.95);
+  }
+}
+
+@keyframes glass-drift-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(26vw, -14vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(4vw, -8vh, 0) scale(1.02);
+  }
+}
+
+.ambient-orb-a {
+  animation: glass-drift-a 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-orb-b {
+  animation: glass-drift-b 19s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ambient-orb-c {
+  animation: glass-drift-c 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.glass-btn {
+  background-color: var(--bg-glass-subcard);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.glass-btn-primary {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    0 4px 16px -6px rgba(0, 122, 204, 0.45);
+}
+
+.ide-glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .ide-card {
+  contain: layout style;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 8px 30px -18px rgba(0, 0, 0, 0.45);
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
@@ -80,10 +157,13 @@ pre,
 
 .ide-card:hover {
   border-color: color-mix(in srgb, var(--accent-primary) 50%, var(--border-strong));
-  box-shadow: 0 6px 20px -14px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 10px 28px -14px rgba(0, 0, 0, 0.48);
 }
 
 .ide-subcard {
+  background-color: var(--bg-glass-subcard);
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
@@ -91,7 +171,7 @@ pre,
 
 .ide-subcard:hover {
   border-color: var(--border-strong);
-  background-color: color-mix(in srgb, var(--bg-surface-hover) 45%, var(--bg-backdrop));
+  background-color: color-mix(in srgb, var(--bg-surface-hover) 55%, var(--bg-glass-subcard));
 }
 
 /* Thin VS Code-style scrollbars */

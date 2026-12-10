@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GitCommitHorizontal } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
+import { getProjectCommitCounts } from "@/lib/github";
 import { CaseStudyArchitecture } from "@/components/projects/CaseStudyArchitecture";
 import { CaseStudyImageSlider } from "@/components/projects/CaseStudyImageSlider";
 import { TechPill } from "@/components/projects/TechPill";
@@ -40,6 +42,8 @@ export default async function ProjectCaseStudyPage({
 
   const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const commitCounts = await getProjectCommitCounts([project.slug]);
+  const commitCount = commitCounts[project.slug];
 
   return (
     <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-8 px-4 py-6 sm:px-7 sm:py-8">
@@ -63,9 +67,17 @@ export default async function ProjectCaseStudyPage({
           >
             {project.category} · {project.year}
           </span>
-          <h1 className="mt-2.5 bg-gradient-to-r from-[#61AFEF] via-[#56B6C2] to-[#98C379] bg-clip-text text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-transparent">
-            {project.title}
-          </h1>
+          <div className="mt-2.5 flex flex-wrap items-center gap-3">
+            <h1 className="bg-gradient-to-r from-[#61AFEF] via-[#56B6C2] to-[#98C379] bg-clip-text text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-transparent">
+              {project.title}
+            </h1>
+            {commitCount !== undefined && (
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-editor)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--syntax-green)]">
+                <GitCommitHorizontal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {commitCount.toLocaleString()} commits
+              </span>
+            )}
+          </div>
           <p className="mt-2 max-w-3xl text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
             {project.tagline}
           </p>

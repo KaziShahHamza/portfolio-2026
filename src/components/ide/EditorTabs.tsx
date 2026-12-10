@@ -13,7 +13,7 @@ export function EditorTabs() {
   return (
     <nav
       aria-label="Editor tabs"
-      className="flex h-8 md:h-[38px] w-full shrink-0 items-stretch overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--bg-backdrop)] select-none"
+      className="ide-glass flex h-8 md:h-[38px] w-full shrink-0 items-stretch overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--bg-sidebar)] select-none"
     >
       {PRIMARY_TABS.map((tab) => {
         const isActive =

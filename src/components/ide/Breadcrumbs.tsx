@@ -9,7 +9,7 @@ export function Breadcrumbs() {
   const meta = getRouteMeta(pathname);
 
   return (
-    <div className="hidden md:flex h-7 w-full shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 font-mono text-[11.5px] text-[var(--text-muted)] select-none">
+    <div className="ide-glass hidden md:flex h-7 w-full shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-editor)] px-5 font-mono text-[11.5px] text-[var(--text-muted)] select-none">
       <div className="flex items-center shrink-0">
         {meta.breadcrumbSegments.map((seg) => (
           <span key={seg} className="flex items-center">

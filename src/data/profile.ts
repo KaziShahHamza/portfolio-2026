@@ -110,7 +110,7 @@ export const PROFILE = {
     {
       category: "Backend",
       color: "text-[var(--syntax-green)]",
-      items: ["Node.js", "Express", "Django", "Python", "Java", "C++"],
+      items: ["Node.js", "Express", "Socket.IO", "Django", "Python", "Java", "C++"],
     },
     {
       category: "Databases",
@@ -122,12 +122,13 @@ export const PROFILE = {
       color: "text-[var(--syntax-purple)]",
       items: [
         "Machine Learning",
+        "Deep Learning",
         "Agentic AI",
-        "Antigravity",
-        "Codex",
+        "Antigravity & Codex",
         "LLM APIs",
         "scikit-learn",
-        "Pandas & NumPy",
+        "Pandas",
+        "NumPy",
       ],
     },
     {
@@ -136,6 +137,7 @@ export const PROFILE = {
       items: [
         "Linux (Pop!_OS)",
         "Git & GitHub",
+        "CI/CD",
         "Postman",
         "Cloudinary",
         "Vercel & Render",

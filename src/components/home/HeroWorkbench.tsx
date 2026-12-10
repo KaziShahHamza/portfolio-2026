@@ -48,7 +48,7 @@ export function HeroWorkbench() {
       initial={prefersReduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 lg:p-8 shadow-sm"
+      className="ide-card relative overflow-hidden rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-editor)] p-5 sm:p-7 lg:p-8 shadow-sm"
     >
       {/* Subtle top-left accent border glow */}
       <div
@@ -117,10 +117,10 @@ export function HeroWorkbench() {
           </p>
 
           {/* Primary CTAs + Download CV on the same row */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
               href="/projects"
-              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] bg-gradient-to-br from-[#007ACC] to-[#005A9E] px-5 sm:px-6 text-xs sm:text-[13.5px] font-bold text-white shadow-sm transition-all duration-150 hover:brightness-110 hover:shadow active:scale-[0.98]"
+              className="glass-btn-primary group inline-flex h-9 sm:h-11 items-center justify-center gap-1 sm:gap-1.5 rounded-[7px] border border-[#61AFEF]/40 bg-gradient-to-br from-[#007ACC]/80 to-[#005A9E]/85 px-3 sm:px-6 text-[11.5px] sm:text-[13.5px] font-bold text-white whitespace-nowrap transition-all duration-150 hover:brightness-110 active:scale-[0.98]"
             >
               <span>Explore Projects</span>
               <span
@@ -132,7 +132,7 @@ export function HeroWorkbench() {
             </Link>
             <Link
               href="/contact"
-              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-5 sm:px-6 text-xs sm:text-[13.5px] font-semibold text-[var(--text-primary)] transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/60 active:scale-[0.98]"
+              className="glass-btn group inline-flex h-9 sm:h-11 items-center justify-center gap-1 sm:gap-1.5 rounded-[7px] border border-[var(--border-strong)] px-3 sm:px-6 text-[11.5px] sm:text-[13.5px] font-semibold text-[var(--text-primary)] whitespace-nowrap transition-all duration-150 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)]/65 active:scale-[0.98]"
             >
               <span>Contact Me</span>
               <span
@@ -145,7 +145,7 @@ export function HeroWorkbench() {
             <button
               type="button"
               onClick={openCV}
-              className="group inline-flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-[7px] border border-[var(--accent-primary)] bg-[var(--accent-primary)]/14 px-4 sm:px-5 font-mono text-xs sm:text-[13px] font-bold text-[var(--syntax-blue)] transition-all duration-150 hover:bg-[var(--accent-primary)]/24 active:scale-[0.98] cursor-pointer"
+              className="glass-btn group inline-flex h-9 sm:h-11 items-center justify-center gap-1 sm:gap-1.5 rounded-[7px] border border-[var(--accent-primary)]/70 bg-[var(--accent-primary)]/16 px-2.5 sm:px-5 font-mono text-[11px] sm:text-[13px] font-bold text-[var(--syntax-blue)] whitespace-nowrap transition-all duration-150 hover:bg-[var(--accent-primary)]/26 active:scale-[0.98] cursor-pointer"
             >
               <FileText
                 className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:scale-110"
@@ -163,7 +163,7 @@ export function HeroWorkbench() {
                 href={social.href}
                 target={social.id === "email" ? undefined : "_blank"}
                 rel={social.id === "email" ? undefined : "noopener noreferrer"}
-                className="inline-flex h-8.5 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-backdrop)] px-3 font-mono text-[11.5px] text-[var(--text-primary)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[var(--syntax-blue)]/75 hover:bg-[var(--bg-surface-hover)]/60 hover:text-[var(--syntax-blue)] active:scale-[0.98]"
+                className="glass-btn inline-flex h-8.5 items-center gap-2 rounded-[6px] border border-[var(--border-strong)] px-3 font-mono text-[11.5px] text-[var(--text-primary)] transition-all duration-150 hover:-translate-y-[1px] hover:border-[var(--syntax-blue)]/75 hover:bg-[var(--bg-surface-hover)]/65 hover:text-[var(--syntax-blue)] active:scale-[0.98]"
               >
                 <SocialIcon id={social.id} />
                 <span>
@@ -194,24 +194,24 @@ export function HeroWorkbench() {
       </div>
 
       {/* Bottom Clean Category-Wise Tech Stack */}
-      <div className="mt-7 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-backdrop)] p-4 sm:p-5 space-y-3.5">
-        <div className="border-b border-[var(--border-subtle)] pb-2.5 font-mono text-[11px] font-bold text-[var(--text-muted)]">
+      <div className="ide-subcard mt-7 rounded-[8px] border border-[var(--border-subtle)] p-3.5 sm:p-5 space-y-2.5 sm:space-y-3.5">
+        <div className="border-b border-[var(--border-subtle)] pb-2 font-mono text-[11px] font-bold text-[var(--text-muted)]">
           {"// TECH_STACK"}
         </div>
 
-        {/* Clean, airy category rows */}
-        <div className="space-y-3.5">
+        {/* Clean, airy category rows (all visible without scrolling) */}
+        <div className="space-y-2.5 sm:space-y-3.5">
           {PROFILE.categorizedStack.map((group) => (
             <div
               key={group.category}
-              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
+              className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"
             >
               <span
-                className={`w-36 shrink-0 font-mono text-[11px] font-bold uppercase tracking-wide ${group.color}`}
+                className={`w-36 shrink-0 font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wide ${group.color}`}
               >
                 {group.category}
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {group.items.map((tech) => (
                   <TechPill key={tech} name={tech} size="sm" />
                 ))}
