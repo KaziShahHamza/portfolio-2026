@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { GitHubTelemetryData } from "@/lib/github";
 import { PROJECTS } from "@/data/projects";
 
@@ -171,36 +172,39 @@ export function GitHubTelemetry({ data }: GitHubTelemetryProps) {
             </div>
           </div>
 
-          {/* Instant Styled Tooltip */}
-          {hoveredDay && (
-            <div
-              className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-[7px] border border-[var(--border-strong)] bg-white/95 dark:bg-[#161922]/95 px-2.5 py-1.5 font-mono text-[11px] shadow-xl backdrop-blur-xl"
-              style={{
-                left: hoveredDay.x,
-                top: hoveredDay.y - 16,
-              }}
-            >
-              <div className="flex items-center gap-1.5 whitespace-nowrap">
-                <span
-                  className={`font-bold ${
-                    hoveredDay.count > 0
-                      ? "text-[var(--syntax-green)]"
-                      : "text-[var(--text-muted)]"
-                  }`}
-                >
-                  {hoveredDay.count === 0
-                    ? "No contributions"
-                    : `${hoveredDay.count} ${
-                        hoveredDay.count === 1 ? "contribution" : "contributions"
-                      }`}
-                </span>
-                <span className="text-[var(--text-muted)]">·</span>
-                <span className="text-[var(--text-secondary)]">
-                  {formatTooltipDate(hoveredDay.date)}
-                </span>
-              </div>
-            </div>
-          )}
+          {/* Instant Styled Tooltip (portaled to body so backdrop-filter/overflow-hidden never clips it) */}
+          {hoveredDay &&
+            typeof document !== "undefined" &&
+            createPortal(
+              <div
+                className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-full rounded-[7px] border border-[var(--border-strong)] bg-white/95 dark:bg-[#161922]/95 px-2.5 py-1.5 font-mono text-[11px] shadow-xl backdrop-blur-xl"
+                style={{
+                  left: hoveredDay.x,
+                  top: hoveredDay.y - 16,
+                }}
+              >
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span
+                    className={`font-bold ${
+                      hoveredDay.count > 0
+                        ? "text-[var(--syntax-green)]"
+                        : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    {hoveredDay.count === 0
+                      ? "No contributions"
+                      : `${hoveredDay.count} ${
+                          hoveredDay.count === 1 ? "contribution" : "contributions"
+                        }`}
+                  </span>
+                  <span className="text-[var(--text-muted)]">·</span>
+                  <span className="text-[var(--text-secondary)]">
+                    {formatTooltipDate(hoveredDay.date)}
+                  </span>
+                </div>
+              </div>,
+              document.body
+            )}
         </div>
       </div>
     </div>
