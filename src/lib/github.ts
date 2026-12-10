@@ -313,3 +313,61 @@ export async function getGitHubTelemetry(): Promise<GitHubTelemetryData> {
     return FALLBACK_GITHUB_DATA;
   }
 }
+
+/**
+ * Fetches total commit counts for each repository slug in parallel using GitHub's
+ * lightweight `per_page=1` + `Link` header trick (1 small request per repo, cached 1h).
+ */
+export async function getProjectCommitCounts(
+  repoSlugs: string[]
+): Promise<Record<string, number>> {
+  const token = process.env.GITHUB_TOKEN;
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "KaziShahHamza-Portfolio",
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const entries = await Promise.all(
+    repoSlugs.map(async (slug): Promise<[string, number] | null> => {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(slug)}/commits?per_page=1`,
+          {
+            headers,
+            next: { revalidate: 3600 },
+            signal: AbortSignal.timeout(2500),
+          }
+        );
+
+        if (!res.ok) return null;
+
+        const linkHeader = res.headers.get("link");
+        if (linkHeader) {
+          const match = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/);
+          if (match?.[1]) {
+            return [slug, Number.parseInt(match[1], 10)];
+          }
+        }
+
+        const data = (await res.json()) as unknown[];
+        if (Array.isArray(data) && data.length > 0) {
+          return [slug, data.length];
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    })
+  );
+
+  const result: Record<string, number> = {};
+  for (const entry of entries) {
+    if (entry) {
+      result[entry[0]] = entry[1];
+    }
+  }
+  return result;
+}

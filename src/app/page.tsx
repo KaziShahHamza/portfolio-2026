@@ -3,7 +3,7 @@ import { PROJECTS } from "@/data/projects";
 import aiTipsData from "@/data/ai-tips.json";
 import { FEATURE_FLAGS } from "@/lib/feature-flags";
 import { getWeeklyAINews } from "@/lib/ai-news";
-import { getGitHubTelemetry } from "@/lib/github";
+import { getGitHubTelemetry, getProjectCommitCounts } from "@/lib/github";
 import { HeroWorkbench } from "@/components/home/HeroWorkbench";
 import { GitHubTelemetry } from "@/components/home/GitHubTelemetry";
 import { GitHubStatsCard } from "@/components/home/GitHubStatsCard";
@@ -18,9 +18,11 @@ import { TerminalQuiz } from "@/components/home/TerminalQuiz";
 import { BuildingNextTeaser } from "@/components/home/BuildingNextTeaser";
 
 export default async function HomePage() {
-  const [githubData, aiNews] = await Promise.all([
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const [githubData, aiNews, commitCounts] = await Promise.all([
     getGitHubTelemetry(),
     getWeeklyAINews(),
+    getProjectCommitCounts(featuredProjects.map((p) => p.slug)),
   ]);
   const now = new Date();
   const utcDay = Math.floor(
@@ -28,7 +30,6 @@ export default async function HomePage() {
       86_400_000
   );
   const todaysTipIndex = utcDay % aiTipsData.length;
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
 
   return (
     <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 sm:gap-12 px-4 py-5 sm:px-7 sm:py-8">
@@ -116,7 +117,11 @@ export default async function HomePage() {
 
         <div className="space-y-5">
           {featuredProjects.map((project) => (
-            <SplitProjectFigma key={project.slug} project={project} />
+            <SplitProjectFigma
+              key={project.slug}
+              project={project}
+              commitCount={commitCounts[project.slug]}
+            />
           ))}
         </div>
       </section>

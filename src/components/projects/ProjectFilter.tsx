@@ -13,7 +13,11 @@ const CATEGORIES: ("All" | ProjectCategory)[] = [
   "Desktop",
 ];
 
-export function ProjectFilter() {
+interface ProjectFilterProps {
+  commitCounts?: Record<string, number>;
+}
+
+export function ProjectFilter({ commitCounts = {} }: ProjectFilterProps) {
   const [activeCategory, setActiveCategory] = useState<
     "All" | ProjectCategory
   >("All");
@@ -67,7 +71,11 @@ export function ProjectFilter() {
       {/* Filtered Split-Editor Project Cards */}
       <div className="space-y-5">
         {filtered.map((project) => (
-          <SplitProjectFigma key={project.slug} project={project} />
+          <SplitProjectFigma
+            key={project.slug}
+            project={project}
+            commitCount={commitCounts[project.slug]}
+          />
         ))}
       </div>
     </div>

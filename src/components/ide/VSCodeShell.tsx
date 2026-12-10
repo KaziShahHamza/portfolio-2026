@@ -43,14 +43,32 @@ export function VSCodeShell({ children }: VSCodeShellProps) {
   return (
     <CVModalProvider>
       <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-backdrop)] text-[var(--text-primary)]">
-        {/* Full-viewport slow-drifting VS Code syntax-hue aurora behind all frosted glass surfaces */}
+        {/* Full-viewport slow-drifting VS Code aurora (pre-softened radial gradients, zero filter:blur GPU cost) */}
         <div
           className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
         >
-          <div className="ambient-orb-a absolute -left-32 -top-32 h-[24rem] w-[24rem] rounded-full bg-[var(--syntax-blue)]/[0.17] dark:bg-[var(--syntax-blue)]/[0.22] blur-[95px]" />
-          <div className="ambient-orb-b absolute -right-28 top-[28%] h-[25rem] w-[25rem] rounded-full bg-[#6B7B35]/[0.17] dark:bg-[#7C8C42]/[0.23] blur-[100px]" />
-          <div className="ambient-orb-c absolute -bottom-32 left-[12%] h-[24rem] w-[24rem] rounded-full bg-[var(--syntax-cyan)]/[0.15] dark:bg-[var(--syntax-cyan)]/[0.20] blur-[95px]" />
+          <div
+            className="ambient-orb-a absolute -left-36 -top-36 h-[34rem] w-[34rem] rounded-full opacity-80 dark:opacity-100"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in srgb, var(--syntax-blue) 22%, transparent) 0%, transparent 68%)",
+            }}
+          />
+          <div
+            className="ambient-orb-b absolute -right-32 top-[22%] h-[36rem] w-[36rem] rounded-full opacity-80 dark:opacity-100"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(124, 140, 66, 0.24) 0%, transparent 68%)",
+            }}
+          />
+          <div
+            className="ambient-orb-c absolute -bottom-36 left-[10%] h-[34rem] w-[34rem] rounded-full opacity-80 dark:opacity-100"
+            style={{
+              background:
+                "radial-gradient(circle, color-mix(in srgb, var(--syntax-cyan) 20%, transparent) 0%, transparent 68%)",
+            }}
+          />
         </div>
 
         {/* Foreground IDE Shell */}

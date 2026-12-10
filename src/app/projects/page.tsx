@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PROJECTS } from "@/data/projects";
 import { ROADMAP } from "@/data/roadmap";
+import { getProjectCommitCounts } from "@/lib/github";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 import { TechPill } from "@/components/projects/TechPill";
 
@@ -10,7 +11,11 @@ export const metadata: Metadata = {
     "Curated flagship builds by Kazi Shah Hamza paired with Figma prototypes and v2 roadmap.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const commitCounts = await getProjectCommitCounts(
+    PROJECTS.map((p) => p.slug)
+  );
+
   return (
     <main className="mx-auto flex w-full max-w-[1140px] flex-col gap-10 px-4 py-6 sm:px-7 sm:py-8">
       {/* Header */}
@@ -29,7 +34,7 @@ export default function ProjectsPage() {
       </header>
 
       {/* Filterable Split-Editor Project Grid */}
-      <ProjectFilter />
+      <ProjectFilter commitCounts={commitCounts} />
 
       {/* Building Next Roadmap */}
       <section id="roadmap" className="scroll-mt-6 space-y-4 pt-2">
